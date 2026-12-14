@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 const baseUrl = (process.env.SITE_URL || 'https://leenusdarnal.github.io/').replace(/\/$/, '') + '/';
 const outputDir = 'artifacts/responsive';
 const projectCatalogueSource = await readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8');
-const projectSlugs = [...projectCatalogueSource.matchAll(/^\\s+slug: '([^']+)'/gm)].map(([, slug]) => slug);
+const projectSlugs = [...projectCatalogueSource.matchAll(/^\s+slug: '([^']+)'/gm)].map(([, slug]) => slug);
 assert.ok(projectSlugs.length > 0, 'Project catalogue must contain at least one project slug');
 const viewports = [
   { name: 'phone-360', width: 360, height: 800, mobile: true },

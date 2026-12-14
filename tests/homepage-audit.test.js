@@ -14,7 +14,9 @@ const [monitor, captureWorkflow, captureScript, homepage, config, experiments, p
 
 test('homepage and linked-project uptime checks run as separate jobs', () => {
   assert.ok(monitor.includes('https://leenusdarnal.github.io/'));
-  assert.doesNotMatch(monitor, /https:\/\/leenusdarnal\.vercel\.app\//);
+  assert.ok(monitor.includes('  homepage:'), 'Homepage uptime must be a separate job');
+  assert.ok(monitor.includes('  linked-projects:'), 'Linked app checks must be separate from homepage uptime');
+  assert.doesNotMatch(monitor, /sikkim-government-salary-calculator\.vercel\.app/);
   for (const url of [
     'https://pixelforge-studio-pied.vercel.app/',
     'https://react-metronome-dusky.vercel.app/',
