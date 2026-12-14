@@ -255,8 +255,42 @@ Do not bulk-import all owned repositories. The homepage remains a curated projec
 
 ## ForgeKit homepage catalogue addition — 15 December 2026
 
-ForgeKit is included in the homepage implementation branch as a documentation/engineering guide, not as a hosted application. The catalogue entry points to the deployed [ForgeKit documentation website](https://leenusdarnal.github.io/ForgeKit/) and the repository source, describes its language-agnostic project lifecycle, five reusable skills, templates and evidence-led quality gates, and labels its primary action “Read Guide”. Its case-study notes state that ForgeKit is guide-first and is not an application scaffold or code generator. The documentation website is deployed on GitHub Pages at `https://leenusdarnal.github.io/ForgeKit/`; the canonical repository Markdown remains the source of truth.
+ForgeKit is included in the homepage catalogue as a documentation/engineering guide, not as a hosted application. Its primary destination is the deployed [ForgeKit documentation website](https://leenusdarnal.github.io/ForgeKit/), with the GitHub repository as its canonical source. The entry describes the language-agnostic lifecycle, reusable skills, templates and evidence-led quality gates, and uses the action “Read Guide”.
 
-- Homepage implementation: [PR #108](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/108), branch commit `d0f9dcb78c4f449edf46c9942e2cfa2dadd1b159`.
-- This blueprint and handoff update records the same disposition; it does not merge either pull request or deploy the homepage.
-- Reconcile the catalogue count with the eventual reviewed main commit after PR #108 passes its full CI and is merged.
+- [PR #107](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/107) merged the engineering blueprint in commit `3e035fe9bef04d8fa7f6661ad669e06500a2b2a8`.
+- [PR #108](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/108) merged the Phase 0 baseline repair and ForgeKit catalogue entry in commit `eabb72e3645f513ce3ec3998d293e732b01da7ed`.
+- [PR #106](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/106) subsequently merged the reviewed GitHub Actions setup-node pin update in commit `e7d52f57a18b04eb97d3eefb3c3f6b0b92b49a95`.
+- The GitHub Pages deployment [run #49364775181](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49364775181) and site verification [run #49364775274](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49364775274) passed for that main commit.
+
+The six-project catalogue on that main commit contains PixelForge Studio, Metronome, Sikkim Government Salary Calculator, PixelCutout, GuitarLab and ForgeKit. MeshSpace is the next Phase 1 addition under [PR #109](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/109); it is not part of the production homepage until that PR is merged and the resulting Pages deployment is verified.
+
+## Current continuation checkpoint — 15 December 2026
+
+**Current main:** `e7d52f57a18b04eb97d3eefb3c3f6b0b92b49a95`  
+**Active Phase 1 pull request:** [#109 — Add MeshSpace to the homepage](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/109)  
+**PR head after the test correction:** `7f8dfa95491428aa7dde7e68477198cb40d18862`  
+**Production host:** GitHub Pages only.
+
+### MeshSpace evidence
+
+The deployed [MeshSpace viewer](https://leenusdarnal.github.io/MeshSpace/) was inspected in a real browser on 15 December. Verified interactions: switching the built-in sample models, opening a curated public preset, orbiting and zooming, selecting camera views, resetting the camera and inspecting model details. No file upload, save, download, export, login or external submission was performed.
+
+The homepage entry documents GLB/GLTF, OBJ and STL support and the repository-listed limitations. It does not claim that import/export, full offline operation or runtime privacy/network behaviour was independently tested by this homepage review. IndexedDB and no-upload statements are explicitly attributed to MeshSpace documentation; browser storage is not a backup.
+
+### PR #109 implementation and verification
+
+- Adds MeshSpace as catalogue project 02, moves the three hero shortcuts to PixelForge Studio, MeshSpace and Metronome, and adds a dedicated 3D-viewer card treatment, “Open Viewer” action and automatically prerendered project-notes route.
+- Updates the README project inventory and replaces stale November update cards with four items from merged PR #108.
+- Adds regression coverage for the MeshSpace link, documented limits, viewer action and seven project quick-start records.
+- The first verification run [#49365338011](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49365338011) exposed a stale homepage test that still expected the November update dates. The test was corrected to assert the current 15 December items.
+- The subsequent verification run [#49365522990](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49365522990) completed successfully, including dependency audit, Svelte checks, static build, generated-site internal-link checks and generated-site smoke tests. The preview-optimization job was skipped because this is not an image-optimization pull request.
+- PR #109 remains open. It has not been merged, and no homepage deployment from this PR is claimed.
+
+### Resume sequence
+
+1. Review the final diff and latest checks on PR #109.
+2. After an approved merge, verify the new main-branch build, GitHub Pages deployment, homepage card, hero shortcut and `/projects/meshspace/` case-study route.
+3. Continue Phase 1 project reconciliation separately: assess Gazette Desk as a possible research preview, resolve the PDF Utils MVP-versus-toolkit mismatch, and keep StillLex and WatchMovie out of the live-app list unless their status changes with evidence.
+4. Keep runtime privacy/network verification, physical-device accessibility checks and the untested MeshSpace import/export/offline paths explicitly open until evidence is collected.
+
+Do not treat the 14 December project inventory or earlier PR state above as the current repository state.
