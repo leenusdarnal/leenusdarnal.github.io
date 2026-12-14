@@ -224,13 +224,13 @@ The active blueprint supersedes the sequencing in older homepage roadmaps while 
 - [Responsive browser QA run #49156170501](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49156170501) failed at the 360px profile because the assertion expected four cards but found five. Update the assertion to follow the catalogue; do not remove GuitarLab to satisfy a stale test.
 - [Preview capture run #49156170512](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49156170512) captured PixelForge and PixelCutout, then stopped when the old Salary Calculator Vercel URL returned HTTP 404.
 - [Scheduled monitor run #49350490477](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49350490477) recorded HTTP 200 for the homepage and four other linked applications; the old Salary Calculator Vercel URL returned HTTP 404. This was an external project URL failure, not a homepage outage.
-- The old Salary Calculator source path `leenusdarnal/SIKKIM-GOVERNMENT-SALARY-CALCULATOR` also returns 404. The replacement repository is `leenusdarnal/sikkim-govt-salary-calculator-`, with GitHub Pages enabled and a successful historical Pages deployment. Its README names `https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/` as the homepage; verify a current HTTP 200 before changing the homepage live link.
+- The old Salary Calculator source path `leenusdarnal/SIKKIM-GOVERNMENT-SALARY-CALCULATOR` also returns 404. The replacement repository is `leenusdarnal/sikkim-govt-salary-calculator-`, with GitHub Pages enabled and a successful historical Pages deployment. Its README names `https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/` as the homepage. A live rendered-page fetch on 14 December 2026 confirmed the expected Sikkim Government Salary Calculator page content at that URL; the old Vercel URL returned 404. The next Phase 0 slice can correct the homepage source/live links, with a fresh check immediately before the change.
 - Three open PRs were visible at inspection: #106 (Actions setup-node 7.2.0), #89 (ImgBot) and #86 (TypeScript 7 major). Review separately; do not combine them with homepage work.
 
 ### Resume order
 
 1. Read the active blueprint and preserve all existing verified capabilities.
-2. Verify the replacement Salary Calculator Pages URL and correct its source/live references only after verification.
+2. Correct the Salary Calculator source/live references to the renamed repository and verified GitHub Pages preview; recheck the destination at implementation time.
 3. Repair the responsive project-count assertion.
 4. Separate homepage availability from external-project availability and make preview capture resilient to one unavailable target.
 5. Run the full release gates and verify the deployed GitHub Pages site.

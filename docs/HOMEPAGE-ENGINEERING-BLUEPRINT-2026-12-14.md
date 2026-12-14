@@ -130,7 +130,7 @@ The homepage currently points to the old source path `leenusdarnal/SIKKIM-GOVERN
 - Its README identifies `https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/` as its homepage.
 - Its latest listed Pages deployment (28 November 2026) succeeded.
 
-The candidate Pages URL has not yet been independently confirmed to return HTTP 200 in this inspection. Phase 0 must verify it before the homepage changes the live link. If the URL is not available, keep the destination clearly labelled as unavailable/preview-pending rather than guessing another host. The replacement source repository URL is confirmed by the repository metadata and README.
+The candidate Pages URL was independently fetched on 14 December 2026 and returned the live SvelteKit application content with the expected title and description: `https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/`. The old Vercel URL returned 404. The replacement source repository URL is `https://github.com/leenusdarnal/sikkim-govt-salary-calculator-`. The destination correction is therefore evidence-backed and can be included in Phase 0. Recheck it at implementation time because a successful request is a point-in-time observation, not an availability guarantee.
 
 The replacement repository's README describes the application as an early implementation/preview and explicitly says it is not an official salary calculation. Homepage copy must preserve those caveats; this homepage project does not validate salary rules or implement calculator behaviour.
 
@@ -154,7 +154,7 @@ Phases are ordered by dependency and risk, not by visual appeal. Each phase is a
 
 Slices:
 
-- **0.1 Project destination correction:** verify the replacement Salary Calculator Pages URL; update its source URL to the renamed repository; update the homepage catalogue and every homepage-owned monitor/capture reference only after verification.
+- **0.1 Project destination correction:** update the Salary Calculator live URL to the verified GitHub Pages preview and its source URL to the renamed repository; update homepage-owned monitor/capture references in the same bounded slice. Recheck the live URL at implementation time.
 - **0.2 Responsive regression repair:** replace the hard-coded four-card expectation with a catalogue-derived assertion and keep the five current project routes covered.
 - **0.3 Monitoring separation:** report homepage health independently from linked-app health. Keep the homepage check authoritative; report external failures per project with URL, timestamp and status.
 - **0.4 Resilient preview capture:** attempt each target independently, preserve last-known-good assets when a target fails, and report which captures were refreshed, skipped or stale. Do not fabricate or silently replace a screenshot.
