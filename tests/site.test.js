@@ -80,11 +80,18 @@ test('all configured live project destinations are represented in the generated 
     'https://react-metronome-dusky.vercel.app/',
     'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
-    'https://guitarlab.leenusdarnal.workers.dev/',
-    'https://leenusdarnal.github.io/ForgeKit/'
+    'https://guitarlab.leenusdarnal.workers.dev/'
   ]) {
     assert.ok(html.includes(url), 'Missing project URL: ' + url);
   }
+});
+
+test('ForgeKit homepage action points to its deployed documentation website', async () => {
+  const catalogue = await readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8');
+  const actions = await readFile(new URL('../src/lib/ProjectActions.svelte', import.meta.url), 'utf8');
+  assert.match(catalogue, /live: 'https:\/\/leenusdarnal\.github\.io\/ForgeKit\//);
+  assert.match(actions, /href=\{project\.live\}/);
+  assert.match(actions, /project\.slug === 'forgekit' \? 'Read Guide/);
 });
 
 test('daily uptime monitoring checks linked project demos independently from homepage availability', () => {
