@@ -251,3 +251,12 @@ The current owner repository inventory was checked against the homepage catalogu
 - **Salary Calculator** — existing homepage entry, not a new product; the renamed repository and GitHub Pages preview were verified, so Phase 0 can correct the old source/live links.
 
 Do not bulk-import all owned repositories. The homepage remains a curated project experience rather than a mirror of the GitHub account.
+
+
+## ForgeKit homepage catalogue addition — 15 December 2026
+
+ForgeKit is included in the homepage implementation branch as a documentation/engineering guide, not as a hosted application. The catalogue entry points to [the canonical ForgeKit README](https://github.com/leenusdarnal/ForgeKit#readme) and the repository source, describes its language-agnostic project lifecycle, five reusable skills, templates and evidence-led quality gates, and labels its primary action “Read Guide”. Its case-study notes state that ForgeKit is guide-first and is not an application scaffold or code generator. The optional documentation website is a separate presentation layer; no live deployment URL is asserted.
+
+- Homepage implementation: [PR #108](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/108), branch commit `d0f9dcb78c4f449edf46c9942e2cfa2dadd1b159`.
+- This blueprint and handoff update records the same disposition; it does not merge either pull request or deploy the homepage.
+- Reconcile the catalogue count with the eventual reviewed main commit after PR #108 passes its full CI and is merged.

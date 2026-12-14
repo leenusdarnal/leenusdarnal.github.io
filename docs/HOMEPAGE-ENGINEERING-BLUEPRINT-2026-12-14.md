@@ -85,7 +85,7 @@ Do not move files into a new directory structure merely to match a proposed arch
 
 ## 6. Current implementation inventory
 
-The current project catalogue contains five project records:
+The baseline inspected on 13 December 2026 contained five project records (before the subsequent ForgeKit catalogue addition):
 
 - PixelForge Studio
 - Metronome
@@ -115,6 +115,7 @@ The owner-visible repository inventory was checked against the five homepage cat
 | **Gazette Desk** | [sikkim-gazette-research-desk](https://github.com/leenusdarnal/sikkim-gazette-research-desk) · created 1 Dec; pushed 12 Dec | SvelteKit research interface; live [Gazette Desk](https://gazette-desk.vercel.app/) returned its search landing page. README describes live official-portal search, metadata archive, stable detail pages, source PDF reader and bounded OCR. It explicitly says it is not an official government site and that completeness, fingerprint coverage, backup/restore, access decision and other release gates remain open. | **Add as a clearly labelled research preview in Phase 1**, subject to confirming the intended public access decision and live search/archive behaviour. Preserve independent/non-government disclaimer and official-PDF source attribution. |
 | **StillLex** | [StillLex](https://github.com/leenusdarnal/stilllex) · created 1 Dec; pushed 1 Dec | Private-team legal/regulatory knowledge product. README reports application shell, D1 schema/FTS, source register, document catalogue, audit/history and authorization work, but Access still needs enabling/configuration, no production deployment exists and no official legal source documents have been imported. | **Do not add as a live project.** Optionally add to the source-only workshop section in Phase 1, clearly marked private-team / source-only / pre-deployment. Do not imply legal corpus completeness or production security readiness. |
 | **WatchMovie** | [WatchMovie](https://github.com/leenusdarnal/WatchMovie) · created 30 Nov; pushed 9 Dec | README says documentation and architecture stage; initial implementation plan only. No deployed application or runtime is claimed. Scope is authorized media sources; it explicitly excludes DRM/subscription bypass. | **Documentation-only, defer from featured projects.** It can be listed in the workshop only if the owner wants early concepts displayed; label as specification-stage and avoid suggesting a working streaming service. |
+| **ForgeKit** | [ForgeKit](https://github.com/leenusdarnal/ForgeKit) · guide-first methodology repository | README and documentation describe a language-agnostic project-starting guide, five reusable agent skills, quality gates, cross-agent guidance and copy-ready templates. It is not an application scaffold or a hosted software product. The optional SvelteKit documentation website is a separate presentation layer; its README describes owner-controlled manual GitHub Pages publishing. | **Add to the homepage catalogue as a documentation/engineering guide**, with the canonical repository README as its primary destination. Label the action “Read Guide”, not “Launch App”. Do not imply that the documentation website is currently deployed or that ForgeKit generates application code. |
 | **Salary Calculator repository rename** | [sikkim-govt-salary-calculator-](https://github.com/leenusdarnal/sikkim-govt-salary-calculator-) · created 27 Nov; pushed 28 Nov | Existing homepage entry, not a new product. Its [GitHub Pages preview](https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/) was fetched successfully on 14 Dec; the old Vercel URL returns 404. | **Correct existing links in Phase 0.** Keep the independent-preview / non-official salary-calculation caveat. |
 
 ### New-project ordering
@@ -124,6 +125,7 @@ The owner-visible repository inventory was checked against the five homepage cat
 3. PDF Utils — live destination exists, but the deployed page and README disagree on implementation maturity; reconcile before feature claims.
 4. StillLex — optional source-only/private-team entry, not a live app.
 5. WatchMovie — optional documentation-only concept; not a featured application.
+6. ForgeKit — include as a documentation/engineering guide with a repository-first destination; it is not a live application.
 
 The repository list also contains older projects (for example Breadit, Chirp, ROFC, travel and earlier learning/code repositories). Their age or homepage metadata alone does not make them current projects. Do not bulk-import every owned repository into the homepage; the homepage is a curated project experience, not a GitHub repository mirror.
 
