@@ -81,7 +81,7 @@ test('all configured live project destinations are represented in the generated 
     'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
     'https://guitarlab.leenusdarnal.workers.dev/',
-    'https://github.com/leenusdarnal/ForgeKit#readme'
+    'https://leenusdarnal.github.io/ForgeKit/'
   ]) {
     assert.ok(html.includes(url), 'Missing project URL: ' + url);
   }
@@ -849,8 +849,8 @@ test('project cards and case studies share audience and first-step guidance', as
   const detail = await readFile(new URL('../src/routes/projects/[slug]/+page.svelte', import.meta.url), 'utf8');
   const quickStart = await readFile(new URL('../src/lib/ProjectQuickStart.svelte', import.meta.url), 'utf8');
 
-  assert.equal((catalogue.match(/audience: '/g) ?? []).length, 5);
-  assert.equal((catalogue.match(/firstAction: '/g) ?? []).length, 5);
+  assert.equal((catalogue.match(/audience: '/g) ?? []).length, 6);
+  assert.equal((catalogue.match(/firstAction: '/g) ?? []).length, 6);
   assert.match(homepage, /<ProjectQuickStart audience=\{projects\[0\]\.audience\}/);
   assert.match(homepage, /<ProjectQuickStart audience=\{project\.audience\}/);
   assert.match(detail, /<ProjectQuickStart audience=\{project\.audience\}/);
