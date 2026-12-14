@@ -28,9 +28,11 @@ const monitorWorkflow = await readFile(new URL('../.github/workflows/monitor-sit
 
 test('homepage includes a dated updates section with verified release links', () => {
   assert.match(html, /Recent improvements/);
-  assert.match(html, /11 Nov 2026/);
-  assert.match(html, /24 Nov 2026/);
-  assert.match(html, /GuitarLab joins the project space/);
+  assert.match(html, /15 Dec 2026/);
+  assert.match(html, /Find ForgeKit in the project catalogue/);
+  assert.match(html, /Salary Calculator destination corrected/);
+  assert.match(html, /Preview captures fail independently/);
+  assert.match(html, /Homepage health is reported separately/);
   assert.match(html, /Full change history/);
 });
 
