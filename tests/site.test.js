@@ -74,11 +74,11 @@ test('homepage is framed as a personal project space, not a job-search portfolio
   assert.doesNotMatch(source, /resume|résumé|download cv|hire me|open to work|job seeking|personal developer portfolio/i);
 });
 
-test('all existing live project destinations are preserved', () => {
+test('all configured live project destinations are represented in the generated homepage', () => {
   for (const url of [
     'https://pixelforge-studio-pied.vercel.app/',
     'https://react-metronome-dusky.vercel.app/',
-    'https://sikkim-government-salary-calculator.vercel.app/',
+    'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
     'https://guitarlab.leenusdarnal.workers.dev/'
   ]) {
@@ -86,17 +86,27 @@ test('all existing live project destinations are preserved', () => {
   }
 });
 
-test('daily uptime monitoring covers every live project demo', () => {
+test('ForgeKit homepage action points to its deployed documentation website', async () => {
+  const catalogue = await readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8');
+  const actions = await readFile(new URL('../src/lib/ProjectActions.svelte', import.meta.url), 'utf8');
+  assert.match(catalogue, /live: 'https:\/\/leenusdarnal\.github\.io\/ForgeKit\//);
+  assert.match(actions, /href=\{project\.live\}/);
+  assert.match(actions, /project\.slug === 'forgekit' \? 'Read Guide/);
+});
+
+test('daily uptime monitoring checks linked project demos independently from homepage availability', () => {
   for (const url of [
     'https://pixelforge-studio-pied.vercel.app/',
     'https://react-metronome-dusky.vercel.app/',
-    'https://sikkim-government-salary-calculator.vercel.app/',
+    'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
     'https://guitarlab.leenusdarnal.workers.dev/'
   ]) {
     assert.ok(monitorWorkflow.includes(url), 'Missing monitored project URL: ' + url);
   }
   assert.match(monitorWorkflow, /schedule:/);
+  assert.ok(monitorWorkflow.includes('  homepage:'), 'Homepage uptime must have its own job');
+  assert.ok(monitorWorkflow.includes('  linked-projects:'), 'Linked projects must have a separate job');
 });
 
 test('PixelCutout case study matches its current one-image product scope', () => {
@@ -126,6 +136,8 @@ test('PixelForge portfolio details match its current SvelteKit project', () => {
 
 test('salary calculator details match the current application and remain clearly non-authoritative', () => {
   assert.match(projectsSource, /not an official Government of Sikkim calculator/);
+  assert.ok(projectsSource.includes('https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/'));
+  assert.ok(projectsSource.includes('https://github.com/leenusdarnal/sikkim-govt-salary-calculator-'));
   assert.match(projectsSource, /stack: \['SvelteKit 3', 'Svelte 5', 'TypeScript', 'Tailwind CSS 4'\]/);
   assert.match(projectsSource, /23 pay levels · 794 cells/);
   assert.match(projectsSource, /Temporary-pay and arrears planners/);
@@ -844,8 +856,8 @@ test('project cards and case studies share audience and first-step guidance', as
   const detail = await readFile(new URL('../src/routes/projects/[slug]/+page.svelte', import.meta.url), 'utf8');
   const quickStart = await readFile(new URL('../src/lib/ProjectQuickStart.svelte', import.meta.url), 'utf8');
 
-  assert.equal((catalogue.match(/audience: '/g) ?? []).length, 5);
-  assert.equal((catalogue.match(/firstAction: '/g) ?? []).length, 5);
+  assert.equal((catalogue.match(/audience: '/g) ?? []).length, 6);
+  assert.equal((catalogue.match(/firstAction: '/g) ?? []).length, 6);
   assert.match(homepage, /<ProjectQuickStart audience=\{projects\[0\]\.audience\}/);
   assert.match(homepage, /<ProjectQuickStart audience=\{project\.audience\}/);
   assert.match(detail, /<ProjectQuickStart audience=\{project\.audience\}/);
@@ -1106,4 +1118,14 @@ test('new project entries reflect their source repository scope and maturity', a
   assert.ok(architectureExperiments.includes('Documentation-only project'));
   assert.ok(architectureExperiments.includes('application implementation has not started'));
   assert.ok(architectureExperiments.includes('Planned: SvelteKit + TypeScript'));
+});
+
+test('ForgeKit is listed as a guide-first engineering project, not a hosted application', () => {
+  assert.match(projectsSource, /name: 'ForgeKit'/);
+  assert.match(projectsSource, /language-agnostic, guide-first project-starting methodology/);
+  assert.match(projectsSource, /Five reusable agent skills/);
+  assert.match(projectsSource, /not a runnable application or code generator/);
+  assert.match(source, /project\.visual === 'forgekit'/);
+  assert.match(projectActions, /project\.slug === 'forgekit' \? 'Read Guide/);
+  assert.match(projectDetailSource, /project\.slug === 'forgekit' \? 'TechArticle'/);
 });

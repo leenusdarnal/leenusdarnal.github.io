@@ -13,28 +13,63 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  uptime:
+  homepage:
+    name: Homepage availability
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check GitHub Pages homepage
+        shell: bash
+        run: |
+          set -uo pipefail
+          url="https://leenusdarnal.github.io/"
+          checked_at="$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+          if status="$(curl --location --silent --show-error --output /dev/null --write-out '%{http_code}' --connect-timeout 10 --max-time 30 --max-redirs 5 "$url" 2>/dev/null)"; then
+            result="PASS"
+          else
+            status="request error"
+            result="FAIL"
+          fi
+
+          {
+            echo "# Homepage availability"
+            echo
+            echo "**Checked at:** ${checked_at}"
+            echo
+            echo "| Result | HTTP status | URL |"
+            echo "| --- | ---: | --- |"
+            printf '| %s | %s | [%s](%s) |\n' "$result" "$status" "$url" "$url"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          printf '%s %s %s\n' "$result" "$status" "$url"
+          if [[ "$status" != "200" ]]; then
+            exit 1
+          fi
+
+  linked-projects:
+    name: Linked project availability (independent of homepage)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check portfolio and project demos
+      - name: Check linked application endpoints
         shell: bash
         run: |
           set -uo pipefail
           checked_at="$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
           urls=(
-            "https://leenusdarnal.github.io/"
             "https://pixelforge-studio-pied.vercel.app/"
             "https://react-metronome-dusky.vercel.app/"
-            "https://sikkim-government-salary-calculator.vercel.app/"
+            "https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/"
             "https://pixelcutout-three.vercel.app/"
             "https://guitarlab.leenusdarnal.workers.dev/"
           )
           failures=()
           {
-            echo "# Live-site availability check"
+            echo "# Linked project availability"
             echo
             echo "**Checked at:** ${checked_at}"
+            echo
+            echo "This job checks external project applications separately. A failure here does not change the homepage availability result."
             echo
             echo "| Result | HTTP status | URL |"
             echo "| --- | ---: | --- |"
@@ -59,12 +94,12 @@ jobs:
 
           {
             echo
-            echo "**Summary:** $(( ${#urls[@]} - ${#failures[@]} )) of ${#urls[@]} endpoints returned HTTP 200."
+            echo "**Summary:** $(( ${#urls[@]} - ${#failures[@]} )) of ${#urls[@]} linked applications returned HTTP 200."
           } >> "$GITHUB_STEP_SUMMARY"
 
           if (( ${#failures[@]} > 0 )); then
             echo
-            echo "Failures:"
+            echo "Linked-project failures:"
             printf -- '- %s\n' "${failures[@]}"
             exit 1
           fi

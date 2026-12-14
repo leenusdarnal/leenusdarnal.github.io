@@ -5,7 +5,7 @@
  * UI components own only presentation; route files select records by slug.
  */
 export type ProjectCategory = 'client-compute' | 'full-stack' | 'svelte' | 'react';
-export type ProjectVisual = 'pixel' | 'metro' | 'salary' | 'cutout' | 'guitar';
+export type ProjectVisual = 'pixel' | 'metro' | 'salary' | 'cutout' | 'guitar' | 'forgekit';
 
 export interface ProjectRecord {
   number: string;
@@ -128,8 +128,8 @@ export const projects: readonly ProjectRecord[] = [
     firstAction: 'Choose a pay level and basic-pay cell, set the DA rate and calculate the base estimate.',
     stack: ['SvelteKit 3', 'Svelte 5', 'TypeScript', 'Tailwind CSS 4'],
     features: ['23 pay levels · 794 cells', 'Temporary-pay and arrears planners', 'GPF, service history and payslip tools'],
-    live: 'https://sikkim-government-salary-calculator.vercel.app/',
-    source: 'https://github.com/leenusdarnal/SIKKIM-GOVERNMENT-SALARY-CALCULATOR',
+    live: 'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
+    source: 'https://github.com/leenusdarnal/sikkim-govt-salary-calculator-',
     visual: 'salary',
     caseStudy: {
       category: 'Reference tool · Sikkim',
@@ -149,7 +149,7 @@ export const projects: readonly ProjectRecord[] = [
       ],
       previewImage: '/images/project-previews/salary-calculator.jpg',
       previewAlt: 'Live Sikkim Government Salary Calculator interface showing the pay-level, basic-pay and DA selection workflow.',
-      previewSourceUrl: 'https://sikkim-government-salary-calculator.vercel.app/',
+      previewSourceUrl: 'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
       previewSourceLabel: 'live application',
       previewWidth: 1440,
       previewHeight: 900
@@ -236,6 +236,31 @@ export const projects: readonly ProjectRecord[] = [
         { question: 'Have all 152 lessons been musically reviewed?', answer: 'The repository explicitly warns that a lesson record existing or passing schema validation does not by itself mean its teaching has completed human musical review. Curriculum audit and remediation remain tracked work.' },
         { question: 'Can I create an account?', answer: 'Optional email/password and Google/GitHub OAuth code is present, but production account activation remains gated on database migrations, credentials and provider configuration. Accounts do not enable cloud learner-data synchronisation.' }
       ]
+    }
+  },
+  {
+    number: '06',
+    slug: 'forgekit',
+    categories: [],
+    name: 'ForgeKit',
+    type: 'ENGINEERING GUIDE · AI-ASSISTED DEVELOPMENT',
+    description: 'A language-agnostic, guide-first project-starting methodology for building software with AI agents: scope work, document decisions, verify changes and maintain projects with evidence.',
+    audience: 'Developers and teams who want a repeatable, technology-neutral way to work with AI coding agents.',
+    firstAction: 'Start with the Product Charter, then follow the First Project Workflow and adapt the project brief and agent instructions.',
+    stack: ['Markdown', 'Agent skills', 'Reusable templates', 'Optional MCP guidance'],
+    features: ['End-to-end project lifecycle guidance', 'Five reusable agent skills', 'Quality gates, templates and cross-agent guidance'],
+    live: 'https://leenusdarnal.github.io/ForgeKit/',
+    source: 'https://github.com/leenusdarnal/ForgeKit',
+    visual: 'forgekit',
+    caseStudy: {
+      category: 'Engineering methodology · AI-assisted development',
+      summary: 'A language-agnostic project-starting guide that helps people and AI agents move from an idea to a scoped, documented, tested and maintainable software project.',
+      description: 'ForgeKit is intentionally guide-first. It provides a reusable project lifecycle, agent operating instructions, quality standards, skills and copy-ready templates. It is not an application scaffold, framework starter or prescribed technology stack. The canonical guidance lives in the repository; its optional documentation website is a presentation layer.',
+      role: 'Independent open-source project',
+      highlights: ['Repeatable discovery-to-maintenance workflow', 'Five skills for research, spec-driven development, debugging, production review and threat modelling', 'Copy-ready briefs, agent instructions, specifications, decisions, verification and handover templates', 'Evidence-led quality gates and cross-agent portability guidance'],
+      approach: ['Begin with the Product Charter and First Project Workflow; use the full starter guide when deeper lifecycle detail is needed.', 'Trace outcomes through requirements, acceptance criteria, implementation slices, tests and evidence.', 'Choose only the skills and optional integrations relevant to the project; ForgeKit does not require a provider, account or paid service.', 'Treat repository Markdown as the source of truth; the documentation website is a searchable presentation layer.'],
+      constraints: ['ForgeKit is a methodology and documentation toolkit, not a runnable application or code generator.', 'It does not promise bug-free software; it provides practices for reducing avoidable mistakes and exposing uncertainty.', 'The documentation website is published to GitHub Pages at https://leenusdarnal.github.io/ForgeKit/ from the ForgeKit repository workflow.'],
+      nextSteps: ['Continue validating the workflow across real owner projects and supported AI coding agents.', 'Keep templates, skills and quality gates aligned as the methodology evolves.']
     }
   },
 ];
