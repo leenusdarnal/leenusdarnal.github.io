@@ -856,8 +856,8 @@ test('project cards and case studies share audience and first-step guidance', as
   const detail = await readFile(new URL('../src/routes/projects/[slug]/+page.svelte', import.meta.url), 'utf8');
   const quickStart = await readFile(new URL('../src/lib/ProjectQuickStart.svelte', import.meta.url), 'utf8');
 
-  assert.equal((catalogue.match(/audience: '/g) ?? []).length, 6);
-  assert.equal((catalogue.match(/firstAction: '/g) ?? []).length, 6);
+  assert.equal((catalogue.match(/audience: '/g) ?? []).length, 7);
+  assert.equal((catalogue.match(/firstAction: '/g) ?? []).length, 7);
   assert.match(homepage, /<ProjectQuickStart audience=\{projects\[0\]\.audience\}/);
   assert.match(homepage, /<ProjectQuickStart audience=\{project\.audience\}/);
   assert.match(detail, /<ProjectQuickStart audience=\{project\.audience\}/);
@@ -1128,4 +1128,15 @@ test('ForgeKit is listed as a guide-first engineering project, not a hosted appl
   assert.match(source, /project\.visual === 'forgekit'/);
   assert.match(projectActions, /project\.slug === 'forgekit' \? 'Read Guide/);
   assert.match(projectDetailSource, /project\.slug === 'forgekit' \? 'TechArticle'/);
+});
+
+
+test('MeshSpace is a featured live 3D workspace with documented format and storage limits', () => {
+  assert.match(projectsSource, /name: 'MeshSpace'/);
+  assert.match(projectsSource, /live: 'https:\/\/leenusdarnal\.github\.io\/MeshSpace\//);
+  assert.match(projectsSource, /GLB\/GLTF, OBJ and STL model import with an 80 MB per-file limit/);
+  assert.match(projectsSource, /does not generate closed section caps/);
+  assert.match(projectsSource, /not an independent clean-profile network or storage certification/);
+  assert.match(source, /project\.visual === 'meshspace'/);
+  assert.match(projectActions, /project\.slug === 'meshspace' \? 'Open Viewer/);
 });

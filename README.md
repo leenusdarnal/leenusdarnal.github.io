@@ -58,7 +58,7 @@ The homepage keeps project discovery filter-free and includes a short FAQ for pr
 
 ## Project notes
 
-The site has dedicated project notes for PixelForge Studio, Metronome, Sikkim Government Salary Calculator, PixelCutout and GuitarLab. GuitarLab is linked to its Cloudflare Workers application and its repository-backed case study records the documented local-first learner-data model and curriculum-review caveats. The source-only experiments include Breadit, Chirp and ROFC Web Hub, plus Bible Study as a documentation-only product and architecture project; no live app is implied for those repositories.
+The site has dedicated project notes for PixelForge Studio, MeshSpace, Metronome, Sikkim Government Salary Calculator, PixelCutout, GuitarLab and ForgeKit. MeshSpace is presented as a live 3D model viewer; its notes document supported model formats, unit caveats, device-local storage and clipping limits. GuitarLab is linked to its Cloudflare Workers application and its repository-backed case study records the documented local-first learner-data model and curriculum-review caveats. ForgeKit is a guide-first engineering methodology, not a runnable application or code generator. The source-only experiments include Breadit, Chirp and ROFC Web Hub, plus Bible Study as a documentation-only product and architecture project; no live app is implied for those repositories.
 
 ## Site quality
 

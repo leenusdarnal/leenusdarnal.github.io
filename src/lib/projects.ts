@@ -5,7 +5,7 @@
  * UI components own only presentation; route files select records by slug.
  */
 export type ProjectCategory = 'client-compute' | 'full-stack' | 'svelte' | 'react';
-export type ProjectVisual = 'pixel' | 'metro' | 'salary' | 'cutout' | 'guitar' | 'forgekit';
+export type ProjectVisual = 'pixel' | 'meshspace' | 'metro' | 'salary' | 'cutout' | 'guitar' | 'forgekit';
 
 export interface ProjectRecord {
   number: string;
@@ -83,6 +83,49 @@ export const projects: readonly ProjectRecord[] = [
   },
   {
     number: '02',
+    slug: 'meshspace',
+    categories: ['svelte'],
+    name: 'MeshSpace',
+    type: '3D MODEL VIEWER · BROWSER WORKSPACE',
+    description: 'Inspect 3D models in your browser with orbit, zoom, camera views, measurements and clipping. Explore public presets or import GLB/GLTF, OBJ and STL files.',
+    audience: 'Designers, makers and anyone who needs to view or inspect 3D models on a phone, tablet or desktop.',
+    firstAction: 'Open a public preset to explore the viewer, or import a GLB/GLTF, OBJ or STL model (up to 80 MB).',
+    stack: ['SvelteKit 3', 'Svelte 5', 'TypeScript', 'Three.js', 'Tailwind CSS 4'],
+    features: ['Interactive 3D viewer and camera presets', 'Distance and angle measurement', 'Device-local model library'],
+    live: 'https://leenusdarnal.github.io/MeshSpace/',
+    source: 'https://github.com/leenusdarnal/MeshSpace',
+    visual: 'meshspace',
+    caseStudy: {
+      category: '3D model viewer · Browser workspace',
+      summary: 'A mobile-first browser workspace for viewing, measuring and inspecting 3D models with public presets and device-local storage.',
+      description: 'MeshSpace provides a Three.js viewer for exploring public presets and inspecting personal 3D models. Its documented workflow includes orbit and zoom controls, camera presets, distance and angle measurements, clipping, model inspection and PNG viewport export.',
+      role: 'Independent project',
+      highlights: [
+        'Orbit, zoom, camera presets and reset controls',
+        'Two-point distance and three-point angle measurements',
+        'Adjustable clipping plane and PNG viewport export',
+        'GLB/GLTF, OBJ and STL model import with an 80 MB per-file limit',
+        'Mesh, material, vertex and triangle inspection with per-mesh visibility controls',
+        'A device-local IndexedDB library and a versioned offline application shell'
+      ],
+      approach: [
+        'The application uses SvelteKit 3, Svelte 5, TypeScript, Tailwind CSS 4 and Three.js.',
+        'The repository documents client-side model processing and says model files are not uploaded to a MeshSpace server.',
+        'GLB/GLTF dimensions are converted from metres to millimetres; OBJ/STL dimensions retain their source units because those formats do not standardize units.',
+        'The deployed viewer includes public presets and a device-local model library. The homepage browser check verified sample switching, preset opening, orbit, zoom, camera views and model inspection.'
+      ],
+      constraints: [
+        'Imported files have an 80 MB per-file limit; practical performance also depends on model complexity and device resources.',
+        'GLTF files must have embedded buffers and URI-based images. OBJ material sidecars are not loaded; STL uses a neutral material and does not preserve file colours.',
+        'STEP/STP and FBX are not supported for direct rendering. Draco and KTX2/Basis decoding are not enabled.',
+        'The clipping plane hides one side of the model but does not generate closed section caps.',
+        'Offline storage is not a backup: browser data can be cleared or evicted. Keep original model files elsewhere.'
+      ],
+      privacy: 'MeshSpace documentation says models are processed in the browser and model files are not uploaded to a MeshSpace server. Saved models use IndexedDB in the current browser profile; that storage can be cleared or evicted and is not a backup. These are repository-documented behaviours, not an independent clean-profile network or storage certification.'
+    }
+  },
+  {
+    number: '03',
     slug: 'metronome',
     categories: ['react'],
     name: 'Metronome',
@@ -118,7 +161,7 @@ export const projects: readonly ProjectRecord[] = [
     }
   },
   {
-    number: '03',
+    number: '04',
     slug: 'sikkim-government-salary-calculator',
     categories: [],
     name: 'Sikkim Government Salary Calculator',
@@ -156,7 +199,7 @@ export const projects: readonly ProjectRecord[] = [
     }
   },
   {
-    number: '04',
+    number: '05',
     slug: 'pixelcutout',
     categories: ['client-compute', 'svelte'],
     name: 'PixelCutout',
@@ -193,7 +236,7 @@ export const projects: readonly ProjectRecord[] = [
     }
   },
   {
-    number: '05',
+    number: '06',
     slug: 'guitarlab',
     categories: ['svelte'],
     name: 'GuitarLab',
@@ -239,7 +282,7 @@ export const projects: readonly ProjectRecord[] = [
     }
   },
   {
-    number: '06',
+    number: '07',
     slug: 'forgekit',
     categories: [],
     name: 'ForgeKit',

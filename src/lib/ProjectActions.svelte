@@ -5,6 +5,7 @@
   /** @type {Map<string, string[]>} */
   const architecture = new Map([
     ['pixelforge-studio', ['Browser-based image editing with a canvas-oriented workflow.', 'Published features include layers, masks, selection tools, editable text and local .pfs project files.', 'Offline-first behaviour and local autosaves are described in the project notes. Runtime details such as WebGPU, ONNX or worker isolation are not asserted here.']],
+    ['meshspace', ['SvelteKit, Svelte 5, TypeScript, Tailwind CSS 4 and Three.js viewer.', 'The live homepage check verified public sample switching, preset opening, orbit/zoom, camera views and model inspection.', 'The repository documents local model processing and IndexedDB storage; runtime network/storage certification has not been completed.']],
     ['metronome', ['React + TypeScript + Vite application.', 'Published functionality includes tempo control, playback and selectable time signatures.', 'The current homepage does not document backend services or a server-side feed architecture.']],
     ['sikkim-government-salary-calculator', ['Standalone browser reference calculator built with JavaScript, HTML and CSS.', 'Estimates gross pay, common deductions and in-hand salary.', 'It is an independent estimate tool, not an official Government of Sikkim calculator.']],
     ['pixelcutout', ['SvelteKit application using Transformers.js and ONNX Runtime.', 'Published features include AI and no-AI removal modes, local erase/restore tools and PNG, JPEG and WebP export.', 'The homepage describes local image handling; exact model/provider selection is not specified here.']]
@@ -39,7 +40,7 @@
 </script>
 
 <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm">
-  {#if project.live}<a href={project.live} target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">{project.slug === 'forgekit' ? 'Read Guide ↗' : 'Launch App ↗'}</a>{/if}
+  {#if project.live}<a href={project.live} target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] hover:underline">{project.slug === 'forgekit' ? 'Read Guide ↗' : project.slug === 'meshspace' ? 'Open Viewer ↗' : 'Launch App ↗'}</a>{/if}
   <a href={project.source} target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Source Code ↗</a>
   <a href={"/projects/" + project.slug + "/"} class="font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Project Notes ↗</a>
   <button type="button" class="clone-button" onclick={copyClone} aria-label="Copy git clone command" title="Copy git clone command">{copied ? 'Copied!' : '⧉ Clone'}</button>
