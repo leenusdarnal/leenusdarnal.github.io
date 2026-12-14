@@ -96,7 +96,9 @@ test('daily uptime monitoring checks linked project demos independently from hom
   ]) {
     assert.ok(monitorWorkflow.includes(url), 'Missing monitored project URL: ' + url);
   }
-  assert.match(monitorWorkflow, /schedule:/);\n  assert.match(monitorWorkflow, /homepage:\\n/);\n  assert.match(monitorWorkflow, /linked-projects:/);
+  assert.match(monitorWorkflow, /schedule:/);
+  assert.ok(monitorWorkflow.includes('  homepage:'), 'Homepage uptime must have its own job');
+  assert.ok(monitorWorkflow.includes('  linked-projects:'), 'Linked projects must have a separate job');
 });
 
 test('PixelCutout case study matches its current one-image product scope', () => {
@@ -125,7 +127,9 @@ test('PixelForge portfolio details match its current SvelteKit project', () => {
 });
 
 test('salary calculator details match the current application and remain clearly non-authoritative', () => {
-  assert.match(projectsSource, /not an official Government of Sikkim calculator/);\n  assert.match(projectsSource, /https:\\/\\/leenusdarnal\\.github\\.io\\/sikkim-govt-salary-calculator-\\//);\n  assert.match(projectsSource, /https:\\/\\/github\\.com\\/leenusdarnal\\/sikkim-govt-salary-calculator-/);
+  assert.match(projectsSource, /not an official Government of Sikkim calculator/);
+  assert.ok(projectsSource.includes('https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/'));
+  assert.ok(projectsSource.includes('https://github.com/leenusdarnal/sikkim-govt-salary-calculator-'));
   assert.match(projectsSource, /stack: \['SvelteKit 3', 'Svelte 5', 'TypeScript', 'Tailwind CSS 4'\]/);
   assert.match(projectsSource, /23 pay levels · 794 cells/);
   assert.match(projectsSource, /Temporary-pay and arrears planners/);

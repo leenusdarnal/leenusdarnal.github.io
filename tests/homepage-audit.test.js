@@ -27,7 +27,10 @@ test('Metronome preview is captured from its live application and deployed as a 
   assert.ok(captureScript.includes("name: 'Metronome'"));
   assert.ok(captureScript.includes("file: 'metronome-preview.png'"));
   assert.ok(captureScript.includes("outputDirectory: 'static/images'"));
-  assert.ok(captureScript.includes("url: 'https://react-metronome-dusky.vercel.app/'"));\n  assert.ok(captureScript.includes("url: 'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/'"));\n  assert.ok(captureScript.includes("status: 'stale-preserved'"));\n  assert.ok(captureScript.includes('GITHUB_STEP_SUMMARY'));
+  assert.ok(captureScript.includes("url: 'https://react-metronome-dusky.vercel.app/'"));
+  assert.ok(captureScript.includes("url: 'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/'"));
+  assert.ok(captureScript.includes("status: 'stale-preserved'"));
+  assert.ok(captureScript.includes('GITHUB_STEP_SUMMARY'));
   assert.ok(captureScript.includes("expectedText: 'Metronome'"));
   assert.ok(captureScript.includes("target.file.toLowerCase().endsWith('.png') ? 'png' : 'jpeg'"));
   assert.ok(projects.includes("previewSourceUrl: 'https://react-metronome-dusky.vercel.app/'"));
