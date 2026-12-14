@@ -80,7 +80,8 @@ test('all configured live project destinations are represented in the generated 
     'https://react-metronome-dusky.vercel.app/',
     'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
-    'https://guitarlab.leenusdarnal.workers.dev/'
+    'https://guitarlab.leenusdarnal.workers.dev/',
+    'https://github.com/leenusdarnal/ForgeKit#readme'
   ]) {
     assert.ok(html.includes(url), 'Missing project URL: ' + url);
   }
@@ -1110,4 +1111,14 @@ test('new project entries reflect their source repository scope and maturity', a
   assert.ok(architectureExperiments.includes('Documentation-only project'));
   assert.ok(architectureExperiments.includes('application implementation has not started'));
   assert.ok(architectureExperiments.includes('Planned: SvelteKit + TypeScript'));
+});
+
+test('ForgeKit is listed as a guide-first engineering project, not a hosted application', () => {
+  assert.match(projectsSource, /name: 'ForgeKit'/);
+  assert.match(projectsSource, /language-agnostic, guide-first project-starting methodology/);
+  assert.match(projectsSource, /Five reusable agent skills/);
+  assert.match(projectsSource, /not a runnable application or code generator/);
+  assert.match(source, /project\.visual === 'forgekit'/);
+  assert.match(projectActions, /project\.slug === 'forgekit' \? 'Read Guide/);
+  assert.match(projectDetailSource, /project\.slug === 'forgekit' \? 'TechArticle'/);
 });

@@ -18,7 +18,7 @@
     project
       ? serializeJsonLd({
           '@context': 'https://schema.org',
-          '@type': 'SoftwareApplication',
+          '@type': project.slug === 'forgekit' ? 'TechArticle' : 'SoftwareApplication',
           name: project.name,
           description: project.caseStudy.summary,
           url: project.live,
@@ -66,7 +66,7 @@
 
       <div class="mt-10 flex flex-wrap gap-3">
         {#if project.live}
-          <a href={project.live} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-contrast)] transition hover:-translate-y-0.5" style="color: var(--accent-contrast)">Open project ↗</a>
+          <a href={project.live} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-contrast)] transition hover:-translate-y-0.5" style="color: var(--accent-contrast)">{project.slug === 'forgekit' ? 'Read the guide ↗' : 'Open project ↗'}</a>
         {/if}
         <a href={project.source} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] px-5 py-3 text-sm font-semibold transition hover:border-[var(--accent)]">View source code ↗</a>
       </div>
@@ -85,11 +85,11 @@
       {:else}
         <aside class="mt-14 flex flex-col gap-3 rounded-3xl border border-[var(--line)] bg-[var(--panel)] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">Live application</p>
-            <p class="mt-2 text-sm leading-6 text-[var(--muted)]">A preview is not available yet. Open the live application to see its current interface.</p>
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">{project.slug === 'forgekit' ? 'Repository guide' : 'Live application'}</p>
+            <p class="mt-2 text-sm leading-6 text-[var(--muted)]">{project.slug === 'forgekit' ? 'ForgeKit is a documentation-first methodology, not a hosted application. Read the canonical guide and templates in its repository.' : 'A preview is not available yet. Open the live application to see its current interface.'}</p>
           </div>
           {#if project.live}
-            <a href={project.live} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-contrast)]" style="color: var(--accent-contrast)">View live app ↗</a>
+            <a href={project.live} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-contrast)]" style="color: var(--accent-contrast)">{project.slug === 'forgekit' ? 'Read the guide ↗' : 'View live app ↗'}</a>
           {/if}
         </aside>
       {/if}

@@ -248,6 +248,13 @@
                   <ProjectPreviewImage slug={project.slug} src={project.caseStudy.previewImage} alt="" width={project.caseStudy.previewWidth ?? 1440} height={project.caseStudy.previewHeight ?? 900} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 48vw, 560px" className="block h-auto w-full object-contain" />
                 </div>
                 <p class="absolute bottom-4 right-5 rounded-full bg-[var(--panel)]/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">Live application preview</p>
+              {:else if project.visual === 'forgekit'}
+                <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[220px]">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--accent)]">OUTCOME → EVIDENCE</span>
+                  <span class="mt-3 text-5xl font-semibold tracking-[-0.08em]">ForgeKit<span class="text-[var(--accent)]">.</span></span>
+                  <span class="mt-4 text-xs text-[var(--muted)]">Scope · Plan · Build · Verify · Maintain</span>
+                </div>
+                <p class="absolute bottom-4 right-5 rounded-full border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">Open-source engineering guide</p>
               {:else if project.visual === 'guitar'}
                 <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[#f4f3ec] p-5 shadow-xl sm:min-h-[220px]">
                   <img src="/images/project-icons/guitarlab-logo.svg" alt="" width="720" height="160" loading="lazy" decoding="async" class="h-auto w-full max-w-[460px] object-contain" />
