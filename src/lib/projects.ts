@@ -249,7 +249,7 @@ export const projects: readonly ProjectRecord[] = [
     firstAction: 'Start with the Product Charter, then follow the First Project Workflow and adapt the project brief and agent instructions.',
     stack: ['Markdown', 'Agent skills', 'Reusable templates', 'Optional MCP guidance'],
     features: ['End-to-end project lifecycle guidance', 'Five reusable agent skills', 'Quality gates, templates and cross-agent guidance'],
-    live: 'https://github.com/leenusdarnal/ForgeKit#readme',
+    live: 'https://leenusdarnal.github.io/ForgeKit/',
     source: 'https://github.com/leenusdarnal/ForgeKit',
     visual: 'forgekit',
     caseStudy: {
