@@ -202,3 +202,61 @@ Responsive/browser and accessibility QA passed in [#45134276100](https://github.
 ## Project structured data — 23 November 2026
 
 Added one schema.org `SoftwareApplication` JSON-LD block per prerendered project case study. It is built only from the shared catalogue's name, summary, case-study category, live URL and source URL. No ratings, prices or platform claims are asserted. The serializer escapes HTML-significant characters; smoke tests parse the emitted JSON for all four project pages and check required fields.
+
+
+## Current continuation checkpoint — 14 December 2026
+
+**Active blueprint:** [Homepage engineering blueprint and phased implementation plan](./HOMEPAGE-ENGINEERING-BLUEPRINT-2026-12-14.md)  
+**Current inspected main commit:** `2c0df36d939c13fce87ceb73c396292abe2028e0`  
+**Production host:** GitHub Pages only.
+
+The active blueprint supersedes the sequencing in older homepage roadmaps while preserving them as historical design and implementation evidence. The existing implementation is not to be rebuilt: the current site already includes the static SvelteKit architecture, shared project catalogue, project detail routes, theme/navigation, command palette/developer tools, Personal Space configurator, SEO/feed assets, responsive preview pipeline and multiple quality workflows.
+
+### Verified current baseline
+
+- The push-triggered SvelteKit verification and GitHub Pages deployment both succeeded for the inspected commit.
+- The post-deployment Lighthouse workflow completed successfully.
+- The catalogue currently contains five project records: PixelForge Studio, Metronome, Sikkim Government Salary Calculator, PixelCutout and GuitarLab.
+- The current homepage also keeps source/architecture experiments separate from the five project records.
+
+### Open failures and exact evidence
+
+- [Responsive browser QA run #49156170501](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49156170501) failed at the 360px profile because the assertion expected four cards but found five. Update the assertion to follow the catalogue; do not remove GuitarLab to satisfy a stale test.
+- [Preview capture run #49156170512](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49156170512) captured PixelForge and PixelCutout, then stopped when the old Salary Calculator Vercel URL returned HTTP 404.
+- [Scheduled monitor run #49350490477](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49350490477) recorded HTTP 200 for the homepage and four other linked applications; the old Salary Calculator Vercel URL returned HTTP 404. This was an external project URL failure, not a homepage outage.
+- The old Salary Calculator source path `leenusdarnal/SIKKIM-GOVERNMENT-SALARY-CALCULATOR` also returns 404. The replacement repository is `leenusdarnal/sikkim-govt-salary-calculator-`, with GitHub Pages enabled and a successful historical Pages deployment. Its README names `https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/` as the homepage. A live rendered-page fetch on 14 December 2026 confirmed the expected Sikkim Government Salary Calculator page content at that URL; the old Vercel URL returned 404. The next Phase 0 slice can correct the homepage source/live links, with a fresh check immediately before the change.
+- Three open PRs were visible at inspection: #106 (Actions setup-node 7.2.0), #89 (ImgBot) and #86 (TypeScript 7 major). Review separately; do not combine them with homepage work.
+
+### Resume order
+
+1. Read the active blueprint and preserve all existing verified capabilities.
+2. Correct the Salary Calculator source/live references to the renamed repository and verified GitHub Pages preview; recheck the destination at implementation time.
+3. Repair the responsive project-count assertion.
+4. Separate homepage availability from external-project availability and make preview capture resilient to one unavailable target.
+5. Run the full release gates and verify the deployed GitHub Pages site.
+6. Continue the later phases only after the baseline is green; record manual accessibility and runtime privacy work as not tested until evidence exists.
+
+Do not treat the historical 11 November checkpoint or the earlier four-project inventory above as the current repository state.
+
+
+## New project repository review — 14 December 2026
+
+The current owner repository inventory was checked against the homepage catalogue. The full disposition and evidence are recorded in [the active engineering blueprint](./HOMEPAGE-ENGINEERING-BLUEPRINT-2026-12-14.md#6a-new-project-review--14-december-2026).
+
+- **MeshSpace** — current GitHub Pages app returned the expected viewer shell; add as a featured live project after interaction verification.
+- **Gazette Desk** — live Vercel research interface; consider a research-preview card after confirming the intended public access and archive status. Keep the non-government disclaimer and source caveats.
+- **PDF Utils** — live GitHub Pages URL, but deployed landing page still describes a Viewer MVP while README lists a much broader toolkit. Reconcile before making feature claims.
+- **StillLex** — private-team project; Access setup and legal-source import remain incomplete; no production deployment. Do not present as live.
+- **WatchMovie** — documentation/architecture stage only; no working application. Do not present as live.
+- **Salary Calculator** — existing homepage entry, not a new product; the renamed repository and GitHub Pages preview were verified, so Phase 0 can correct the old source/live links.
+
+Do not bulk-import all owned repositories. The homepage remains a curated project experience rather than a mirror of the GitHub account.
+
+
+## ForgeKit homepage catalogue addition — 15 December 2026
+
+ForgeKit is included in the homepage implementation branch as a documentation/engineering guide, not as a hosted application. The catalogue entry points to the deployed [ForgeKit documentation website](https://leenusdarnal.github.io/ForgeKit/) and the repository source, describes its language-agnostic project lifecycle, five reusable skills, templates and evidence-led quality gates, and labels its primary action “Read Guide”. Its case-study notes state that ForgeKit is guide-first and is not an application scaffold or code generator. The documentation website is deployed on GitHub Pages at `https://leenusdarnal.github.io/ForgeKit/`; the canonical repository Markdown remains the source of truth.
+
+- Homepage implementation: [PR #108](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/108), branch commit `d0f9dcb78c4f449edf46c9942e2cfa2dadd1b159`.
+- This blueprint and handoff update records the same disposition; it does not merge either pull request or deploy the homepage.
+- Reconcile the catalogue count with the eventual reviewed main commit after PR #108 passes its full CI and is merged.
