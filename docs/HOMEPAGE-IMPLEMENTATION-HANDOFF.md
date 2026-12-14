@@ -237,3 +237,17 @@ The active blueprint supersedes the sequencing in older homepage roadmaps while 
 6. Continue the later phases only after the baseline is green; record manual accessibility and runtime privacy work as not tested until evidence exists.
 
 Do not treat the historical 11 November checkpoint or the earlier four-project inventory above as the current repository state.
+
+
+## New project repository review — 14 December 2026
+
+The current owner repository inventory was checked against the homepage catalogue. The full disposition and evidence are recorded in [the active engineering blueprint](./HOMEPAGE-ENGINEERING-BLUEPRINT-2026-12-14.md#6a-new-project-review--14-december-2026).
+
+- **MeshSpace** — current GitHub Pages app returned the expected viewer shell; add as a featured live project after interaction verification.
+- **Gazette Desk** — live Vercel research interface; consider a research-preview card after confirming the intended public access and archive status. Keep the non-government disclaimer and source caveats.
+- **PDF Utils** — live GitHub Pages URL, but deployed landing page still describes a Viewer MVP while README lists a much broader toolkit. Reconcile before making feature claims.
+- **StillLex** — private-team project; Access setup and legal-source import remain incomplete; no production deployment. Do not present as live.
+- **WatchMovie** — documentation/architecture stage only; no working application. Do not present as live.
+- **Salary Calculator** — existing homepage entry, not a new product; the renamed repository and GitHub Pages preview were verified, so Phase 0 can correct the old source/live links.
+
+Do not bulk-import all owned repositories. The homepage remains a curated project experience rather than a mirror of the GitHub account.

@@ -104,6 +104,31 @@ The homepage also has a separate source/architecture experiments section. The in
 
 These capabilities are existing work. Implementation slices must modify or extend them, not recreate them.
 
+## 6A. New-project review — 14 December 2026
+
+The owner-visible repository inventory was checked against the five homepage catalogue entries and the current source/architecture experiments. Repositories created or actively developed after the 24 November homepage checkpoint were inspected by repository metadata, README, recent commits and live destination where available.
+
+| Project | Repository / last observed update | Evidence from source and live destination | Homepage disposition |
+| --- | --- | --- | --- |
+| **MeshSpace** | [MeshSpace](https://github.com/leenusdarnal/MeshSpace) · created 12 Dec; pushed 14 Dec | SvelteKit 3, Svelte 5, TypeScript, Tailwind 4 and Three.js. README documents model viewing/import, orbit/zoom, measurements, clipping, PNG export, local IndexedDB library, PWA/offline shell and format limitations. The [GitHub Pages app](https://leenusdarnal.github.io/MeshSpace/) returned the expected live viewer shell on 14 Dec. | **Add as a featured live project in Phase 1.** Strongest new candidate; validate the full interaction in a real browser before claiming every README capability. Keep its device-local storage and format caveats visible in project notes. |
+| **PDF Utils** | [pdf-utils](https://github.com/leenusdarnal/pdf-utils) · created 25 Nov; pushed 12 Dec | README describes a broad local PDF toolkit (view/organize/annotate/convert/compare/repair/protect) and detailed privacy/document-fidelity constraints. The [GitHub Pages URL](https://leenusdarnal.github.io/pdf-utils/) is live, but the fetched deployed page still labels the product "Viewer MVP in progress" and lists many operations as planned. | **Add as a preview/early-access project only after deployment/source reconciliation.** Do not copy the full README feature list into the homepage until the deployed app visibly exposes those features and tests pass. |
+| **Gazette Desk** | [sikkim-gazette-research-desk](https://github.com/leenusdarnal/sikkim-gazette-research-desk) · created 1 Dec; pushed 12 Dec | SvelteKit research interface; live [Gazette Desk](https://gazette-desk.vercel.app/) returned its search landing page. README describes live official-portal search, metadata archive, stable detail pages, source PDF reader and bounded OCR. It explicitly says it is not an official government site and that completeness, fingerprint coverage, backup/restore, access decision and other release gates remain open. | **Add as a clearly labelled research preview in Phase 1**, subject to confirming the intended public access decision and live search/archive behaviour. Preserve independent/non-government disclaimer and official-PDF source attribution. |
+| **StillLex** | [StillLex](https://github.com/leenusdarnal/stilllex) · created 1 Dec; pushed 1 Dec | Private-team legal/regulatory knowledge product. README reports application shell, D1 schema/FTS, source register, document catalogue, audit/history and authorization work, but Access still needs enabling/configuration, no production deployment exists and no official legal source documents have been imported. | **Do not add as a live project.** Optionally add to the source-only workshop section in Phase 1, clearly marked private-team / source-only / pre-deployment. Do not imply legal corpus completeness or production security readiness. |
+| **WatchMovie** | [WatchMovie](https://github.com/leenusdarnal/WatchMovie) · created 30 Nov; pushed 9 Dec | README says documentation and architecture stage; initial implementation plan only. No deployed application or runtime is claimed. Scope is authorized media sources; it explicitly excludes DRM/subscription bypass. | **Documentation-only, defer from featured projects.** It can be listed in the workshop only if the owner wants early concepts displayed; label as specification-stage and avoid suggesting a working streaming service. |
+| **Salary Calculator repository rename** | [sikkim-govt-salary-calculator-](https://github.com/leenusdarnal/sikkim-govt-salary-calculator-) · created 27 Nov; pushed 28 Nov | Existing homepage entry, not a new product. Its [GitHub Pages preview](https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/) was fetched successfully on 14 Dec; the old Vercel URL returns 404. | **Correct existing links in Phase 0.** Keep the independent-preview / non-official salary-calculation caveat. |
+
+### New-project ordering
+
+1. MeshSpace — strongest candidate for a new featured live application.
+2. Gazette Desk — strong candidate for a clearly labelled research preview after public-access and archive caveats are reflected.
+3. PDF Utils — live destination exists, but the deployed page and README disagree on implementation maturity; reconcile before feature claims.
+4. StillLex — optional source-only/private-team entry, not a live app.
+5. WatchMovie — optional documentation-only concept; not a featured application.
+
+The repository list also contains older projects (for example Breadit, Chirp, ROFC, travel and earlier learning/code repositories). Their age or homepage metadata alone does not make them current projects. Do not bulk-import every owned repository into the homepage; the homepage is a curated project experience, not a GitHub repository mirror.
+
+
+
 ## 7. Baseline audit and evidence
 
 ### Repository baseline
@@ -177,13 +202,13 @@ Slices:
 
 - Audit the hero and navigation against HP-01; retain direct access to the most useful projects.
 - Update the Recent improvements section from merged, verified work only. Remove stale dates and claims that no longer describe the current site.
-- Reconcile README, project catalogue, homepage cards and case-study copy for project names, status, descriptions, feature limits and links.
+- Reconcile README, project catalogue, homepage cards and case-study copy for project names, status, descriptions, feature limits and links. Add MeshSpace as a featured live project; evaluate Gazette Desk as a research preview; reconcile PDF Utils maturity before adding feature claims; decide whether StillLex and WatchMovie belong in the source-only workshop.
 - Check the distinction between live apps, previews, source-only experiments and documentation-only work.
 - Review mobile navigation and section order using the existing responsive design; change only friction found in testing.
 
 Acceptance:
 
-- A first-time visitor can identify the site's purpose and reach a project in one clear action.
+- A first-time visitor can identify the site's purpose and reach a project in one clear action. MeshSpace is represented as a live featured application; Gazette Desk/PDF Utils are labelled according to verified preview maturity; StillLex/WatchMovie are not represented as live products.
 - Every visible project status and claim is supported by a current source or dated verification.
 - No duplicate or contradictory project facts appear between the homepage and project detail page.
 - Navigation remains keyboard-operable, touch-friendly and understandable at narrow widths.
