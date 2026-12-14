@@ -1,4 +1,4 @@
-import { mkdir } from 'node:fs/promises';
+import { appendFile, mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 const outputDirectory = 'static/images/project-previews';
@@ -22,7 +22,7 @@ const targets = [
   {
     name: 'Sikkim Government Salary Calculator',
     file: 'salary-calculator.jpg',
-    url: 'https://sikkim-government-salary-calculator.vercel.app/',
+    url: 'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     expectedText: 'Sikkim Government Salary Calculator',
     colorScheme: 'light'
   },
@@ -38,19 +38,23 @@ const targets = [
 
 await mkdir(outputDirectory, { recursive: true });
 const browser = await chromium.launch({ headless: true });
+const results = [];
 
 try {
   for (const target of targets) {
     const targetOutputDirectory = target.outputDirectory ?? outputDirectory;
-    await mkdir(targetOutputDirectory, { recursive: true });
-    const context = await browser.newContext({
-      viewport,
-      deviceScaleFactor: 1,
-      colorScheme: target.colorScheme,
-      reducedMotion: 'reduce'
-    });
+    const path = `${targetOutputDirectory}/${target.file}`;
+    let context;
 
     try {
+      await mkdir(targetOutputDirectory, { recursive: true });
+      context = await browser.newContext({
+        viewport,
+        deviceScaleFactor: 1,
+        colorScheme: target.colorScheme,
+        reducedMotion: 'reduce'
+      });
+
       const page = await context.newPage();
       const response = await page.goto(target.url, {
         waitUntil: 'domcontentloaded',
@@ -68,7 +72,6 @@ try {
       );
       await page.waitForTimeout(1200);
 
-      const path = `${targetOutputDirectory}/${target.file}`;
       const screenshotType = target.file.toLowerCase().endsWith('.png') ? 'png' : 'jpeg';
       await page.screenshot({
         path,
@@ -78,11 +81,34 @@ try {
         animations: 'disabled'
       });
 
+      results.push({ name: target.name, status: 'captured', path, httpStatus: response.status() });
       console.log(`Captured ${target.name}: ${path} (${response.status()})`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      results.push({ name: target.name, status: 'stale-preserved', path, error: message });
+      console.warn(`::warning title=Project preview not refreshed::${target.name}: ${message}. Existing screenshot was left untouched.`);
     } finally {
-      await context.close();
+      await context?.close();
     }
   }
 } finally {
   await browser.close();
+}
+
+const captured = results.filter(result => result.status === 'captured').length;
+const failed = results.filter(result => result.status !== 'captured');
+const summary = [
+  '# Project preview capture',
+  '',
+  `**Result:** ${captured}/${results.length} screenshots refreshed. Failed targets retain their previous screenshot when one exists.`,
+  '',
+  '| Project | Result | Details |',
+  '| --- | --- | --- |',
+  ...results.map(result => `| ${result.name} | ${result.status} | ${result.error ?? result.path} |`),
+  ''
+].join('\n');
+
+console.log(summary);
+if (process.env.GITHUB_STEP_SUMMARY) {
+  await appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
 }

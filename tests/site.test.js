@@ -74,11 +74,11 @@ test('homepage is framed as a personal project space, not a job-search portfolio
   assert.doesNotMatch(source, /resume|résumé|download cv|hire me|open to work|job seeking|personal developer portfolio/i);
 });
 
-test('all existing live project destinations are preserved', () => {
+test('all configured live project destinations are represented in the generated homepage', () => {
   for (const url of [
     'https://pixelforge-studio-pied.vercel.app/',
     'https://react-metronome-dusky.vercel.app/',
-    'https://sikkim-government-salary-calculator.vercel.app/',
+    'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
     'https://guitarlab.leenusdarnal.workers.dev/'
   ]) {
@@ -86,17 +86,17 @@ test('all existing live project destinations are preserved', () => {
   }
 });
 
-test('daily uptime monitoring covers every live project demo', () => {
+test('daily uptime monitoring checks linked project demos independently from homepage availability', () => {
   for (const url of [
     'https://pixelforge-studio-pied.vercel.app/',
     'https://react-metronome-dusky.vercel.app/',
-    'https://sikkim-government-salary-calculator.vercel.app/',
+    'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
     'https://guitarlab.leenusdarnal.workers.dev/'
   ]) {
     assert.ok(monitorWorkflow.includes(url), 'Missing monitored project URL: ' + url);
   }
-  assert.match(monitorWorkflow, /schedule:/);
+  assert.match(monitorWorkflow, /schedule:/);\n  assert.match(monitorWorkflow, /homepage:\\n/);\n  assert.match(monitorWorkflow, /linked-projects:/);
 });
 
 test('PixelCutout case study matches its current one-image product scope', () => {
@@ -125,7 +125,7 @@ test('PixelForge portfolio details match its current SvelteKit project', () => {
 });
 
 test('salary calculator details match the current application and remain clearly non-authoritative', () => {
-  assert.match(projectsSource, /not an official Government of Sikkim calculator/);
+  assert.match(projectsSource, /not an official Government of Sikkim calculator/);\n  assert.match(projectsSource, /https:\\/\\/leenusdarnal\\.github\\.io\\/sikkim-govt-salary-calculator-\\//);\n  assert.match(projectsSource, /https:\\/\\/github\\.com\\/leenusdarnal\\/sikkim-govt-salary-calculator-/);
   assert.match(projectsSource, /stack: \['SvelteKit 3', 'Svelte 5', 'TypeScript', 'Tailwind CSS 4'\]/);
   assert.match(projectsSource, /23 pay levels · 794 cells/);
   assert.match(projectsSource, /Temporary-pay and arrears planners/);

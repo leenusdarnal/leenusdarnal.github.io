@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 const baseUrl = (process.env.SITE_URL || 'https://leenusdarnal.github.io/').replace(/\/$/, '') + '/';
 const outputDir = 'artifacts/responsive';
+const projectCatalogueSource = await readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8');
+const projectSlugs = [...projectCatalogueSource.matchAll(/^\\s+slug: '([^']+)'/gm)].map(([, slug]) => slug);
+assert.ok(projectSlugs.length > 0, 'Project catalogue must contain at least one project slug');
 const viewports = [
   { name: 'phone-360', width: 360, height: 800, mobile: true },
   { name: 'phone-390', width: 390, height: 844, mobile: true },
@@ -144,12 +147,13 @@ async function checkViewport(browser, viewport) {
       await page.waitForFunction((expected) => window.location.hash === expected, hash);
     }
 
+    const projectCardCount = await page.locator('article[data-project-card]').count();
     assert.equal(
-      await page.locator('article[data-project-card]').count(),
-      4,
-      viewport.name + ': expected four featured project cards'
+      projectCardCount,
+      projectSlugs.length,
+      viewport.name + ': project cards must match the shared catalogue (' + projectSlugs.length + ')'
     );
-    for (const slug of ['pixelforge-studio', 'metronome', 'sikkim-government-salary-calculator', 'pixelcutout']) {
+    for (const slug of projectSlugs) {
       assert.ok(
         await page.locator('a[href="/projects/' + slug + '/"]').count(),
         viewport.name + ': missing case-study link for ' + slug
@@ -195,7 +199,7 @@ async function checkViewport(browser, viewport) {
       httpStatus: response.status(),
       initialLayout,
       finalLayout,
-      projectCards: 4,
+      projectCards: projectCardCount,
       themePersistence: true,
       technicalTextFontSize,
       smallReadableText,

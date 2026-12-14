@@ -128,8 +128,8 @@ export const projects: readonly ProjectRecord[] = [
     firstAction: 'Choose a pay level and basic-pay cell, set the DA rate and calculate the base estimate.',
     stack: ['SvelteKit 3', 'Svelte 5', 'TypeScript', 'Tailwind CSS 4'],
     features: ['23 pay levels · 794 cells', 'Temporary-pay and arrears planners', 'GPF, service history and payslip tools'],
-    live: 'https://sikkim-government-salary-calculator.vercel.app/',
-    source: 'https://github.com/leenusdarnal/SIKKIM-GOVERNMENT-SALARY-CALCULATOR',
+    live: 'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
+    source: 'https://github.com/leenusdarnal/sikkim-govt-salary-calculator-',
     visual: 'salary',
     caseStudy: {
       category: 'Reference tool · Sikkim',
@@ -149,7 +149,7 @@ export const projects: readonly ProjectRecord[] = [
       ],
       previewImage: '/images/project-previews/salary-calculator.jpg',
       previewAlt: 'Live Sikkim Government Salary Calculator interface showing the pay-level, basic-pay and DA selection workflow.',
-      previewSourceUrl: 'https://sikkim-government-salary-calculator.vercel.app/',
+      previewSourceUrl: 'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
       previewSourceLabel: 'live application',
       previewWidth: 1440,
       previewHeight: 900
