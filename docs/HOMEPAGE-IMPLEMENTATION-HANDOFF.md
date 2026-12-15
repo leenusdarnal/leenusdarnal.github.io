@@ -319,9 +319,16 @@ The public [PDF Utils workspace](https://leenusdarnal.github.io/pdf-utils/) and 
 - The repository's release checklist still states NOT READY FOR FINAL SIGN-OFF. Real-file operation tests, independent-reader fidelity checks, operation-level network traces, actual Safari/physical-device checks and manual assistive-technology review remain open.
 - No PDF Utils application code was changed. The homepage catalogue work is limited to an early-access description, conservative feature claims, an explicit Annotate/secure-redaction caveat, a project-notes page, and independent availability monitoring.
 
-### Current in-flight homepage change
+### PDF Utils homepage integration — merged and deployed
 
-Branch `feat/homepage-pdf-utils-preview` adds PDF Utils as catalogue entry 08, with a dedicated card treatment, “Open Workspace” action, project notes, regression tests, and a separate linked-project availability check. The change deliberately does not claim final release readiness, annotation availability or secure redaction. Review the branch's CI and rendered project card/case-study output before merging.
+- PR [#112](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/112) was squash-merged as `c26b086633c252609b268304133afa1c3c1a95e7`.
+- GitHub Pages deployment [#49437136624](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49437136624) passed.
+- Main-branch verification [#49437136734](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49437136734) passed, including Svelte checks, dependency audit, static build, generated-site links and smoke tests.
+- Post-deployment responsive/accessibility QA [#49437224606](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49437224606) passed all five viewport profiles and the case-study checks; Lighthouse [#49437224620](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49437224620) passed.
+- The PDF Utils catalogue card and `/projects/pdf-utils/` route were inspected after deployment. The “Open Workspace” action reached the live PDF Utils app; the notes page displayed the early-access, Annotate Planned and no-secure-redaction caveats. No files or passwords were submitted.
+- The static sitemap now includes all eight project case studies. Daily linked-project monitoring now includes MeshSpace, ForgeKit and PDF Utils as well as the previously monitored destinations.
+
+The catalogue entry deliberately avoids claims of final release readiness, annotation availability or secure redaction. PDF Utils operation-level network traces, real-file export/fidelity checks and manual device/accessibility checks remain open in the PDF Utils repository.
 
 ### Resume order
 
