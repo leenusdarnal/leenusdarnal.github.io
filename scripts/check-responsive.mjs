@@ -48,6 +48,11 @@ async function inspectOverflow(page) {
 
     return {
       viewportWidth: window.innerWidth,
+      visualViewportWidth: window.visualViewport?.width ?? null,
+      documentClientWidth: root.clientWidth,
+      screenWidth: window.screen.width,
+      devicePixelRatio: window.devicePixelRatio,
+      viewportMeta: document.querySelector('meta[name="viewport"]')?.content ?? null,
       documentWidth: root.scrollWidth,
       bodyWidth: body.scrollWidth,
       hasHorizontalOverflow: root.scrollWidth > window.innerWidth + 1,
@@ -65,6 +70,9 @@ async function checkViewport(browser, viewport) {
     serviceWorkers: 'allow'
   });
   const page = await context.newPage();
+  // Apply the profile at page level as well as context level. This keeps the
+  // intended CSS viewport explicit across Chromium mobile-emulation changes.
+  await page.setViewportSize({ width: viewport.width, height: viewport.height });
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
@@ -209,6 +217,7 @@ async function checkViewport(browser, viewport) {
 
     report.viewports.push({
       ...viewport,
+      configuredPageViewport: page.viewportSize(),
       httpStatus: response.status(),
       initialLayout,
       finalLayout,
