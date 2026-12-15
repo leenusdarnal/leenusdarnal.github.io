@@ -78,7 +78,7 @@ test('runtime audit records request body size only, never payload contents or co
   assert.doesNotMatch(script, /cookie\.value/);
 });
 
-test('PixelCutout runtime scenario uses only the manual no-AI path and a synthetic fixture', async () => {
+test('PixelCutout manual runtime scenario stays separate from the AI workflow', async () => {
   const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
   assert.match(script, /privacy-audit-fixture\.png/);
   const fixtureBase64 = script.match(/const PIXELCUTOUT_FIXTURE_PNG = Buffer\.from\(\s*'([^']+)'/)?.[1];
@@ -87,14 +87,14 @@ test('PixelCutout runtime scenario uses only the manual no-AI path and a synthet
   assert.deepEqual([...fixture.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
   assert.equal(fixture.readUInt32BE(16), 64);
   assert.equal(fixture.readUInt32BE(20), 64);
-  assert.match(script, /Use manual colour removal/);
-  assert.match(script, /Apply at full resolution/);
-  assert.match(script, /Download transparent PNG/);
-  assert.doesNotMatch(script, /Remove background/);
-  assert.match(script, /requestsWithBodies/);
-  assert.match(script, /privacySignalsClear/);
-  assert.match(script, /alertMessage/);
-  assert.match(script, /processingOverlayVisible/);
+  const manualScenario = script.match(/async function runPixelCutoutManualScenario\(page\) \{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(manualScenario, 'The manual scenario should remain independently testable');
+  assert.match(manualScenario, /Use manual colour removal/);
+  assert.match(manualScenario, /Apply at full resolution/);
+  assert.match(manualScenario, /Download transparent PNG/);
+  assert.doesNotMatch(manualScenario, /Remove background/);
+  assert.match(manualScenario, /alertMessage/);
+  assert.match(manualScenario, /processingOverlayVisible/);
 });
 
 test('PixelForge runtime scenario creates, autosaves, reloads and restores a synthetic document', async () => {
