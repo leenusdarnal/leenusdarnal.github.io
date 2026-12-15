@@ -102,3 +102,10 @@ Do not upgrade linked-app privacy, security or feature-completeness claims based
 - **First live initial-load artifact passed:** [runtime audit run #3](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49538348381) recorded 81 GET requests across the three apps, zero cross-origin requests, zero request bodies, zero failed requests and zero page/console errors; all three returned HTTP 200. The artifact is `linked-app-clean-profile-runtime-audit` (ID `16879830524`).
 - The first PixelCutout manual-mode scenario then exposed a worker handoff bug: Svelte reactive RGB state was passed directly to `Worker.postMessage()`. [PixelCutout PR #57](https://github.com/leenusdarnal/pixelcutout/pull/57) now copies it into a structured-clone-safe plain object; CI passed and the Vercel production deployment is READY at `feaa7aa4558457498e1a9e3905a5fba697982dd6`. A fresh runtime audit must still confirm the manual PNG result.
 - PixelCutout AI model loading/inference, PixelForge autosave/export, and Salary Calculator scenario submission/deletion remain open Phase 5 gates.
+
+### Phase 5 interaction audit update — 15 December 2026
+
+- [Runtime audit run #11](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49545425487): PixelCutout synthetic manual removal passed (four same-origin requests, no bodies); Salary Calculator synthetic arithmetic/reset passed (zero requests, no storage entries).
+- PixelForge create/autosave and recovery prompt were observed, but the restore metadata labels remained stale. [PixelForge PR #18](https://github.com/leenusdarnal/pixelforge-studio/pull/18) fixed the missing `updateTitle()` call after restore; CI passed.
+- PixelForge production is now deployed at commit `3bfc9f2fa11afe2246beeaa2299cd636066204ab`; Vercel reports READY and the homepage's existing PixelForge production alias is attached. A post-deploy runtime run must still confirm the restored title and 64×64 dimensions.
+- Still open: PixelCutout AI inference/model-loading trace, PixelForge export path, official salary-rule verification against current Government orders, and physical-device/screen-reader checks.
