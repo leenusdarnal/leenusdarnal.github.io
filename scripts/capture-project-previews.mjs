@@ -23,7 +23,7 @@ const targets = [
     name: 'Sikkim Government Salary Calculator',
     file: 'salary-calculator.jpg',
     url: 'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
-    expectedText: 'Sikkim Government Salary Calculator',
+    expectedText: 'Understand your salary, component by component.',
     colorScheme: 'light'
   },
   {
