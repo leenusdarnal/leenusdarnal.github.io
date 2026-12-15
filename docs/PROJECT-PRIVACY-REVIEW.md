@@ -210,3 +210,14 @@ Run #16 recorded:
 - Salary Calculator: HTTP 200; synthetic ₹56,000 + ₹12,000 − ₹8,000 arithmetic produced ₹60,000 and the clear action reset the inputs; zero interaction requests, zero request bodies and zero storage entries.
 
 The report artifact is `linked-app-clean-profile-runtime-audit` (ID `16887261418`). This supersedes the earlier pending PixelForge recovery verification note. It does not cover PixelCutout AI inference/model download, PixelForge image export, official payroll-rule correctness, or manual device/screen-reader testing.
+
+### PixelForge export verified end-to-end — 15 December 2026
+
+The expanded clean-profile audit [run #18](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49556143280) passed both export workflows after the verified local recovery:
+- PNG export: downloaded a valid PNG with 64 × 64 dimensions (272 bytes).
+- Editable project export: downloaded a valid `PixelForgeProject` file with 64 × 64 dimensions, one layer and 681 bytes.
+- Both export interactions generated zero network requests, zero third-party requests and zero request bodies.
+
+Run #18 also reconfirmed PixelForge recovery, PixelCutout manual removal and Salary Calculator arithmetic/reset. The report artifact is `linked-app-clean-profile-runtime-audit` (ID `16887352331`). This supersedes the previous note that PixelForge export remained untested.
+
+Still outside this run: PixelCutout AI model download/inference, official payroll-rule correctness, and physical-device/screen-reader checks.

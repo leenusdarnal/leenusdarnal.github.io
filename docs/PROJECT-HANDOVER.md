@@ -115,4 +115,5 @@ Do not upgrade linked-app privacy, security or feature-completeness claims based
 
 - [Run #16](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49555072930) passed PixelForge local create/autosave/reload/restore, PixelCutout synthetic manual removal, and Salary Calculator synthetic arithmetic/reset.
 - All three apps returned HTTP 200 with zero page errors and zero console errors. Across the three interaction scenarios there were zero third-party requests and zero request bodies.
-- Still open: PixelCutout AI inference/model-loading trace; PixelForge PNG/JPEG/WebP and editable-project export; verification of salary rules against current Government orders; physical-device and screen-reader checks.
+- [Run #18](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49556143280) also passed PixelForge PNG export (valid 64×64 PNG) and editable `.pfs` export (valid 64×64 project with one layer); both produced zero network requests.
+- Still open: PixelCutout AI model download/inference trace; verification of salary rules against current Government orders; physical-device and screen-reader checks.
