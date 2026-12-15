@@ -255,6 +255,18 @@
                   <span class="mt-4 text-xs text-[var(--muted)]">Scope · Plan · Build · Verify · Maintain</span>
                 </div>
                 <p class="absolute bottom-4 right-5 rounded-full border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">Open-source engineering guide</p>
+              {:else if project.visual === 'meshspace'}
+                <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[220px]">
+                  <svg viewBox="0 0 240 180" class="h-32 w-52 max-w-full text-[var(--accent)]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M120 12 198 56v68l-78 44-78-44V56L120 12Z" opacity=".9" />
+                    <path d="M120 12v156M42 56l156 68M198 56 42 124M42 56h156M42 124h156" opacity=".75" />
+                    <path d="m81 34 78 44v68M159 34 81 78v68M42 56l39 22 39-22 39 22 39-22M42 124l39-22 39 22 39-22 39 22" opacity=".45" />
+                    <path d="m120 12 39 22-39 22-39-22 39-22Z" opacity=".8" />
+                  </svg>
+                  <span class="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">Explore · Measure · Inspect</span>
+                  <span class="mt-2 text-xs text-[var(--muted)]">A 3D workspace for the browser</span>
+                </div>
+                <p class="absolute bottom-4 right-5 rounded-full border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">Live 3D model viewer</p>
               {:else if project.visual === 'guitar'}
                 <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[#f4f3ec] p-5 shadow-xl sm:min-h-[220px]">
                   <img src="/images/project-icons/guitarlab-logo.svg" alt="" width="720" height="160" loading="lazy" decoding="async" class="h-auto w-full max-w-[460px] object-contain" />
@@ -304,35 +316,35 @@
     <section id="updates" aria-labelledby="updates-heading" class="scroll-mt-12 border-t border-[var(--line)] py-14 sm:py-16">
       <div class="mb-7 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">WHAT'S NEW · 24 NOV 2026</p>
+          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">WHAT'S NEW · 15 DEC 2026</p>
           <h2 id="updates-heading" class="mt-3 text-[clamp(1.8rem,6vw,2.8rem)] font-semibold tracking-[-0.06em]">Recent improvements<span class="text-[var(--accent)]">.</span></h2>
         </div>
         <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/commits/main" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Full change history ↗</a>
       </div>
       <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
-          <time datetime="2026-11-11" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">11 Nov 2026 · Project guide</time>
-          <h3 class="mt-3 text-lg font-semibold tracking-tight">Know where to start</h3>
-          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">Each featured project now explains who it helps and the first action to take, so you can choose the right tool before opening it.</p>
-          <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/commit/6ad4f0f9e3860cb51714f1583da242ed2daf2210" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Project guide changes ↗</a>
+          <time datetime="2026-12-15" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">15 Dec 2026 · Engineering guide</time>
+          <h3 class="mt-3 text-lg font-semibold tracking-tight">Find ForgeKit in the project catalogue</h3>
+          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">ForgeKit is presented as a guide-first engineering methodology, with a clear “Read Guide” action rather than being labelled as a hosted application.</p>
+          <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/pull/108" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Catalogue update ↗</a>
         </article>
         <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
-          <time datetime="2026-11-11" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">11 Nov 2026 · PixelForge</time>
-          <h3 class="mt-3 text-lg font-semibold tracking-tight">Safer image comparisons</h3>
-          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">The before-and-after comparison now handles clearing, replacing and resetting images more reliably, including temporary preview cleanup.</p>
-          <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/commit/6ad4f0f9e3860cb51714f1583da242ed2daf2210" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Comparison improvements ↗</a>
+          <time datetime="2026-12-15" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">15 Dec 2026 · Project links</time>
+          <h3 class="mt-3 text-lg font-semibold tracking-tight">Salary Calculator destination corrected</h3>
+          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">The project now points to its renamed source repository and the verified GitHub Pages destination instead of the retired Vercel URL.</p>
+          <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/pull/108" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Link correction ↗</a>
         </article>
         <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
-          <time datetime="2026-11-11" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">11 Nov 2026 · Quality</time>
-          <h3 class="mt-3 text-lg font-semibold tracking-tight">More complete browser checks</h3>
-          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">Automated checks now cover responsive layouts, theme persistence, keyboard navigation and WCAG A/AA rules across the homepage and project notes.</p>
-          <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/actions" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Quality checks ↗</a>
+          <time datetime="2026-12-15" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">15 Dec 2026 · Preview pipeline</time>
+          <h3 class="mt-3 text-lg font-semibold tracking-tight">Preview captures fail independently</h3>
+          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">Each screenshot target is isolated so one unavailable external application no longer blocks the remaining captures or replaces a last-known-good image.</p>
+          <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/pull/108" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Capture reliability ↗</a>
         </article>
         <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
-          <time datetime="2026-11-24" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">24 Nov 2026 · New projects</time>
-          <h3 class="mt-3 text-lg font-semibold tracking-tight">GuitarLab joins the project space</h3>
-          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">Explore a local-first guitar-learning app with a structured curriculum and practice tools, plus Bible Study as a clearly labelled documentation-only architecture project.</p>
-          <a href="/projects/guitarlab/" class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Explore GuitarLab ↗</a>
+          <time datetime="2026-12-15" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">15 Dec 2026 · Site monitoring</time>
+          <h3 class="mt-3 text-lg font-semibold tracking-tight">Homepage health is reported separately</h3>
+          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">The monitor now distinguishes a homepage outage from an unavailable linked app and records per-site results with a UTC timestamp in the workflow summary.</p>
+          <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/pull/108" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Monitoring changes ↗</a>
         </article>
       </div>
     </section>
