@@ -221,3 +221,13 @@ The expanded clean-profile audit [run #18](https://github.com/leenusdarnal/leenu
 Run #18 also reconfirmed PixelForge recovery, PixelCutout manual removal and Salary Calculator arithmetic/reset. The report artifact is `linked-app-clean-profile-runtime-audit` (ID `16887352331`). This supersedes the previous note that PixelForge export remained untested.
 
 Still outside this run: PixelCutout AI model download/inference, official payroll-rule correctness, and physical-device/screen-reader checks.
+
+### PixelCutout AI model and ONNX Runtime network audit — 15 December 2026
+
+The expanded clean-profile audit [run #21](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49559253226) passed all four interactive scenarios across the linked applications.
+
+PixelCutout AI mode produced a decoded 64×64 result from the synthetic 64×64 PNG. During the AI action, the audit observed 10 GET requests for model assets from `huggingface.co` / `us.aws.cdn.hf.co`, and two GET requests for ONNX Runtime WASM assets from `cdn.jsdelivr.net`. These were the only third-party origins; all 12 requests had no body. No model-host requests occurred during initial page load, confirming the model/runtime is loaded only after the user starts AI removal. The manual mode remained local-only in the tested interaction (four requests, zero third-party).
+
+PixelForge local recovery, PNG export and editable `.pfs` export passed again; both export steps generated zero network requests. The Salary Calculator synthetic arithmetic/reset passed with zero interaction requests. All three apps returned HTTP 200 with zero page errors and zero console errors.
+
+The report artifact is `linked-app-clean-profile-runtime-audit` (ID `16887219067`). This is bounded evidence for the synthetic test path, not a segmentation-quality benchmark or a complete privacy certification.

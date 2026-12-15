@@ -166,7 +166,7 @@ test('PixelCutout case study matches its current one-image product scope', () =>
   assert.match(projectsSource, /manual colour removal works without downloading the AI model/i);
   assert.doesNotMatch(projectsSource, /Batch processing for up to 20 images|ZIP export and local erase\/restore tools|batch processor handles up to 20 images|crop presets/i);
   assert.match(projectsSource, /category: 'Image tool · AI & manual modes'/);
-  assert.match(projectsSource, /independent runtime network verification remains pending/);
+  assert.match(projectsSource, /Clean-profile audit #21 verified the manual and AI result paths/);
   assert.doesNotMatch(projectsSource, /category: 'Image tool · Privacy-first'/);
   assert.match(projectActions, /\{#if project\.live\}/);
 });
@@ -567,12 +567,12 @@ test('homepage provides practical visitor FAQs and conservative privacy guidance
   assert.match(html, /Do my files leave my device/);
   assert.match(html, /Offline support varies/);
   assert.match(html, /Are salary estimates official/);
-  assert.match(html, /AI mode downloads model\/runtime files from external hosts/);
-  assert.match(html, /clean-profile network and storage checks across the linked apps are still pending/);
+  assert.match(html, /10 GET requests to Hugging Face and two ONNX Runtime WASM GET requests to jsDelivr/);
+  assert.match(html, /Clean-profile checks verified PixelCutout's synthetic manual and AI workflows/);
   assert.match(html, /browser storage may still be cleared or evicted/);
   assert.doesNotMatch(html, /without uploading your image/i);
   assert.doesNotMatch(projectsSource, /IMAGE TOOL · PRIVACY-FIRST/);
-  assert.match(projectsSource, /documentation-level review/);
+  assert.match(projectsSource, /Clean-profile audit #21/);
   assert.match(projectsSource, /not an independent network-traffic certification/);
 });
 
@@ -1244,14 +1244,14 @@ test('MeshSpace is a featured live 3D workspace with documented format and stora
 
 test('featured projects are ordered by latest verified repository commit', () => {
   const orderedNames = [
+    'PixelForge Studio',
+    'PixelCutout',
     'MeshSpace',
     'ForgeKit',
     'Gazette Desk',
     'PDF Utils',
     'GuitarLab',
     'Sikkim Government Salary Calculator',
-    'PixelCutout',
-    'PixelForge Studio',
     'Metronome'
   ];
   const projectSection = html.slice(html.indexOf('id="work"'));

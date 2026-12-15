@@ -117,3 +117,10 @@ Do not upgrade linked-app privacy, security or feature-completeness claims based
 - All three apps returned HTTP 200 with zero page errors and zero console errors. Across the three interaction scenarios there were zero third-party requests and zero request bodies.
 - [Run #18](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49556143280) also passed PixelForge PNG export (valid 64×64 PNG) and editable `.pfs` export (valid 64×64 project with one layer); both produced zero network requests.
 - Still open: PixelCutout AI model download/inference trace; verification of salary rules against current Government orders; physical-device and screen-reader checks.
+
+### Latest linked-app audit — 15 December 2026
+
+- [Run #21](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49559253226) passed PixelForge recovery, PNG and editable-project export; PixelCutout manual removal and AI inference; and Salary Calculator arithmetic/reset.
+- PixelCutout AI mode downloaded 10 model assets from Hugging Face and two ONNX Runtime WASM assets from jsDelivr only after the user started removal. No such model/runtime requests occurred on initial page load. All 12 were GETs with no request bodies; no other third-party origins were observed.
+- PixelForge recovery and exports made zero network requests; PixelCutout manual mode made zero third-party requests; Salary Calculator interaction made zero requests.
+- Remaining: second independent pay-matrix/rule review, current payroll-rule applicability verification, AI segmentation quality on representative real-world images, and physical-device/screen-reader checks.
