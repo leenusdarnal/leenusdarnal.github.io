@@ -425,7 +425,7 @@ A live capture review found that the authentic Metronome screenshot was taken at
 
 **Repository:** `leenusdarnal/leenusdarnal.github.io`  
 **Production branch:** `main`  
-**Baseline commit:** `56463da33e6679c21601f63ec80c5e2d6f9148c3`  
+**Latest verified source/asset commit:** `5ac36ca273ebeb6c5134d7fc4f2d5b45251ed34a`  
 **Production target:** GitHub Pages only — https://leenusdarnal.github.io/
 
 ### Phase status
@@ -437,26 +437,39 @@ A live capture review found that the authentic Metronome screenshot was taken at
 | 2 — project intelligence | Complete | Lifecycle, default-branch commit snapshots, verification dates and source-update links are published. |
 | 3 — engineering transparency | Complete | Architecture, operations, privacy boundaries, ADRs and handover documentation are present. |
 | 4 — visual and interaction refinement | Complete | Mobile navigation lifecycle and authentic Metronome 1440×400 preview composition are merged; responsive image delivery remains in place. |
-| 5 — quality and evidence | Partially complete | Main-branch build, responsive QA, Lighthouse, preview capture, source privacy audit and clean-profile runtime audit are green. Manual device/screen-reader checks and domain-specific independent reviews remain open. |
-| 6 — release maintenance and handover | In progress | This checkpoint reconciles the live production state, workflow evidence and remaining acceptance gates. |
+| 5 — quality and evidence | Partially complete | Latest build/deploy, Lighthouse, preview capture, responsive browser QA and automated accessibility checks passed. Manual device/screen-reader checks and domain-specific independent reviews remain open. |
+| 6 — release maintenance and handover | In progress | This checkpoint records the latest deployed preview assets and automated QA evidence; human acceptance gates remain explicit. |
 
-### Latest main-branch CI evidence
+### Latest main-branch CI and deployment evidence
 
-All runs below completed successfully on 15 December 2026 for commit `56463da`:
+All runs below completed successfully on 15 December 2026:
 
-- [GitHub Pages build and deployment #49562809838](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49562809838)
-- [SvelteKit verification #49562810081](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49562810081)
-- [Responsive browser QA #49562983002](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49562983002)
-- [Lighthouse quality audit #49562982471](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49562982471)
-- [Live project preview capture #49562982550](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49562982550)
+- [SvelteKit verification #49577844022](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49577844022) — commit `5284ea7`.
+- [GitHub Pages build and deployment #49577844101](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49577844101) — commit `5284ea7`.
+- [Responsive browser QA #49578018671](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49578018671) — commit `5284ea7`.
+- [Lighthouse quality audit #49578018471](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49578018471) — commit `5284ea7`.
+- [Live project preview capture #49578018659](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49578018659) — completed successfully.
+- [GitHub Pages deployment of refreshed preview assets #49578449652](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49578449652) — commit `5ac36ca`.
 
-The linked-application runtime audit and privacy source audit also passed on the preceding main commit `9c9941d` (runs [#49561415392](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49561415392) and [#49561415389](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49561415389)). Those checks are bounded to their configured synthetic journeys and source rules; they are not universal privacy certification.
+The capture run produced commit `5ac36ca`, modifying `static/images/project-previews/salary-calculator.jpg` and all eight responsive optimized Salary Calculator AVIF/WebP variants (480, 768, 1200 and 1440 widths). This confirms that the live Salary Calculator preview was actually recaptured and the responsive derivatives regenerated; it was not merely preserved from the previous run. The subsequent GitHub Pages deployment succeeded.
+
+### Responsive and automated accessibility results
+
+The browser QA artifact was inspected, not inferred solely from the green workflow status:
+
+- Five configured profiles ran: 360×800, 390×844, 768×1024, 1024×900 and 1440×1000.
+- Each profile returned HTTP 200, displayed all nine project cards, reported no horizontal overflow, no uncaught browser errors, successful navigation and theme persistence, and same-origin image/resource loading.
+- PixelForge's mobile case-study route returned HTTP 200 with no reported horizontal overflow or browser errors. The Metronome preview image loaded from the site's optimized asset path.
+- Axe-core 4.14.0 scanned 13 homepage/case-study states against WCAG 2.2 A/AA-related rules: 0 violations, 300 passed rules and 27 incomplete checks. Incomplete checks include items requiring human judgement, including contrast and link distinction; they are not recorded as passes.
+- Automated keyboard checks passed for skip-link order/activation, visible focus, theme activation/persistence, developer-tools activation, command-palette opening/arrow navigation and Escape focus restoration.
+
+These automated checks are useful evidence, not certification. The report does not replace manual screen-reader testing or physical-device checks. The 27 axe incomplete checks remain subject to human review.
+
+The linked-application runtime audit and privacy source audit passed on the preceding main commit `9c9941d` (runs [#49561415392](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49561415392) and [#49561415389](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49561415389)). Those checks are bounded to their configured synthetic journeys and source rules; they are not universal privacy certification.
 
 ### Production route verification
 
-A read-only production check on 15 December 2026 confirmed that the homepage, all nine project detail routes, `/sitemap.xml`, `/robots.txt`, `/feed.xml` and `/404.html` load. The sitemap contains the homepage and nine curated project detail routes. The RSS endpoint is `/feed.xml`; `/rss.xml` is not a configured endpoint and returns 404.
-
-The capture workflow is designed to preserve an existing screenshot when an individual external app cannot be captured. A successful workflow run therefore confirms the pipeline completed, but its summary must be checked before claiming every external target was refreshed in that run.
+A read-only production check on 15 December 2026 confirmed that the homepage, all nine project detail routes, `/sitemap.xml`, `/robots.txt`, `/feed.xml` and `/404.html` load. The sitemap contains the homepage and nine curated project detail routes. The RSS endpoint is `/feed.xml`; `/rss.xml` is not a configured endpoint and returns 404. The latest preview-only asset deployment completed successfully after that route check.
 
 ### Remaining Phase 5 acceptance gates
 
@@ -469,12 +482,12 @@ The capture workflow is designed to preserve an existing screenshot when an indi
 ### Phase 6 maintenance checklist
 
 - [x] Confirm the homepage production host is GitHub Pages and the deploy workflow publishes only to GitHub Pages.
-- [x] Confirm the latest main-branch deployment and required automated checks succeeded.
-- [x] Confirm there are no open pull requests or open repository issues at this checkpoint.
+- [x] Confirm the latest main-branch verification, deployment, Lighthouse, responsive QA and preview-capture workflows succeeded.
+- [x] Confirm the Salary Calculator original screenshot and all eight responsive optimized variants were changed and deployed.
+- [x] Inspect the responsive/accessibility QA artifact and record its findings and incomplete manual-review checks.
 - [x] Recheck the homepage, nine detail routes, sitemap, robots, RSS and 404 endpoints.
 - [x] Reconcile phase status and replace the stale Phase 4 in-progress note.
 - [ ] Refresh all nine linked repositories' default-branch commit snapshots during the next catalogue review; do not imply visitor-time live sorting.
-- [ ] Inspect the detailed preview-capture summary before recording which external screenshots were refreshed.
 - [ ] Complete the five Phase 5 evidence gates above or retain them as explicitly open release limitations.
 - [ ] Re-run GitHub Pages deployment and production route checks after any merged homepage change.
 
