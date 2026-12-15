@@ -100,6 +100,11 @@ test('PixelCutout runtime scenario uses only the manual no-AI path and a synthet
 test('PixelForge runtime scenario creates, autosaves, reloads and restores a synthetic document', async () => {
   const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
   assert.match(script, /Privacy audit fixture/);
+  assert.match(script, /#newBtn/);
+  assert.match(script, /#newModal\.open/);
+  assert.match(script, /verify-created-synthetic-document/);
+  assert.match(script, /#displayCanvas/);
+  assert.match(script, /wait-for-fresh-local-autosave/);
   assert.match(script, /button\[aria-controls="local-data-panel"\]/);
   assert.match(script, /Saved locally/);
   assert.match(script, /#recovery-title/);
