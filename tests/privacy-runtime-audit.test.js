@@ -101,7 +101,7 @@ test('PixelForge runtime scenario creates, autosaves, reloads and restores a syn
   const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
   assert.match(script, /Privacy audit fixture/);
   assert.match(script, /Manage local recovery/);
-  assert.match(script, /button\\[aria-controls="local-data-panel"\\]/);
+  assert.match(script, /button\[aria-controls="local-data-panel"\]/);
   assert.match(script, /Saved locally/);
   assert.match(script, /#recovery-title/);
   assert.match(script, /Restore project/);
