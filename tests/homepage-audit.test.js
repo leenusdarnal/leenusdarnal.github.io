@@ -37,6 +37,10 @@ test('Metronome preview is captured from its live application and deployed as a 
   assert.ok(captureScript.includes("status: 'stale-preserved'"));
   assert.ok(captureScript.includes('GITHUB_STEP_SUMMARY'));
   assert.ok(captureScript.includes("expectedText: 'Metronome'"));
+  assert.ok(captureScript.includes("viewport: { width: 1440, height: 400 }"));
+  assert.ok(captureScript.includes("viewport: target.viewport ?? viewport"));
+  assert.ok(projects.includes("previewWidth: 1440"));
+  assert.ok(projects.includes("previewHeight: 400"));
   assert.ok(captureScript.includes("target.file.toLowerCase().endsWith('.png') ? 'png' : 'jpeg'"));
   assert.ok(projects.includes("previewSourceUrl: 'https://react-metronome-dusky.vercel.app/'"));
   assert.ok(projects.includes("previewSourceLabel: 'live application'"));

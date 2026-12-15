@@ -32,6 +32,7 @@ const targets = [
     outputDirectory: 'static/images',
     url: 'https://react-metronome-dusky.vercel.app/',
     expectedText: 'Metronome',
+    viewport: { width: 1440, height: 400 },
     colorScheme: 'light'
   }
 ];
@@ -49,7 +50,7 @@ try {
     try {
       await mkdir(targetOutputDirectory, { recursive: true });
       context = await browser.newContext({
-        viewport,
+        viewport: target.viewport ?? viewport,
         deviceScaleFactor: 1,
         colorScheme: target.colorScheme,
         reducedMotion: 'reduce'
