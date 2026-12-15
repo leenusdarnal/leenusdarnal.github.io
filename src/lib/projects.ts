@@ -9,6 +9,7 @@ export type ProjectVisual = 'pixel' | 'meshspace' | 'metro' | 'salary' | 'cutout
 
 export interface ProjectRecord {
   number: string;
+  lastCommitAt: string;
   slug: string;
   categories: readonly ProjectCategory[];
   name: string;
@@ -42,9 +43,10 @@ export interface ProjectRecord {
   };
 }
 
-export const projects: readonly ProjectRecord[] = [
+const projectRecords: readonly ProjectRecord[] = [
   {
-    number: '01',
+    number: '00',
+    lastCommitAt: '2026-11-11T02:49:18Z',
     slug: 'pixelforge-studio',
     categories: ['svelte'],
     name: 'PixelForge Studio',
@@ -82,7 +84,8 @@ export const projects: readonly ProjectRecord[] = [
     }
   },
   {
-    number: '02',
+    number: '00',
+    lastCommitAt: '2026-12-14T18:13:44Z',
     slug: 'meshspace',
     categories: ['svelte'],
     name: 'MeshSpace',
@@ -125,7 +128,8 @@ export const projects: readonly ProjectRecord[] = [
     }
   },
   {
-    number: '03',
+    number: '00',
+    lastCommitAt: '2026-11-11T02:38:46Z',
     slug: 'metronome',
     categories: ['react'],
     name: 'Metronome',
@@ -161,7 +165,8 @@ export const projects: readonly ProjectRecord[] = [
     }
   },
   {
-    number: '04',
+    number: '00',
+    lastCommitAt: '2026-11-28T13:44:17Z',
     slug: 'sikkim-government-salary-calculator',
     categories: [],
     name: 'Sikkim Government Salary Calculator',
@@ -199,7 +204,8 @@ export const projects: readonly ProjectRecord[] = [
     }
   },
   {
-    number: '05',
+    number: '00',
+    lastCommitAt: '2026-11-24T17:05:42Z',
     slug: 'pixelcutout',
     categories: ['client-compute', 'svelte'],
     name: 'PixelCutout',
@@ -236,7 +242,8 @@ export const projects: readonly ProjectRecord[] = [
     }
   },
   {
-    number: '06',
+    number: '00',
+    lastCommitAt: '2026-12-11T17:26:11Z',
     slug: 'guitarlab',
     categories: ['svelte'],
     name: 'GuitarLab',
@@ -282,7 +289,8 @@ export const projects: readonly ProjectRecord[] = [
     }
   },
   {
-    number: '07',
+    number: '00',
+    lastCommitAt: '2026-12-14T16:04:35Z',
     slug: 'forgekit',
     categories: [],
     name: 'ForgeKit',
@@ -307,7 +315,8 @@ export const projects: readonly ProjectRecord[] = [
     }
   },
   {
-    number: '08',
+    number: '00',
+    lastCommitAt: '2026-12-12T04:34:46Z',
     slug: 'pdf-utils',
     categories: ['client-compute', 'svelte'],
     name: 'PDF Utils',
@@ -358,7 +367,8 @@ export const projects: readonly ProjectRecord[] = [
     }
   },
   {
-    number: '09',
+    number: '00',
+    lastCommitAt: '2026-12-12T04:34:50Z',
     slug: 'gazette-desk',
     categories: ['svelte', 'full-stack'],
     name: 'Gazette Desk',
@@ -400,3 +410,9 @@ export const projects: readonly ProjectRecord[] = [
     }
   },
 ];
+
+// Snapshot of each repository's latest default-branch commit; refresh during catalogue audits.
+export const projects: readonly ProjectRecord[] = [...projectRecords]
+  .sort((a, b) => Date.parse(b.lastCommitAt) - Date.parse(a.lastCommitAt))
+  .map((project, index) => ({ ...project, number: String(index + 1).padStart(2, '0') }));
+
