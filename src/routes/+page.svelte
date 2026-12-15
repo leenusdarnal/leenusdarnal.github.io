@@ -87,15 +87,16 @@
     }
   }
 
-  /** @param {MouseEvent} event */
+  /** @param {MouseEvent & { currentTarget: HTMLAnchorElement }} event */
   function closeMobileNavigation(event) {
     event.currentTarget.closest('details')?.removeAttribute('open');
   }
 
-  /** @param {KeyboardEvent} event */
+  /** @param {KeyboardEvent & { currentTarget: HTMLElement }} event */
   function handleMobileNavigationKeydown(event) {
     if (event.key !== 'Escape') return;
-    const menu = event.currentTarget;
+    const menu = /** @type {HTMLDetailsElement | null} */ (event.currentTarget.closest('details'));
+    if (!menu) return;
     menu.open = false;
     menu.querySelector('summary')?.focus();
   }
