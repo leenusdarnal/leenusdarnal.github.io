@@ -72,6 +72,11 @@ function isApprovedModelOrigin(origin) {
     origin.endsWith('.hf.co');
 }
 
+function isApprovedRuntimeAssetRequest(request) {
+  return request.origin === 'https://cdn.jsdelivr.net' &&
+    request.pathname.startsWith('/npm/onnxruntime-web@');
+}
+
 async function runPixelCutoutAiScenario(page) {
   let stage = 'return-to-ai-mode';
   try {
@@ -423,15 +428,26 @@ async function inspectTarget(browser, target) {
       const aiRequests = requests.slice(aiStart);
       const thirdPartyRequests = aiRequests.filter((request) => request.origin !== target.expectedOrigin);
       const approvedModelRequests = thirdPartyRequests.filter((request) => isApprovedModelOrigin(request.origin));
-      const unexpectedThirdPartyRequests = thirdPartyRequests.filter((request) => !isApprovedModelOrigin(request.origin));
+      const approvedRuntimeRequests = thirdPartyRequests.filter(isApprovedRuntimeAssetRequest);
+      const approvedAiAssetRequests = [...approvedModelRequests, ...approvedRuntimeRequests];
+      const unexpectedThirdPartyRequests = thirdPartyRequests.filter((request) =>
+        !isApprovedModelOrigin(request.origin) && !isApprovedRuntimeAssetRequest(request)
+      );
+      const initialModelRequests = requests.slice(0, initialLoadRequestCount)
+        .filter((request) => isApprovedModelOrigin(request.origin));
       aiScenario.requestCount = aiRequests.length;
       aiScenario.thirdPartyRequestCount = thirdPartyRequests.length;
       aiScenario.modelAssetRequestCount = approvedModelRequests.length;
       aiScenario.modelAssetOrigins = [...new Set(approvedModelRequests.map((request) => request.origin))].sort();
+      aiScenario.runtimeAssetRequestCount = approvedRuntimeRequests.length;
+      aiScenario.runtimeAssetOrigins = [...new Set(approvedRuntimeRequests.map((request) => request.origin))].sort();
+      aiScenario.approvedAiAssetRequestCount = approvedAiAssetRequests.length;
       aiScenario.unexpectedThirdPartyRequestCount = unexpectedThirdPartyRequests.length;
+      aiScenario.lazyModelLoadVerified = initialModelRequests.length === 0;
       aiScenario.requestsWithBodies = aiRequests.filter((request) => request.hasBody).length;
       aiScenario.privacySignalsClear = approvedModelRequests.length > 0 &&
         unexpectedThirdPartyRequests.length === 0 &&
+        initialModelRequests.length === 0 &&
         aiScenario.requestsWithBodies === 0;
       interactionScenarios.push(aiScenario);
     } else {
