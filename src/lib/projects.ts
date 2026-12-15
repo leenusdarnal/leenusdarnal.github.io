@@ -356,8 +356,7 @@ export const projects: readonly ProjectRecord[] = [
       privacy: 'The PDF Utils README states that core document workflows run locally in the browser and that PDF files are not uploaded to an application server. Its source-level audit documents the reviewed runtime boundaries, but the homepage review did not submit files or exercise transformations. A clean-profile network trace during representative import, processing and export workflows is still pending, so this is not an independent runtime privacy certification.',
       disclaimer: 'Early access: the deployed interface labels the viewer as an MVP in progress, and the project release checklist is not signed off. Secure redaction is unavailable. Do not use visual overlays or cropping to conceal sensitive content.'
     }
-  },,
-
+  },
   {
     number: '09',
     slug: 'gazette-desk',
