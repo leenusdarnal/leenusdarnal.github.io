@@ -55,7 +55,7 @@ test('runtime audit report documents its bounded initial-load scope', () => {
   }], '2026-12-15T00:00:00.000Z');
 
   assert.equal(report.generatedAt, '2026-12-15T00:00:00.000Z');
-  assert.ok(report.scope.some((item) => item.includes('initial page-load requests only')));
+  assert.ok(report.scope.some((item) => item.includes('initial page-load requests for all applications')));
   assert.ok(report.scope.some((item) => item.includes('Request bodies, cookie values')));
   assert.deepEqual(report.results[0].storage.localStorageKeys, ['draft']);
 });
@@ -76,4 +76,21 @@ test('runtime audit records request body size only, never payload contents or co
   assert.match(script, /cookies\.map\(\(cookie\) => cookie\.name\)/);
   assert.doesNotMatch(script, /postData\(\)/);
   assert.doesNotMatch(script, /cookie\.value/);
+});
+
+test('PixelCutout runtime scenario uses only the manual no-AI path and a synthetic fixture', async () => {
+  const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
+  assert.match(script, /privacy-audit-fixture\.png/);
+  const fixtureBase64 = script.match(/const PIXELCUTOUT_FIXTURE_PNG = Buffer\.from\(\s*'([^']+)'/)?.[1];
+  assert.ok(fixtureBase64, 'The synthetic image fixture must be embedded in the runtime audit');
+  const fixture = Buffer.from(fixtureBase64, 'base64');
+  assert.deepEqual([...fixture.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+  assert.equal(fixture.readUInt32BE(16), 64);
+  assert.equal(fixture.readUInt32BE(20), 64);
+  assert.match(script, /Use manual colour removal/);
+  assert.match(script, /Apply at full resolution/);
+  assert.match(script, /Download transparent PNG/);
+  assert.doesNotMatch(script, /Remove background/);
+  assert.match(script, /requestsWithBodies/);
+  assert.match(script, /privacySignalsClear/);
 });

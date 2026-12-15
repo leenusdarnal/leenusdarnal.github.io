@@ -43,7 +43,8 @@ export function buildRuntimeAuditReport(results, generatedAt = new Date().toISOS
     generatedAt,
     scope: [
       'Each application was opened in a new browser context with an empty cookie jar and fresh browser storage.',
-      'This run records initial page-load requests only. It does not upload files, invoke AI inference, submit calculator forms, or exercise autosave/export workflows.',
+      'This run records initial page-load requests for all applications and one synthetic manual-colour-removal workflow for PixelCutout only.',
+      'The PixelCutout fixture is generated test content. The workflow does not invoke AI inference or download model assets, submit calculator forms, or exercise PixelForge autosave/export workflows.',
       'Request bodies, cookie values, authorization headers, local-storage values and page text are never recorded.',
       'URL query values and fragments are discarded; only query parameter names are retained.',
       'Third-party model, font, analytics and application requests are listed as observed destinations, not automatically classified as data exfiltration.',
@@ -53,7 +54,8 @@ export function buildRuntimeAuditReport(results, generatedAt = new Date().toISOS
       ...result,
       storage: summarizeStorageSnapshot(result.storage),
       requests: result.requests.slice(0, 300),
-      responses: result.responses.slice(0, 300)
+      responses: result.responses.slice(0, 300),
+      interactionScenarios: result.interactionScenarios ?? []
     }))
   };
 }
