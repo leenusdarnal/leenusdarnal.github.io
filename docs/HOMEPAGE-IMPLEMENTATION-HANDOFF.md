@@ -592,14 +592,14 @@ A live browser read on 15 December confirmed the homepage title/content, ForgeKi
 
 ### Phase 6 maintenance changes in review
 
-The Phase 6 maintenance branch `chore/phase-6-maintenance-handoff` extends the daily monitor with:
+The Phase 6 maintenance change was merged through [PR #169](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/169), with post-deployment triggering added in [PR #170](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/170). The unknown-route assertion was aligned to GitHub Pages HTTP semantics in [PR #171](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/171), [PR #172](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/172) and [PR #173](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/173). The first two monitor runs exposed test-only assumptions (client-rendered 404 copy and a stale temporary-file reference), not production route failures. The final automatic monitor run [#49614377161](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614377161) passed: 20/20 homepage route/discovery-asset checks, including the unknown route returning HTTP 404, and 9/9 linked application endpoints returned HTTP 200. The monitor is now scheduled daily, manually triggerable and automatically triggered after a completed GitHub Pages deployment. Its homepage and linked-app jobs remain separate.
 - Nine project-note routes.
 - Sitemap, robots, RSS and the custom 404 document.
 - The five newly introduced 1200px AVIF preview assets.
 - An explicit unknown-route check requiring HTTP 404 and the custom not-found content.
 - A per-endpoint timestamped job summary.
 
-Homepage and linked-application checks remain separate. The monitor change is not complete until its PR verification passes, it is merged, and the updated scheduled/manual monitor run is observed. Do not mark monitoring rollout complete before those gates.
+Homepage and linked-application checks remain separate. The monitor rollout is complete for this release checkpoint: PR checks passed, the Pages deployment succeeded, and the automatic post-deployment monitor passed all 20 production route/asset checks and all nine linked-app HTTP checks.
 
 ### Current Phase 5 carry-over gates
 
@@ -623,3 +623,16 @@ Phase 6 does not close product validation. Keep these explicit:
 8. Roll back by reverting the offending commit through a reviewed PR, then verify the Pages deployment and affected production route.
 
 **Phase 6 definition of done:** current production commit and Pages deployment are verified; the maintenance workflows and their boundaries are documented; monitoring covers the homepage, linked apps, important routes and discovery assets; screenshots are authentic and refreshable; operational recovery and a dated handoff are recorded. Routine future maintenance and Phase 5 human/domain reviews remain ongoing work, not a reason to mislabel the checkpoint.
+
+
+### Final Phase 6 acceptance evidence — 15 December 2026
+
+- [PR #169](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/169) — expanded route/asset monitoring and reconciled maintenance documentation.
+- [PR #170](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/170) — added automatic monitor execution after Pages deployments.
+- [PR #171](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/171), [#172](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/172) and [#173](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/173) — corrected the unknown-route monitor to check the actual HTTP 404 status without relying on client-rendered response text.
+- [Final main verification #49614207973](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614207973) — success.
+- [Final Pages deployment #49614208054](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614208054) — success.
+- [Automatic post-deployment site monitor #49614377161](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614377161) — success. Homepage route/asset job: 20/20 passed (homepage, nine project notes, sitemap, robots, RSS, 404 document, five AVIF assets and unknown-route HTTP 404). Linked-app job: 9/9 endpoints returned HTTP 200.
+- **Production main SHA:** `a2c0180ee5539a7921843c65ed77307b875b7f04`.
+
+Phase 6 is complete for this checkpoint. The monitor is daily, manual and post-deployment; the release path and sole GitHub Pages host are documented; the preview pipeline covers all nine featured projects; the operations guide records recovery steps; and this handoff includes current evidence and the remaining Phase 5 gates. Phase 5 product and human-review gates remain open and must not be represented as completed.
