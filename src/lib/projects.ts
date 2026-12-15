@@ -5,11 +5,16 @@
  * UI components own only presentation; route files select records by slug.
  */
 export type ProjectCategory = 'client-compute' | 'full-stack' | 'svelte' | 'react';
+export type ProjectLifecycle = 'live-app' | 'early-access' | 'research-preview' | 'guide';
 export type ProjectVisual = 'pixel' | 'meshspace' | 'metro' | 'salary' | 'cutout' | 'guitar' | 'forgekit' | 'pdfutils' | 'gazette';
 
 export interface ProjectRecord {
   number: string;
   lastCommitAt: string;
+  lastCommitCheckedAt: string;
+  lifecycle: ProjectLifecycle;
+  lastVerifiedAt: string | null;
+  verificationNote: string;
   slug: string;
   categories: readonly ProjectCategory[];
   name: string;
@@ -47,6 +52,10 @@ const projectRecords: readonly ProjectRecord[] = [
   {
     number: '00',
     lastCommitAt: '2026-11-11T02:49:18Z',
+    lastCommitCheckedAt: '2026-12-15',
+    lifecycle: 'live-app',
+    lastVerifiedAt: null,
+    verificationNote: 'Runtime URL and storage/network behaviour still need clean-profile verification.',
     slug: 'pixelforge-studio',
     categories: ['svelte'],
     name: 'PixelForge Studio',
@@ -86,6 +95,10 @@ const projectRecords: readonly ProjectRecord[] = [
   {
     number: '00',
     lastCommitAt: '2026-12-14T18:13:44Z',
+    lastCommitCheckedAt: '2026-12-15',
+    lifecycle: 'live-app',
+    lastVerifiedAt: '2026-12-15',
+    verificationNote: 'Browser checks covered sample switching, public preset, orbit/zoom, camera controls and model inspection; import/export and runtime privacy remain unverified.',
     slug: 'meshspace',
     categories: ['svelte'],
     name: 'MeshSpace',
@@ -130,6 +143,10 @@ const projectRecords: readonly ProjectRecord[] = [
   {
     number: '00',
     lastCommitAt: '2026-11-11T02:38:46Z',
+    lastCommitCheckedAt: '2026-12-15',
+    lifecycle: 'live-app',
+    lastVerifiedAt: null,
+    verificationNote: 'Destination is listed; a current interaction-level verification date has not been recorded.',
     slug: 'metronome',
     categories: ['react'],
     name: 'Metronome',
@@ -167,6 +184,10 @@ const projectRecords: readonly ProjectRecord[] = [
   {
     number: '00',
     lastCommitAt: '2026-11-28T13:44:17Z',
+    lastCommitCheckedAt: '2026-12-15',
+    lifecycle: 'live-app',
+    lastVerifiedAt: '2026-12-14',
+    verificationNote: 'GitHub Pages destination was checked; salary formulas and sensitive-data runtime behaviour remain separate verification tasks.',
     slug: 'sikkim-government-salary-calculator',
     categories: [],
     name: 'Sikkim Government Salary Calculator',
@@ -206,6 +227,10 @@ const projectRecords: readonly ProjectRecord[] = [
   {
     number: '00',
     lastCommitAt: '2026-11-24T17:05:42Z',
+    lastCommitCheckedAt: '2026-12-15',
+    lifecycle: 'live-app',
+    lastVerifiedAt: null,
+    verificationNote: 'AI model downloads and image-processing network behaviour still need clean-profile verification.',
     slug: 'pixelcutout',
     categories: ['client-compute', 'svelte'],
     name: 'PixelCutout',
@@ -244,6 +269,10 @@ const projectRecords: readonly ProjectRecord[] = [
   {
     number: '00',
     lastCommitAt: '2026-12-11T17:26:11Z',
+    lastCommitCheckedAt: '2026-12-15',
+    lifecycle: 'live-app',
+    lastVerifiedAt: null,
+    verificationNote: 'Destination is listed; a current interaction-level verification date has not been recorded.',
     slug: 'guitarlab',
     categories: ['svelte'],
     name: 'GuitarLab',
@@ -291,6 +320,10 @@ const projectRecords: readonly ProjectRecord[] = [
   {
     number: '00',
     lastCommitAt: '2026-12-14T16:04:35Z',
+    lastCommitCheckedAt: '2026-12-15',
+    lifecycle: 'guide',
+    lastVerifiedAt: '2026-12-15',
+    verificationNote: 'GitHub Pages documentation destination was loaded; repository Markdown remains the canonical source.',
     slug: 'forgekit',
     categories: [],
     name: 'ForgeKit',
@@ -317,6 +350,10 @@ const projectRecords: readonly ProjectRecord[] = [
   {
     number: '00',
     lastCommitAt: '2026-12-12T04:34:46Z',
+    lastCommitCheckedAt: '2026-12-15',
+    lifecycle: 'early-access',
+    lastVerifiedAt: '2026-12-15',
+    verificationNote: 'Workspace loaded and MVP/planned labels were inspected; file-processing fidelity and network behaviour remain unverified.',
     slug: 'pdf-utils',
     categories: ['client-compute', 'svelte'],
     name: 'PDF Utils',
@@ -369,6 +406,10 @@ const projectRecords: readonly ProjectRecord[] = [
   {
     number: '00',
     lastCommitAt: '2026-12-12T04:34:50Z',
+    lastCommitCheckedAt: '2026-12-15',
+    lifecycle: 'research-preview',
+    lastVerifiedAt: '2026-12-15',
+    verificationNote: 'Public landing, archive and record detail were inspected; archive completeness and operational gates remain open.',
     slug: 'gazette-desk',
     categories: ['svelte', 'full-stack'],
     name: 'Gazette Desk',
