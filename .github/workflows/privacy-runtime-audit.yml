@@ -1,0 +1,67 @@
+name: Linked application clean-profile runtime audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '45 4 1 * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit-linked-app-runtime.mjs'
+      - 'scripts/privacy-runtime-audit-core.mjs'
+      - 'tests/privacy-runtime-audit.test.js'
+      - '.github/workflows/privacy-runtime-audit.yml'
+      - 'docs/PROJECT-PRIVACY-REVIEW.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linked-app-clean-profile-runtime-audit
+  cancel-in-progress: true
+
+jobs:
+  runtime-audit:
+    name: Observe fresh-profile application requests and storage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out the audit runner
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install repository dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install pinned Playwright
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.62.1
+
+      - name: Install Chromium and operating-system dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify runtime audit scripts and run unit tests
+        run: |
+          node --check scripts/audit-linked-app-runtime.mjs
+          node --check scripts/privacy-runtime-audit-core.mjs
+          node --test tests/privacy-runtime-audit.test.js
+
+      - name: Capture clean-profile initial-load network and storage inventory
+        env:
+          PRIVACY_RUNTIME_AUDIT_DIR: artifacts/privacy-runtime-audit
+        run: node scripts/audit-linked-app-runtime.mjs
+
+      - name: Upload runtime audit evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030dd5b0b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linked-app-clean-profile-runtime-audit
+          path: artifacts/privacy-runtime-audit/
+          if-no-files-found: warn
+          retention-days: 90
