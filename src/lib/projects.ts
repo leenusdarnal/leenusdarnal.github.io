@@ -5,7 +5,7 @@
  * UI components own only presentation; route files select records by slug.
  */
 export type ProjectCategory = 'client-compute' | 'full-stack' | 'svelte' | 'react';
-export type ProjectVisual = 'pixel' | 'meshspace' | 'metro' | 'salary' | 'cutout' | 'guitar' | 'forgekit';
+export type ProjectVisual = 'pixel' | 'meshspace' | 'metro' | 'salary' | 'cutout' | 'guitar' | 'forgekit' | 'pdfutils';
 
 export interface ProjectRecord {
   number: string;
@@ -304,6 +304,58 @@ export const projects: readonly ProjectRecord[] = [
       approach: ['Begin with the Product Charter and First Project Workflow; use the full starter guide when deeper lifecycle detail is needed.', 'Trace outcomes through requirements, acceptance criteria, implementation slices, tests and evidence.', 'Choose only the skills and optional integrations relevant to the project; ForgeKit does not require a provider, account or paid service.', 'Treat repository Markdown as the source of truth; the documentation website is a searchable presentation layer.'],
       constraints: ['ForgeKit is a methodology and documentation toolkit, not a runnable application or code generator.', 'It does not promise bug-free software; it provides practices for reducing avoidable mistakes and exposing uncertainty.', 'The documentation website is published to GitHub Pages at https://leenusdarnal.github.io/ForgeKit/ from the ForgeKit repository workflow.'],
       nextSteps: ['Continue validating the workflow across real owner projects and supported AI coding agents.', 'Keep templates, skills and quality gates aligned as the methodology evolves.']
+    }
+  },,
+
+  {
+    number: '08',
+    slug: 'pdf-utils',
+    categories: ['client-compute', 'svelte'],
+    name: 'PDF Utils',
+    type: 'PDF WORKSPACE · EARLY ACCESS',
+    description: 'View, organize, convert, compare and protect PDF files in your browser. Workspaces require local files; feature maturity and document fidelity remain under verification.',
+    audience: 'People who need a browser-based workspace for reading and common PDF operations.',
+    firstAction: 'Open the workspace, choose a local PDF (or images for Images to PDF), then select a tool. Processing controls stay disabled until the required files are selected.',
+    stack: ['SvelteKit 3', 'Svelte 5', 'TypeScript', 'PDF.js', 'pdf-lib', 'Tesseract.js', 'qpdf · WebAssembly'],
+    features: ['PDF viewing, search and page organization', 'Merge, split, convert and compress', 'Compare, repair, OCR and password tools'],
+    live: 'https://leenusdarnal.github.io/pdf-utils/',
+    source: 'https://github.com/leenusdarnal/pdf-utils',
+    visual: 'pdfutils',
+    caseStudy: {
+      category: 'PDF workspace · Early access',
+      summary: 'A browser-based PDF workspace with a viewer and local document workflows for organizing, converting, comparing and protecting files. The viewer is still labelled an MVP in progress, and final release verification remains open.',
+      description: 'PDF Utils brings a range of document workflows into a browser workspace. The deployed interface exposes a PDF viewer, page organization, merge and split, image/PDF conversion, compression, text extraction, English searchable OCR, comparison, conservative repair, password protection and authorized unlocking. Tool workspaces begin in an empty state and require the relevant local file or files before processing controls activate.',
+      role: 'Independent project',
+      highlights: [
+        'Continuous PDF viewing, local text search, selectable text and document information',
+        'Page organization, merge and page-range splitting',
+        'PDF-to-image, image-to-PDF, compression and embedded-image extraction',
+        'English searchable OCR and TXT/Markdown text export',
+        'Page-by-page text and visual comparison plus conservative structural repair',
+        'AES-256 protection and password-based unlocking for files the user is authorized to open',
+        'Advanced workspace for crop, resize, supported forms, metadata, bookmarks and batch workflows'
+      ],
+      approach: [
+        'The deployed interface labels the viewer “MVP in progress” and exposes tool-specific empty states. Most workflows require local file selection before their processing controls become active.',
+        'The repository documents PDF.js for rendering, pdf-lib for PDF operations and a pinned qpdf WebAssembly path for password protection and authorized unlocking.',
+        'The README and source-level audit describe core document workflows as browser-local. The route inspection verified empty states only; operation-level network traces during actual file processing remain pending.'
+      ],
+      constraints: [
+        'The live homepage explicitly labels Annotate as Planned. Annotation is therefore not advertised here as an available user workflow, even though the repository feature documentation describes annotation implementation.',
+        'The release checklist still says NOT READY FOR FINAL SIGN-OFF. Real-world fixture coverage, independent-reader fidelity checks and manual platform verification remain open.',
+        'Searchable OCR is English-only; handwriting, low-resolution scans and non-English content may be inaccurate or unsupported.',
+        'Compression is intentionally lossy. Cropping changes the visible CropBox and does not erase hidden content.',
+        'Secure redaction is not implemented. A black rectangle, crop or overlay must not be treated as redaction.',
+        'Encrypting or decrypting a PDF can invalidate digital-signature validation on the resulting copy; the selected source file remains unchanged.',
+        'Actual Safari, physical Android/iOS, keyboard-only and screen-reader verification remain outstanding.'
+      ],
+      nextSteps: [
+        'Complete operation-level smoke tests with representative, non-sensitive PDF fixtures and verify exported files in independent PDF readers.',
+        'Reconcile the public Annotate status with the repository feature documentation before changing its availability label.',
+        'Complete manual keyboard, screen-reader, Safari and physical-device verification.'
+      ],
+      privacy: 'The PDF Utils README states that core document workflows run locally in the browser and that PDF files are not uploaded to an application server. Its source-level audit documents the reviewed runtime boundaries, but the homepage review did not submit files or exercise transformations. A clean-profile network trace during representative import, processing and export workflows is still pending, so this is not an independent runtime privacy certification.',
+      disclaimer: 'Early access: the deployed interface labels the viewer as an MVP in progress, and the project release checklist is not signed off. Secure redaction is unavailable. Do not use visual overlays or cropping to conceal sensitive content.'
     }
   },
 ];
