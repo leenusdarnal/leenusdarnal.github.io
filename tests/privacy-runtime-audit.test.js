@@ -64,16 +64,16 @@ test('runtime audit workflow is scheduled, reproducible and retains evidence', a
   const workflow = await readFile(new URL('../.github/workflows/privacy-runtime-audit.yml', import.meta.url), 'utf8');
   assert.match(workflow, /workflow_dispatch:/);
   assert.match(workflow, /schedule:/);
-  assert.match(workflow, /runs-on: ubuntu-24\\.04/);
-  assert.match(workflow, /playwright@1\\.62\\.1/);
-  assert.match(workflow, /node scripts\\/audit-linked-app-runtime\\.mjs/);
+  assert.match(workflow, /runs-on: ubuntu-24\.04/);
+  assert.match(workflow, /playwright@1\.62\.1/);
+  assert.match(workflow, /node scripts\/audit-linked-app-runtime\.mjs/);
   assert.match(workflow, /retention-days: 90/);
 });
 
 test('runtime audit records request body size only, never payload contents or cookie values', async () => {
   const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
-  assert.match(script, /request\\.postDataBuffer\\(\\)\\?\\.byteLength/);
-  assert.match(script, /cookieNames: \\[[^\\]]*cookie\\.name/);
-  assert.doesNotMatch(script, /postData\\(\\)/);
-  assert.doesNotMatch(script, /cookie\\.value/);
+  assert.match(script, /request\.postDataBuffer\(\)\?\.byteLength/);
+  assert.match(script, /cookieNames: \[[^\]]*cookie\.name/);
+  assert.doesNotMatch(script, /postData\(\)/);
+  assert.doesNotMatch(script, /cookie\.value/);
 });
