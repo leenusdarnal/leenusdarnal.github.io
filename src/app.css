@@ -1102,6 +1102,7 @@ footer {
   .hero-aside { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); }
 }
 @media (max-width: 640px) {
+  .hero-section::before { right: 0; }
   .hero-section {
     padding-top: 3.25rem;
     padding-bottom: 3.25rem;
