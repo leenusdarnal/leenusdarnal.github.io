@@ -158,7 +158,7 @@ The workflow runs monthly, on relevant changes to the scanner/audit record on th
 
 **Interpretation:** every match is a candidate code location for human review. A same-origin service-worker fetch, comment, example, dead code, model URL or user-initiated link can match without transmitting user data. Aliased APIs, transitive dependencies, dynamic code and indirect SDK use can be missed. The scanner does not observe browser requests, request bodies, cookies or actual browser storage.
 
-**Evidence status on implementation:** the scanner and regression tests have been added; the first scheduled/manual workflow report has not yet been reviewed. This does not close any runtime-audit item below.
+**Evidence update — 15 December 2026:** [workflow run #4](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49477887172) completed successfully and uploaded a dated source-pattern report for the checked-out PixelForge Studio, PixelCutout and Salary Calculator revisions. The scan surfaced candidate message-passing, IndexedDB/storage, file-processing and object-URL locations for review. A successful scan means the scanner ran; it does not prove the absence or presence of data transmission. The report is not a runtime trace, exhaustive dependency audit or privacy certification. The clean-profile network/storage and formula checks below remain open.
 
 ## Runtime evidence still required
 
