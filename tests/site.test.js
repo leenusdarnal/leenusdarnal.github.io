@@ -83,7 +83,6 @@ test('all configured live project destinations are represented in the generated 
     'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
     'https://guitarlab.leenusdarnal.workers.dev/',
-    'https://leenusdarnal.github.io/pdf-utils/',
     'https://leenusdarnal.github.io/pdf-utils/'
   ]) {
     assert.ok(html.includes(url), 'Missing project URL: ' + url);
@@ -118,7 +117,8 @@ test('daily uptime monitoring checks linked project demos independently from hom
     'https://react-metronome-dusky.vercel.app/',
     'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
-    'https://guitarlab.leenusdarnal.workers.dev/'
+    'https://guitarlab.leenusdarnal.workers.dev/',
+    'https://leenusdarnal.github.io/pdf-utils/'
   ]) {
     assert.ok(monitorWorkflow.includes(url), 'Missing monitored project URL: ' + url);
   }
