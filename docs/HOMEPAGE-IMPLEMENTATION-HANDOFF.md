@@ -529,3 +529,43 @@ Post-deployment evidence:
 The live PixelForge Studio interface was inspected in a clean, isolated browser session on 15 December 2026. The check opened and closed the File, Edit and View menus; opened the Layers, Adjust and History panels; and selected the Brush tool. The visible editor included New/Open/Undo/Redo/Export controls, the drawing toolbar, layer visibility/locking and blend-mode controls, adjustment sliders, history, zoom and local-recovery controls. No image or project file was opened, no edits were made, and no save, export or recovery-clear action was triggered. No uncaught browser errors were observed during this bounded interaction session.
 
 This check confirms only the observed interface interactions in that browser session. It does not validate image-editing output quality, imported-file compatibility, full mask/selection workflows, export fidelity, offline behaviour, device compatibility or accessibility. Existing clean-profile audit #21 remains the separate evidence for local autosave/recovery and synthetic 64×64 PNG and editable .pfs export checks.
+
+## Latest production verification — 15 December 2026
+
+**Main commit:** `e6659ef17ff654b0c469330e4417f06e80667421`  
+**Production:** https://leenusdarnal.github.io/ (GitHub Pages only)
+
+The responsive QA, Lighthouse and preview-capture workflows were rerun against the deployed main commit after PRs [#163](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/163) and [#164](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/164). Both Chromium installation steps completed using the bounded, no-system-dependencies installation command.
+
+- [GitHub Pages deployment #49606359314](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49606359314) — success.
+- [SvelteKit verification #49606359324](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49606359324) — success.
+- [Responsive browser QA #49606513563](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49606513563) — success; inspected artifact `responsive-and-accessibility-qa` (artifact ID `16911961753`).
+- [Lighthouse quality audit #49606513598](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49606513598) — success; inspected artifact `lighthouse-report` (artifact ID `16909944021`).
+- [Live project preview capture #49606513473](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49606513473) — capture, optimization and responsive image generation succeeded. The workflow skipped its nested deployment step because the capture commit was already on the deployment path; no failure is implied.
+
+### Fresh responsive and accessibility evidence
+
+The responsive artifact was generated on 15 December 2026 at 17:46 UTC. All five profiles (360×800, 390×844, 768×1024, 1024×900 and 1440×1000) returned HTTP 200, displayed all nine project cards, reported no horizontal overflow or detected offenders, passed navigation and theme-persistence checks, loaded same-origin image/resources, and recorded no browser errors. The PixelForge mobile case-study route returned HTTP 200 without overflow or browser errors; the Metronome preview image loaded from the optimized same-origin asset path.
+
+Axe-core 4.14.0 scanned 13 states (homepage dark/light, developer tools open, command palette open and all nine case studies) against WCAG 2.2 A/AA-related rules: **0 violations, 300 passed rules, 27 incomplete checks**. The incomplete checks are not passes and still require human review. Automated keyboard checks completed successfully in the workflow. This is automated evidence, not accessibility certification or a substitute for physical-device and screen-reader testing.
+
+### Fresh Lighthouse lab evidence
+
+The inspected Lighthouse report for the deployed homepage recorded:
+
+- Performance: **100**
+- Accessibility: **100**
+- Best Practices: **100**
+- SEO: **100**
+- FCP: 1.5 s; LCP: 1.5 s; TBT: 11 ms; CLS: 0.002.
+
+These are one dated Lighthouse lab run, not field Core Web Vitals or a continuous performance guarantee.
+
+### Updated release state
+
+- The responsive overflow regression is closed at the five tested viewport widths, including the previously failing 768px tablet profile.
+- The Chromium workflow setup issue is resolved for both preview capture and responsive QA; their bounded install steps completed in the fresh runs.
+- Phase 5 remains **partially complete**. Real-device Android/iOS and manual screen-reader review, plus the Salary Calculator, PixelCutout and PDF Utils independent/domain-specific evidence gates remain open. The bounded Metronome, GuitarLab and PixelForge interaction notes do not certify full application quality or compatibility.
+- Phase 6 remains in progress. Continue to keep project commit timestamps as dated snapshots, not live visitor-time sorting.
+- GitHub Pages remains the only production target. Do not introduce a secondary hosting provider.
+
