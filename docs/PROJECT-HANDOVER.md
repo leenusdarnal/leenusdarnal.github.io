@@ -107,5 +107,12 @@ Do not upgrade linked-app privacy, security or feature-completeness claims based
 
 - [Runtime audit run #11](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49545425487): PixelCutout synthetic manual removal passed (four same-origin requests, no bodies); Salary Calculator synthetic arithmetic/reset passed (zero requests, no storage entries).
 - PixelForge create/autosave and recovery prompt were observed, but the restore metadata labels remained stale. [PixelForge PR #18](https://github.com/leenusdarnal/pixelforge-studio/pull/18) fixed the missing `updateTitle()` call after restore; CI passed.
-- PixelForge production is now deployed at commit `3bfc9f2fa11afe2246beeaa2299cd636066204ab`; Vercel reports READY and the homepage's existing PixelForge production alias is attached. A post-deploy runtime run must still confirm the restored title and 64×64 dimensions.
+- PixelForge production is now deployed at commit `3bfc9f2fa11afe2246beeaa2299cd636066204ab`; Vercel reports READY and the homepage's existing PixelForge production alias is attached. The post-deploy [runtime audit run #16](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49555072930) passed: the synthetic 64×64 document was autosaved, the recovery prompt appeared after reload, and the restored title/dimensions were verified.
 - Still open: PixelCutout AI inference/model-loading trace, PixelForge export path, official salary-rule verification against current Government orders, and physical-device/screen-reader checks.
+
+
+### Latest runtime audit — 15 December 2026
+
+- [Run #16](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49555072930) passed PixelForge local create/autosave/reload/restore, PixelCutout synthetic manual removal, and Salary Calculator synthetic arithmetic/reset.
+- All three apps returned HTTP 200 with zero page errors and zero console errors. Across the three interaction scenarios there were zero third-party requests and zero request bodies.
+- Still open: PixelCutout AI inference/model-loading trace; PixelForge PNG/JPEG/WebP and editable-project export; verification of salary rules against current Government orders; physical-device and screen-reader checks.

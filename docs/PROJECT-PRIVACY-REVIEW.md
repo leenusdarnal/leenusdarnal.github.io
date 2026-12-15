@@ -199,3 +199,14 @@ The cause was a reactive RGB object passed directly to `Worker.postMessage()`. P
 PixelForge fixed the stale metadata in [PR #18](https://github.com/leenusdarnal/pixelforge-studio/pull/18) by calling `updateTitle()` after restoring document state. Its Svelte/TypeScript checks, unit tests, production build and generated-project smoke checks passed. The updated Vercel production deployment is [READY](https://vercel.com/leenusdarnals-projects/pixelforge-studio/31TWWqLtocBPSv5xHmDdaVrSuAGX) at commit `3bfc9f2fa11afe2246beeaa2299cd636066204ab`, with `pixelforge-studio-pied.vercel.app` attached as a production alias.
 
 **Next verification:** [runtime audit run #12](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/workflows/privacy-runtime-audit.yml) will be triggered by this review update. It must confirm PixelForge's restored title and `64 × 64 px` dimensions against the new production deployment before local recovery is marked passed. The audit still does not invoke PixelCutout AI inference, PixelForge image export, or any official payroll determination.
+
+### PixelForge local recovery verified end-to-end — 15 December 2026
+
+The corrected clean-profile audit [run #16](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49555072930) passed all three linked-app scenarios. For PixelForge, it created a synthetic 64×64 document named “Privacy audit fixture”, observed the fresh local autosave, reloaded the page, observed the recovery prompt and verified the restored document title and dimensions.
+
+Run #16 recorded:
+- PixelForge Studio: HTTP 200; 55 total requests; 17 during create/autosave/reload/restore; zero third-party requests, zero request bodies, zero page errors and zero console errors.
+- PixelCutout: HTTP 200; manual removal generated a synthetic PNG; four interaction requests; zero third-party requests, zero request bodies, zero page errors and zero console errors.
+- Salary Calculator: HTTP 200; synthetic ₹56,000 + ₹12,000 − ₹8,000 arithmetic produced ₹60,000 and the clear action reset the inputs; zero interaction requests, zero request bodies and zero storage entries.
+
+The report artifact is `linked-app-clean-profile-runtime-audit` (ID `16887261418`). This supersedes the earlier pending PixelForge recovery verification note. It does not cover PixelCutout AI inference/model download, PixelForge image export, official payroll-rule correctness, or manual device/screen-reader testing.
