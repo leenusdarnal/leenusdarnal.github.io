@@ -297,6 +297,9 @@ test('each selected project has a prerendered case study page', async () => {
     assert.ok(page.includes('<title>') && page.includes('Leenus Darnal</title>'), 'Missing page title: ' + name);
     assert.match(page, /rel="canonical"/);
     assert.ok(page.includes('href="/#work"') || page.includes('href="/"'), 'Missing return navigation: ' + name);
+    assert.ok(page.includes('Project lifecycle and verification'), 'Missing lifecycle metadata: ' + name);
+    assert.ok(page.includes('Latest source update'), 'Missing source activity record: ' + name);
+    assert.ok(page.includes('snapshot checked 2026-12-15'), 'Missing commit snapshot date: ' + name);
   }
 });
 
