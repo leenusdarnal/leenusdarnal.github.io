@@ -335,3 +335,12 @@ The catalogue entry deliberately avoids claims of final release readiness, annot
 1. Continue Gazette Desk public-access and archive verification before deciding whether it belongs on the homepage. Its public-access decision and archive completeness gates must be resolved before presenting it as a research preview.
 2. Keep physical-device accessibility, clean-profile runtime privacy traces and remaining project-status reconciliation open until evidence exists.
 3. Recheck all linked-project destinations and the sitemap after future catalogue additions; keep GitHub Pages as the sole homepage deployment target.
+
+
+### Gazette Desk public research preview — owner approved
+
+The owner explicitly approved unrestricted public presentation as an independent research preview on 15 December 2026. A read-only browser inspection verified the public homepage, indexed archive and one record detail. The archive displayed 1,567 indexed records (79 pages; visible listed dates 04 Sep 2023–27 Nov 2026); this is a live observation, not a completeness claim. The detail record linked directly to an official `sikkim.gov.in` Gazette PDF and stated that the original PDF is authoritative.
+
+The homepage integration keeps the independent/non-government disclaimer, metadata-only archive scope, lack of archive-wide PDF full-text search, incomplete historical reconciliation and outstanding backup/security/accessibility gates explicit. Owner approval to show a public preview does not close those release gates. No PDFs were downloaded and no data was submitted during browser verification.
+
+Proposed integration is on branch `feat/phase-1-gazette-desk-preview`; do not merge until CI passes and the homepage preview is reviewed. GitHub Pages remains the homepage's sole production host; Gazette Desk retains its existing external live URL.
