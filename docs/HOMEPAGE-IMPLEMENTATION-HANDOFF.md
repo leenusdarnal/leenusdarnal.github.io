@@ -522,3 +522,10 @@ Post-deployment evidence:
 - Phase 5 remains partially complete because physical-device/screen-reader review and domain-specific independent reviews remain open as listed above.
 - Phase 6 maintenance evidence now includes the latest Pages deployment, verification, responsive/accessibility artifact and reviewed Lighthouse artifact. Keep catalogue commit snapshots as dated snapshots, not visitor-time sorting.
 - No linked application code or deployment target changed. GitHub Pages remains the sole production host for this homepage.
+
+
+## PixelForge Studio read-only interaction check — 15 December 2026
+
+The live PixelForge Studio interface was inspected in a clean, isolated browser session on 15 December 2026. The check opened and closed the File, Edit and View menus; opened the Layers, Adjust and History panels; and selected the Brush tool. The visible editor included New/Open/Undo/Redo/Export controls, the drawing toolbar, layer visibility/locking and blend-mode controls, adjustment sliders, history, zoom and local-recovery controls. No image or project file was opened, no edits were made, and no save, export or recovery-clear action was triggered. No uncaught browser errors were observed during this bounded interaction session.
+
+This check confirms only the observed interface interactions in that browser session. It does not validate image-editing output quality, imported-file compatibility, full mask/selection workflows, export fidelity, offline behaviour, device compatibility or accessibility. Existing clean-profile audit #21 remains the separate evidence for local autosave/recovery and synthetic 64×64 PNG and editable .pfs export checks.
