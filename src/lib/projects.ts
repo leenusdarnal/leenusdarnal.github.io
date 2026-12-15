@@ -5,7 +5,7 @@
  * UI components own only presentation; route files select records by slug.
  */
 export type ProjectCategory = 'client-compute' | 'full-stack' | 'svelte' | 'react';
-export type ProjectVisual = 'pixel' | 'meshspace' | 'metro' | 'salary' | 'cutout' | 'guitar' | 'forgekit' | 'pdfutils';
+export type ProjectVisual = 'pixel' | 'meshspace' | 'metro' | 'salary' | 'cutout' | 'guitar' | 'forgekit' | 'pdfutils' | 'gazette';
 
 export interface ProjectRecord {
   number: string;
@@ -355,6 +355,48 @@ export const projects: readonly ProjectRecord[] = [
       ],
       privacy: 'The PDF Utils README states that core document workflows run locally in the browser and that PDF files are not uploaded to an application server. Its source-level audit documents the reviewed runtime boundaries, but the homepage review did not submit files or exercise transformations. A clean-profile network trace during representative import, processing and export workflows is still pending, so this is not an independent runtime privacy certification.',
       disclaimer: 'Early access: the deployed interface labels the viewer as an MVP in progress, and the project release checklist is not signed off. Secure redaction is unavailable. Do not use visual overlays or cropping to conceal sensitive content.'
+    }
+  },
+  {
+    number: '09',
+    slug: 'gazette-desk',
+    categories: ['svelte', 'full-stack'],
+    name: 'Gazette Desk',
+    type: 'PUBLIC RESEARCH PREVIEW · SIKKIM GAZETTES',
+    description: 'Search live official Gazette listings and browse an indexed archive of Gazette metadata, with record pages linking back to original Government PDFs.',
+    audience: 'Researchers, journalists, students and residents looking for Sikkim Gazette records and official source documents.',
+    firstAction: 'Search the live official portal or open the indexed archive to browse metadata records and follow the original PDF source.',
+    stack: ['SvelteKit 3', 'Svelte 5', 'TypeScript', 'Neon PostgreSQL', 'Drizzle ORM'],
+    features: ['Live official-portal search', 'Indexed metadata archive and record pages', 'Direct links to original official Gazette PDFs'],
+    live: 'https://gazette-desk.vercel.app/',
+    source: 'https://github.com/leenusdarnal/sikkim-gazette-research-desk',
+    visual: 'gazette',
+    caseStudy: {
+      category: 'Public research preview · Government records',
+      summary: 'An independent research interface for discovering Sikkim Government Gazette records, browsing indexed metadata and following each record to its original official PDF.',
+      description: 'Gazette Desk combines live search against the official Gazette portal with a separately indexed metadata archive. Archive records provide stable detail pages, provenance information and links to the original Government PDF. It is a research aid, not an official government service or a substitute for reading the complete Gazette.',
+      role: 'Independent research project · Public preview',
+      highlights: ['Live official-portal search', 'Filterable metadata archive and stable detail pages', 'Source attribution and citation controls', 'Direct links to original official Gazette PDFs'],
+      approach: [
+        'The persistent archive is metadata-only: it stores listing metadata, official PDF URLs, fingerprints, file sizes and provenance relationships, not PDF binaries or extracted document text.',
+        'The archive search covers metadata fields. It does not provide archive-wide full-text search or page-level snippets.',
+        'The browser PDF reader can inspect an opened source document; bounded OCR is user-initiated and local to the browser.',
+        'A read-only browser review verified public access to the search landing page, indexed archive and one record detail with an official-domain PDF link.'
+      ],
+      constraints: [
+        'Gazette Desk is an independent research interface, not an official Government of Sikkim website. The original Gazette PDF is the authoritative source.',
+        'The browser-visible archive showed 1,567 indexed records across 79 pages, spanning records listed from 04 Sep 2023 to 27 Nov 2026 during the 15 Dec 2026 inspection. This is an observed index count, not proof of historical completeness.',
+        'Historical ingestion reconciliation and PDF fingerprint coverage remain open; do not describe the archive as complete.',
+        'Backup/restore rehearsal, independent security review, monitoring ownership, browser/device/accessibility QA and further operational release gates remain outstanding.',
+        'Archive and detail pages currently use noindex,nofollow pending the public-access decision and indexing policy review.'
+      ],
+      nextSteps: [
+        'Reconcile indexed metadata and ingestion progress against the official portal; publish coverage dates and known gaps when evidence is available.',
+        'Complete and document backup/restore rehearsal, fingerprint coverage, monitoring ownership and independent security review.',
+        'Complete browser, physical-device and assistive-technology verification before claiming broad compatibility.'
+      ],
+      disclaimer: 'Public research preview approved by the project owner. Gazette Desk is not an official Government of Sikkim website and does not certify that its indexed archive is complete. Always open and verify the complete original Gazette PDF on the official Government portal before relying on a record.',
+      privacy: 'The repository documents a metadata-only persistent archive; official PDF binaries and extracted PDF text are not stored in the archive database. Browser PDF inspection and bounded OCR are described as user-initiated local operations. This homepage review did not submit search terms, inspect network traffic during PDF viewing or independently certify data handling.'
     }
   },
 ];

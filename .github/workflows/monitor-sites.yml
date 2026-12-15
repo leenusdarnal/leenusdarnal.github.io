@@ -65,6 +65,7 @@ jobs:
             "https://leenusdarnal.github.io/MeshSpace/"
             "https://leenusdarnal.github.io/ForgeKit/"
             "https://leenusdarnal.github.io/pdf-utils/"
+            "https://gazette-desk.vercel.app/"
           )
           failures=()
           {

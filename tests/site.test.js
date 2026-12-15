@@ -105,6 +105,19 @@ test('PDF Utils is listed as an early-access local PDF workspace with explicit l
   assert.ok(html.includes('https://leenusdarnal.github.io/pdf-utils/'));
 });
 
+test('Gazette Desk is an owner-approved public research preview with source and coverage caveats', () => {
+  assert.match(projectsSource, /slug: 'gazette-desk'/);
+  assert.match(projectsSource, /PUBLIC RESEARCH PREVIEW · SIKKIM GAZETTES/);
+  assert.ok(projectsSource.includes('https://gazette-desk.vercel.app/'));
+  assert.ok(projectsSource.includes('https://github.com/leenusdarnal/sikkim-gazette-research-desk'));
+  assert.match(projectsSource, /not proof of historical completeness/);
+  assert.match(projectsSource, /not an official Government of Sikkim website/i);
+  assert.ok(projectActions.includes("project.slug === 'gazette-desk' ? 'Search Gazettes"));
+  assert.ok(source.includes("project.visual === 'gazette'"));
+  assert.ok(html.includes('Gazette Desk'));
+  assert.ok(html.includes('https://gazette-desk.vercel.app/'));
+});
+
 test('ForgeKit homepage action points to its deployed documentation website', async () => {
   const catalogue = await readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8');
   const actions = await readFile(new URL('../src/lib/ProjectActions.svelte', import.meta.url), 'utf8');
@@ -890,8 +903,10 @@ test('project cards and case studies share audience and first-step guidance', as
   const detail = await readFile(new URL('../src/routes/projects/[slug]/+page.svelte', import.meta.url), 'utf8');
   const quickStart = await readFile(new URL('../src/lib/ProjectQuickStart.svelte', import.meta.url), 'utf8');
 
-  assert.equal((catalogue.match(/audience: '/g) ?? []).length, 8);
-  assert.equal((catalogue.match(/firstAction: '/g) ?? []).length, 8);
+  const audienceCount = (catalogue.match(/audience: '/g) ?? []).length;
+  const firstActionCount = (catalogue.match(/firstAction: '/g) ?? []).length;
+  assert.ok(audienceCount >= 8, 'the project catalogue should retain its established entries');
+  assert.equal(firstActionCount, audienceCount, 'every project must define both audience and first-step guidance');
   assert.match(homepage, /<ProjectQuickStart audience=\{projects\[0\]\.audience\}/);
   assert.match(homepage, /<ProjectQuickStart audience=\{project\.audience\}/);
   assert.match(detail, /<ProjectQuickStart audience=\{project\.audience\}/);
