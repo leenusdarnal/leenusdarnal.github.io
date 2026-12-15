@@ -5,7 +5,7 @@
 **Baseline branch:** `main`  
 **Baseline commit inspected:** `2c0df36d939c13fce87ceb73c396292abe2028e0`  
 **Production target:** GitHub Pages — https://leenusdarnal.github.io/  
-**Status (15 December 2026):** Phases 0–4 complete. Phase 5 responsive, accessibility, Lighthouse and clean-profile runtime checks are green: PixelForge local create/autosave/reload/restore plus PNG and editable-project export, PixelCutout manual removal, and Salary Calculator arithmetic/reset all passed. PixelCutout AI model download/inference, official salary-rule verification, manual device/screen-reader checks and domain-specific correctness reviews remain open. Phase 6 handover and maintenance review is in progress.
+**Status (15 December 2026):** Phases 0–4 complete. Phase 5 responsive, accessibility, Lighthouse and clean-profile runtime checks are green: PixelForge recovery plus PNG/.pfs export, PixelCutout manual removal and AI inference/model loading, and Salary Calculator arithmetic/reset all passed. Remaining gates are second independent pay-matrix/rule review, current payroll-rule applicability, representative-image AI quality checks, and physical-device/screen-reader verification. Phase 6 handover and maintenance review is in progress.
 
 ## 1. Outcome
 
