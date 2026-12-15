@@ -182,7 +182,7 @@ const projectRecords: readonly ProjectRecord[] = [
       previewSourceUrl: 'https://react-metronome-dusky.vercel.app/',
       previewSourceLabel: 'live application',
       previewWidth: 1440,
-      previewHeight: 900
+      previewHeight: 400
     }
   },
   {
