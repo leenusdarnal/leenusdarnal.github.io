@@ -35,7 +35,7 @@ async function inspectOverflow(page) {
         return rect.width > 0 &&
           rect.height > 0 &&
           style.position !== 'fixed' &&
-          rect.right > window.innerWidth + 1 &&
+          rect.right > root.clientWidth + 1 &&
           rect.left >= -1;
       })
       .slice(0, 12)
@@ -48,6 +48,7 @@ async function inspectOverflow(page) {
 
     return {
       viewportWidth: window.innerWidth,
+      overflowReferenceWidth: root.clientWidth,
       visualViewportWidth: window.visualViewport?.width ?? null,
       documentClientWidth: root.clientWidth,
       screenWidth: window.screen.width,
@@ -55,7 +56,7 @@ async function inspectOverflow(page) {
       viewportMeta: document.querySelector('meta[name="viewport"]')?.content ?? null,
       documentWidth: root.scrollWidth,
       bodyWidth: body.scrollWidth,
-      hasHorizontalOverflow: root.scrollWidth > window.innerWidth + 1,
+      hasHorizontalOverflow: root.scrollWidth > root.clientWidth + 1,
       offenders
     };
   });
