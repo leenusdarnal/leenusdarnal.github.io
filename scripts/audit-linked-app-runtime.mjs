@@ -51,10 +51,16 @@ async function runPixelCutoutManualScenario(page) {
     });
     return { name: 'PixelCutout manual colour removal with synthetic PNG', status: 'passed' };
   } catch {
+    const alertMessage = await page.getByRole('alert').textContent().catch(() => '');
+    const processingOverlayVisible = await page.locator('.processing-overlay').isVisible().catch(() => false);
+    const resultPreviewVisible = await page.locator('#cutout-preview').isVisible().catch(() => false);
     return {
       name: 'PixelCutout manual colour removal with synthetic PNG',
       status: 'failed',
-      failedStage: stage
+      failedStage: stage,
+      alertMessage: alertMessage?.trim().slice(0, 180) || null,
+      processingOverlayVisible,
+      resultPreviewVisible
     };
   }
 }
@@ -241,6 +247,7 @@ async function main() {
       for (const scenario of result.interactionScenarios) {
         lines.push('- ' + scenario.name + ': ' + scenario.status +
           (scenario.failedStage ? ' at ' + scenario.failedStage : '') +
+          (scenario.alertMessage ? ' — ' + scenario.alertMessage : '') +
           (scenario.requestCount !== undefined ? ' (' + scenario.requestCount + ' requests; ' +
             scenario.thirdPartyRequestCount + ' third-party; ' + scenario.requestsWithBodies + ' with bodies)' : '') +
           (scenario.privacySignalsClear === false ? ' — privacy signal requires review' : ''));

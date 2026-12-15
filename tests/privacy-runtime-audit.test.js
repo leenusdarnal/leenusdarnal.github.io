@@ -93,4 +93,6 @@ test('PixelCutout runtime scenario uses only the manual no-AI path and a synthet
   assert.doesNotMatch(script, /Remove background/);
   assert.match(script, /requestsWithBodies/);
   assert.match(script, /privacySignalsClear/);
+  assert.match(script, /alertMessage/);
+  assert.match(script, /processingOverlayVisible/);
 });
