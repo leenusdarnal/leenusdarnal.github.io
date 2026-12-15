@@ -269,6 +269,18 @@
                   <span class="mt-2 text-xs text-[var(--muted)]">A local-first PDF workspace</span>
                 </div>
                 <p class="absolute bottom-4 right-5 rounded-full border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">Early-access workspace</p>
+              {:else if project.visual === 'gazette'}
+                <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[220px]">
+                  <div class="grid size-20 place-items-center rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+                    <svg viewBox="0 0 64 64" class="size-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M13 8h27l11 11v37H13z" /><path d="M40 8v12h11M21 29h22M21 37h22M21 45h15" />
+                    </svg>
+                  </div>
+                  <span class="mt-4 text-3xl font-semibold tracking-[-0.07em]">Gazette Desk<span class="text-[var(--accent)]">.</span></span>
+                  <span class="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">Search · Verify · Cite</span>
+                  <span class="mt-2 text-xs text-[var(--muted)]">Independent Gazette research archive</span>
+                </div>
+                <p class="absolute bottom-4 right-5 rounded-full border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">Public research preview · archive coverage incomplete</p>
               {:else if project.visual === 'meshspace'}
                 <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[220px]">
                   <svg viewBox="0 0 240 180" class="h-32 w-52 max-w-full text-[var(--accent)]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
