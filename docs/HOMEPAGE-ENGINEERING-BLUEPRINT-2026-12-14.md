@@ -388,3 +388,16 @@ The Phase 6 maintenance slice adds route and asset checks to the scheduled monit
 The preview asset pipeline documentation and README now describe nine authentic capture targets and 72 responsive AVIF/WebP variants. The handoff records exact release evidence, current production state, rollback procedure and Phase 5 carry-over gates. GitHub Pages remains the sole production target.
 
 **Phase 6 acceptance:** release evidence and recovery steps are documented; current deployment is verified; monitoring covers the homepage and important routes/assets; preview refresh is repeatable; and the next maintainer has a dated resume protocol. Physical-device/screen-reader review and independent product-specific correctness/privacy checks remain open Phase 5 evidence gates.
+
+
+## Phase 6 closeout — 15 December 2026
+
+**Status: Complete for this release checkpoint.**
+
+The maintenance monitor is now scheduled daily, manually triggerable and automatically triggered after each completed GitHub Pages deployment. It keeps homepage health separate from external project availability.
+
+The final deployed commit is `a2c0180ee5539a7921843c65ed77307b875b7f04`. Main verification [#49614207973](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614207973) and GitHub Pages deployment [#49614208054](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614208054) passed. The automatic monitor [#49614377161](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614377161) passed both jobs: 20/20 homepage route/discovery-asset checks (including the unknown-route HTTP 404) and 9/9 linked application endpoints returned HTTP 200.
+
+The first monitor iterations exposed incorrect test assumptions about client-rendered 404 copy and a stale response-file reference; these were corrected in PRs [#171](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/171), [#172](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/172) and [#173](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/173). The final monitor run is green. The preview pipeline and README describe all nine authentic captures and 72 responsive AVIF/WebP variants. Operations and handoff docs now contain the verified release path, recovery steps and dated evidence.
+
+This closes Phase 6 maintenance, monitoring and handoff. It does **not** close the remaining Phase 5 physical-device/screen-reader, independent Salary Calculator, PixelCutout quality, PDF Utils fidelity or broader Metronome/GuitarLab evidence gates.
