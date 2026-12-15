@@ -65,6 +65,56 @@ async function runPixelCutoutManualScenario(page) {
   }
 }
 
+function isApprovedModelOrigin(origin) {
+  return origin === 'https://huggingface.co' ||
+    origin === 'https://hf.co' ||
+    origin.endsWith('.huggingface.co') ||
+    origin.endsWith('.xethub.hf.co');
+}
+
+async function runPixelCutoutAiScenario(page) {
+  let stage = 'return-to-ai-mode';
+  try {
+    await page.getByRole('button', { name: /Back to AI removal/ }).click({ timeout: 15_000 });
+
+    stage = 'start-ai-model-download-and-inference';
+    await page.getByRole('button', { name: 'Remove background' }).click({ timeout: 15_000 });
+    await page.locator('#cutout-preview').waitFor({ state: 'visible', timeout: 240_000 });
+    await page.getByRole('button', { name: /Download transparent PNG/ }).waitFor({
+      state: 'visible',
+      timeout: 15_000
+    });
+
+    stage = 'verify-ai-result-image';
+    const result = await page.locator('#cutout-preview').evaluate((image) => ({
+      complete: image.complete,
+      width: image.naturalWidth,
+      height: image.naturalHeight
+    }));
+    if (!result.complete || result.width !== 64 || result.height !== 64) {
+      throw new Error('AI result image dimensions do not match the synthetic source');
+    }
+
+    return {
+      name: 'PixelCutout AI model download and inference with synthetic PNG',
+      status: 'passed',
+      resultImageVerified: true,
+      resultWidth: result.width,
+      resultHeight: result.height
+    };
+  } catch {
+    const alertMessage = await page.getByRole('alert').textContent().catch(() => '');
+    const processingOverlayVisible = await page.locator('.processing-overlay').isVisible().catch(() => false);
+    return {
+      name: 'PixelCutout AI model download and inference with synthetic PNG',
+      status: 'failed',
+      failedStage: stage,
+      alertMessage: alertMessage?.trim().slice(0, 180) || null,
+      processingOverlayVisible
+    };
+  }
+}
+
 async function runPixelForgeRecoveryScenario(page) {
   const recoveryControl = page.locator('button[aria-controls="local-data-panel"]');
   if (await recoveryControl.count() === 0) {
@@ -367,6 +417,30 @@ async function inspectTarget(browser, target) {
     scenario.requestsWithBodies = scenarioRequests.filter((request) => request.hasBody).length;
     scenario.privacySignalsClear = scenario.thirdPartyRequestCount === 0 && scenario.requestsWithBodies === 0;
     interactionScenarios.push(scenario);
+    if (scenario.status === 'passed') {
+      const aiStart = requests.length;
+      const aiScenario = await runPixelCutoutAiScenario(page);
+      const aiRequests = requests.slice(aiStart);
+      const thirdPartyRequests = aiRequests.filter((request) => request.origin !== target.expectedOrigin);
+      const approvedModelRequests = thirdPartyRequests.filter((request) => isApprovedModelOrigin(request.origin));
+      const unexpectedThirdPartyRequests = thirdPartyRequests.filter((request) => !isApprovedModelOrigin(request.origin));
+      aiScenario.requestCount = aiRequests.length;
+      aiScenario.thirdPartyRequestCount = thirdPartyRequests.length;
+      aiScenario.modelAssetRequestCount = approvedModelRequests.length;
+      aiScenario.modelAssetOrigins = [...new Set(approvedModelRequests.map((request) => request.origin))].sort();
+      aiScenario.unexpectedThirdPartyRequestCount = unexpectedThirdPartyRequests.length;
+      aiScenario.requestsWithBodies = aiRequests.filter((request) => request.hasBody).length;
+      aiScenario.privacySignalsClear = approvedModelRequests.length > 0 &&
+        unexpectedThirdPartyRequests.length === 0 &&
+        aiScenario.requestsWithBodies === 0;
+      interactionScenarios.push(aiScenario);
+    } else {
+      interactionScenarios.push({
+        name: 'PixelCutout AI model download and inference with synthetic PNG',
+        status: 'skipped',
+        skipReason: 'The manual-mode fixture did not pass, so the AI scenario was not considered trustworthy.'
+      });
+    }
   }
 
   if (target.name === 'Sikkim Government Salary Calculator' && navigationStatus === 200) {
