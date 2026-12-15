@@ -135,16 +135,20 @@ This is the master implementation register for the personal website and connecte
 
 ## Phase 7 — Accessibility and responsive design (P1)
 
-- [ ] Adopt WCAG 2.2 AA as the target for essential journeys.
-- [ ] Verify keyboard operation, visible focus and logical focus order.
-- [ ] Add accessible names, labels, descriptions and status announcements.
-- [ ] Check colour contrast in light and dark themes.
-- [ ] Respect reduced-motion preferences.
-- [ ] Check touch target size and alternatives to drag-only actions.
-- [ ] Test mobile, tablet and desktop layouts.
-- [ ] Run automated checks plus manual keyboard/screen-reader review.
+**Status: In progress — homepage automation is established; linked-application and human/device evidence is not complete.**
 
-**Acceptance:** No known critical accessibility blocker remains in core workflows; exceptions are documented.
+- [x] Adopt WCAG 2.2 AA as the target for essential journeys in the shared quality standard.
+- [~] Verify keyboard operation, visible focus and logical focus order on the homepage through automated Playwright checks; repeat for each linked application.
+- [~] Check accessible names, labels, landmarks and status handling on the homepage through axe-core; application-level review remains.
+- [~] Scan homepage light/dark states with axe-core; manually verify contrast and content clarity in all application themes.
+- [~] Honour `prefers-reduced-motion` in the shared homepage stylesheet; add a dedicated automated assertion in this implementation slice.
+- [ ] Check touch target size and alternatives to drag-only actions in each application.
+- [~] Test homepage responsive behaviour in Chromium CI; extend the narrow-phone profile to 320 CSS pixels and validate each application independently.
+- [~] Run automated homepage checks; manual keyboard, physical-device and screen-reader review remains open.
+
+**Evidence (15 December 2026):** Homepage responsive/accessibility workflow [#49614984515](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614984515) passed on commit `f9803b153fbbdb68eec4cea7e0663d599bc30914`. It scanned 13 homepage/project-note states and ran keyboard checks. These are homepage-only Chromium CI results, not linked-app certification. The Phase 7 branch adds 320px and reduced-motion regression checks; its CI result is pending.
+
+**Acceptance:** No known critical accessibility blocker remains in each application's essential journeys; physical-device and assistive-technology results are documented; exceptions have an owner, impact and review point. Do not close this phase based only on the homepage's automated scans.
 
 ## Phase 8 — Automated tests and visual regression (P1)
 
