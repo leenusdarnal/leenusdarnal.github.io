@@ -43,6 +43,34 @@
       ]
     },
     {
+      name: 'StillLex',
+      kind: 'Legal research · Source experiment',
+      summary: 'A private-team knowledge workspace for Sikkim liquor-regulatory material, with a searchable document catalogue, source verification and amendment relationships. The repository is public, but the application is not deployed and no official legal sources have been imported.',
+      repository: 'https://github.com/leenusdarnal/stilllex',
+      stack: ['SvelteKit 3', 'Svelte 5', 'TypeScript', 'Cloudflare Workers', 'Cloudflare D1', 'SQLite FTS5'],
+      architecture: [
+        'The responsive SvelteKit application is designed for a private team; public registration is not part of the product scope.',
+        'Cloudflare Access JWT validation and a D1 team allowlist provide the planned access boundary; production Access configuration remains outstanding.',
+        'SQLite FTS5 supports authenticated full-text search across the document metadata and indexed content model.',
+        'The source register, verification notes, document catalogue, version history and amendment relationships organise legal-source provenance.',
+        'The repository records no production deployment and no imported official legal source documents; this entry describes implementation status, not a usable legal research service.'
+      ]
+    },
+    {
+      name: 'WatchMovie',
+      kind: 'Media research · Documentation-only project',
+      summary: 'An architecture-stage plan for discovering and playing media from user-configured sources the user is authorised to access. The repository documents the design and roadmap; application implementation and deployment are not yet established.',
+      repository: 'https://github.com/leenusdarnal/WatchMovie',
+      stack: ['Architecture documentation', 'Provider-adapter design', 'HTTP / HLS playback target', 'Security and source-validation plan'],
+      architecture: [
+        'The planned application separates catalogue metadata, provider discovery, stream resolution, transport and browser playback.',
+        'A provider registry is intended to normalize candidate streams before the user selects a source.',
+        'The playback target is compatible HTTP/HLS media, with byte-range seeking, subtitles and audio tracks only where the supplied stream supports them.',
+        'Provider URLs and credentials require validation, timeouts and isolation; implementation choices for runtime, database and deployment remain undecided.',
+        'The project is limited to content and sources users are authorized to access; it does not intend to bypass DRM, subscription controls or other access restrictions.'
+      ]
+    },
+    {
       name: 'Bible Study',
       kind: 'Product research · Documentation-only project',
       summary: 'A Scripture-centred Bible learning and research platform at the product-requirements and architecture stage. This repository is its documentation home; its README explicitly says application implementation has not started here.',

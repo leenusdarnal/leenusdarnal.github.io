@@ -1223,6 +1223,11 @@ test('new project entries reflect their source repository scope and maturity', a
   assert.ok(architectureExperiments.includes('Documentation-only project'));
   assert.ok(architectureExperiments.includes('application implementation has not started'));
   assert.ok(architectureExperiments.includes('Planned: SvelteKit + TypeScript'));
+  assert.ok(architectureExperiments.includes("name: 'StillLex'"));
+  assert.ok(architectureExperiments.includes('no imported official legal source documents'));
+  assert.ok(architectureExperiments.includes("name: 'WatchMovie'"));
+  assert.ok(architectureExperiments.includes('user-configured sources the user is authorised to access'));
+  assert.ok(architectureExperiments.includes('does not intend to bypass DRM'));
 });
 
 test('ForgeKit is listed as a guide-first engineering project, not a hosted application', () => {
