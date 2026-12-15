@@ -367,3 +367,18 @@ Implemented in this branch:
 **Validation:** Final PR verification run [#49506218610](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49506218610) passed on head `df6dfc0d2f88b3c44b685c71685e78b642f88d00`: clean dependency install, high-severity advisory audit, Svelte checks, static build, internal links and generated-site smoke tests. The smoke tests cover all nine prerendered project routes, lifecycle/verification metadata, source update records and sitemap entries.
 
 **PR:** [#118 — Complete Phase 2 project intelligence](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/118) is open and mergeable. It has not been merged. Production deployment and live verification of the updated detail pages are therefore pending. Do not begin Phase 3 until the owner approves the merge, the GitHub Pages deployment succeeds and the deployed pages are checked. Do not merge without owner approval.
+
+## Phase 2 production closure — 15 December 2026
+
+**Status:** Complete. Phase 2 PR #118 was squash-merged with commit `1172ab64a48faad9606d0ce467dbf38a6b2fbbec`.
+
+- PR: [#118](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/118)
+- Final PR verification: [run #49506369035](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49506369035) — passed.
+- Post-merge main verification: [run #49507123172](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49507123172) — passed.
+- GitHub Pages build/deploy: [run #49507123300](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49507123300) — build, generated-site checks, artifact upload and deployment all passed.
+- Production homepage and all nine project detail routes were opened in a browser after deployment. The pages displayed the expected lifecycle, commit snapshot, verification scope and latest source update fields. The nine routes are represented in the homepage sitemap.
+- Production homepage ordering remains MeshSpace, ForgeKit, Gazette Desk, PDF Utils, GuitarLab, Salary Calculator, PixelCutout, PixelForge Studio and Metronome.
+
+**Evidence boundary:** This production pass verifies the homepage catalogue and detail-page presentation. It does not close linked-app runtime privacy reviews, salary formula verification, human/physical-device accessibility checks, PDF processing fidelity, or Gazette Desk archive/operational gates. The catalogue continues to show these limitations rather than implying they passed.
+
+**Next phase:** Phase 2 is closed. Phase 3 documentation and engineering transparency may now begin from the roadmap; preserve the outstanding P0/P1 verification work as separate tracked quality gates.
