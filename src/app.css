@@ -1098,6 +1098,7 @@ footer {
   padding-block: 1.5rem;
 }
 @media (max-width: 1023px) {
+  .hero-section::before { right: 0; }
   .hero-section { gap: 2.5rem; }
   .hero-aside { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); }
 }
