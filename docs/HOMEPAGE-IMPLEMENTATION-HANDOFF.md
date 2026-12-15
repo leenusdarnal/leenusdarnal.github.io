@@ -364,4 +364,6 @@ Implemented in this branch:
 
 **Evidence boundary:** A homepage destination check is not an app privacy audit, a feature-completeness test, a salary-rule validation or an archive-completeness certification. Those remain in the separate quality/privacy work register.
 
-**Next:** Run clean-install checks, Svelte validation, static build and generated-site tests; inspect the generated homepage and all nine project detail pages; then open a PR. Do not begin Phase 3 until Phase 2's CI and deployed verification evidence is complete. Do not merge without owner approval.
+**Validation:** Final PR verification run [#49506218610](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49506218610) passed on head `df6dfc0d2f88b3c44b685c71685e78b642f88d00`: clean dependency install, high-severity advisory audit, Svelte checks, static build, internal links and generated-site smoke tests. The smoke tests cover all nine prerendered project routes, lifecycle/verification metadata, source update records and sitemap entries.
+
+**PR:** [#118 — Complete Phase 2 project intelligence](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/118) is open and mergeable. It has not been merged. Production deployment and live verification of the updated detail pages are therefore pending. Do not begin Phase 3 until the owner approves the merge, the GitHub Pages deployment succeeds and the deployed pages are checked. Do not merge without owner approval.
