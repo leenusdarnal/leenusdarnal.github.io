@@ -109,7 +109,7 @@ jobs:
             printf '| %s | %s | [%s](%s%s) |\n' "$result" "$status" "$path" "$base" "$path" >> "$GITHUB_STEP_SUMMARY"
           done
 
-          if status="$(curl --location --silent --show-error --output "$body_file" --write-out '%{http_code}' --connect-timeout 10 --max-time 30 --max-redirs 5 "${base}/phase-6-monitor-missing-route-check/" 2>/dev/null)"; then
+          if status="$(curl --location --silent --show-error --output /dev/null --write-out '%{http_code}' --connect-timeout 10 --max-time 30 --max-redirs 5 "${base}/phase-6-monitor-missing-route-check/" 2>/dev/null)"; then
             if [[ "$status" == "404" ]]; then
               result="PASS"
             else
