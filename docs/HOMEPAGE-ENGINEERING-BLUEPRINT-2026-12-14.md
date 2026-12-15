@@ -5,7 +5,7 @@
 **Baseline branch:** `main`  
 **Baseline commit inspected:** `2c0df36d939c13fce87ceb73c396292abe2028e0`  
 **Production target:** GitHub Pages — https://leenusdarnal.github.io/  
-**Status (15 December 2026):** Phases 0–4 complete. Phase 5 automated responsive, Lighthouse, source-privacy and bounded clean-profile runtime checks are green. Remaining evidence gates are physical-device/screen-reader review, second independent Salary Calculator pay-matrix/rule review and employee-applicability validation, representative PixelCutout image-quality checks, PDF Utils real-file fidelity/network review, and current Metronome/GuitarLab interaction verification. Phase 6 release maintenance and handover reconciliation is in progress; see `docs/HOMEPAGE-IMPLEMENTATION-HANDOFF.md` for the latest run IDs, production route checks and resume protocol.
+**Status (15 December 2026):** Phases 0–4 complete. Phase 5 automated responsive, accessibility, Lighthouse, source-privacy and bounded clean-profile runtime checks are green on the latest homepage commit; physical-device/screen-reader and domain-specific independent review gates remain open. Remaining evidence gates are physical-device/screen-reader review, second independent Salary Calculator pay-matrix/rule review and employee-applicability validation, representative PixelCutout image-quality checks, PDF Utils real-file fidelity/network review, and current Metronome/GuitarLab interaction verification. Phase 6 release maintenance and handover reconciliation is in progress; see `docs/HOMEPAGE-IMPLEMENTATION-HANDOFF.md` for the latest run IDs, production route checks and resume protocol.
 
 ## 1. Outcome
 
@@ -368,3 +368,8 @@ A homepage implementation slice is ready to merge only when its relevant gates p
 The homepage roadmap is complete for a release checkpoint when the current main commit has a reproducible static build, correct project destinations and honest status labels, working project routes, responsive and accessible core journeys, evidence-backed content, a successful GitHub Pages deployment and a current handoff. Future maintenance items may remain open if their impact and review point are explicit.
 
 A green build is necessary but does not prove live-link correctness, human accessibility, runtime privacy or continuous availability.
+
+
+## 15 December 2026 responsive regression closure
+
+PR [#159](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/159) merged as `de14f961ae87a41d857694eb22ea930ad6a78d2c` and deployed successfully to GitHub Pages ([deploy #49597672511](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49597672511), [verification #49597672579](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49597672579)). The post-deployment responsive suite [#49597813592](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49597813592) passed all five profiles (360, 390, 768, 1024 and 1440 CSS px) with no horizontal overflow, all nine project cards and no browser errors. Axe-core scanned 13 states with zero violations and 300 passed rules; 27 checks remain incomplete for human review. Keyboard checks passed. Lighthouse [#49597813695](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49597813695) scored 96 Performance and 100 in Accessibility, Best Practices and SEO (LCP 1.7s, TBT 170ms, CLS 0). These are lab measurements, not field Core Web Vitals. Physical-device/screen-reader and linked-app domain-specific reviews remain open.
