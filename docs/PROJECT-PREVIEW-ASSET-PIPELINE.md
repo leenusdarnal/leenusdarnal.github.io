@@ -4,14 +4,19 @@
 
 ## What this does
 
-The homepage and case studies use screenshots captured from the real project applications. This pipeline keeps those original JPG/PNG screenshots unchanged as compatibility fallbacks and creates responsive AVIF and WebP variants from each source.
+The homepage and case studies use screenshots captured from the real project applications. This pipeline keeps each original JPG screenshot as a compatibility fallback and creates responsive AVIF and WebP variants from each source. The capture script isolates target failures, preserves last-known-good files for unavailable targets and records per-target outcomes.
 
-Four source images are processed:
+Nine authentic source screenshots are processed:
 
 - PixelForge Studio
-- Metronome
-- Sikkim Government Salary Calculator
 - PixelCutout
+- Sikkim Government Salary Calculator
+- Metronome
+- MeshSpace
+- GuitarLab
+- ForgeKit
+- PDF Utils
+- Gazette Desk
 
 Each source is resized to 480, 768, 1200 and 1440 pixels wide. The AVIF and WebP files are stored under `static/images/project-previews/optimized/` and referenced through a shared `ProjectPreviewImage.svelte` component. Browsers choose AVIF first, then WebP, then the original screenshot.
 
@@ -19,7 +24,7 @@ The component sets `sizes` per placement, keeps the intrinsic width/height attri
 
 ## Regenerate the variants
 
-Create an internal branch whose name starts with `optimize-project-previews-`, then open a pull request to `main`. The existing SvelteKit verification workflow runs an additional image-optimization job for that branch. It installs the pinned build-time-only `sharp@0.35.5` tool, generates the variants, commits them to the pull request branch, builds the static site, and requires all 32 assets in the generated output.
+Create an internal branch whose name starts with `optimize-project-previews-`, then open a pull request to `main`. The existing SvelteKit verification workflow runs an additional image-optimization job for that branch. It installs the pinned build-time-only `sharp@0.35.5` tool, generates the variants, commits them to the pull request branch, builds the static site, and requires all 72 responsive variants in the generated output.
 
 The optimizer does not add Sharp to the site's runtime or package manifest. The original screenshot files remain committed and unchanged. The optimization report is uploaded as the `optimized-project-previews` workflow artifact and records source/variant byte counts and per-image savings for the 1440-pixel AVIF/WebP versions.
 
@@ -41,7 +46,7 @@ GitHub Pages remains the sole production host for this homepage. The site can sh
 - `node scripts/check-static-links.js`
 - `REQUIRE_OPTIMIZED_PREVIEWS=1 npm test`
 
-The normal verification suite checks the component and prerendered srcsets. The image-optimization job and Pages deployment set `REQUIRE_OPTIMIZED_PREVIEWS=1`, which fails unless all four formats/sizes for all four screenshots are present in the static build.
+The normal verification suite checks the component and prerendered srcsets. The image-optimization job and Pages deployment set `REQUIRE_OPTIMIZED_PREVIEWS=1`, which fails unless all four formats/sizes for all nine screenshots are present in the static build.
 
 
 ## First generated result — 23 November 2026
@@ -83,3 +88,12 @@ Responsive browser QA passed in [run #45134276100](https://github.com/leenusdarn
 ## Metronome preview composition refinement — 15 December 2026
 
 The live Metronome application is a deliberately compact single-purpose interface. Its previous 1440×900 viewport capture placed the heading and controls in the upper third, leaving most of the image as empty page background. The capture target now uses a project-specific 1440×400 viewport while the other application targets retain the 1440×900 default. This preserves an unaltered screenshot of the real application, avoids synthetic cropping or mock UI, and lets the homepage's `object-contain` preview show the controls at a more useful scale. The catalogue's intrinsic preview dimensions are updated to match. The capture and catalogue configuration are regression-tested; the main-branch capture workflow regenerates the PNG and its responsive AVIF/WebP derivatives after an approved merge.
+
+
+## Nine-project capture and maintenance checkpoint — 15 December 2026
+
+The pipeline now captures all nine featured project interfaces. The target list and expected page markers are maintained in `scripts/capture-project-previews.mjs`; each capture is an authentic browser screenshot and target failures are isolated so one unavailable app cannot prevent other captures or replace its last-known-good image.
+
+The successful refresh ran in [capture workflow #49610244290](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49610244290). It validated the script, captured all configured live interfaces, regenerated responsive image variants, committed the five newly added source screenshots and their 40 AVIF/WebP derivatives, and completed its deployment step. The resulting asset commit is [c7142280daed2ff37be140c5083423843894be66](https://github.com/leenusdarnal/leenusdarnal.github.io/commit/c7142280daed2ff37be140c5083423843894be66). The follow-up GitHub Pages deployment [#49610988806](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49610988806) passed.
+
+The current set is nine originals plus 72 responsive AVIF/WebP variants (four widths × two formats × nine projects). This records capture and asset-generation success only; it does not certify application workflows, content correctness, privacy, or uptime.
