@@ -21,7 +21,10 @@ test('homepage and linked-project uptime checks run as separate jobs', () => {
     'https://pixelforge-studio-pied.vercel.app/',
     'https://react-metronome-dusky.vercel.app/',
     'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
-    'https://pixelcutout-three.vercel.app/'
+    'https://pixelcutout-three.vercel.app/',
+    'https://leenusdarnal.github.io/MeshSpace/',
+    'https://leenusdarnal.github.io/ForgeKit/',
+    'https://leenusdarnal.github.io/pdf-utils/'
   ]) assert.ok(monitor.includes(url), 'Missing monitored application: ' + url);
 });
 

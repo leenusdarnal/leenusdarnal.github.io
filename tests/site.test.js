@@ -82,10 +82,27 @@ test('all configured live project destinations are represented in the generated 
     'https://react-metronome-dusky.vercel.app/',
     'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
-    'https://guitarlab.leenusdarnal.workers.dev/'
+    'https://guitarlab.leenusdarnal.workers.dev/',
+    'https://leenusdarnal.github.io/MeshSpace/',
+    'https://leenusdarnal.github.io/ForgeKit/',
+    'https://leenusdarnal.github.io/pdf-utils/'
   ]) {
     assert.ok(html.includes(url), 'Missing project URL: ' + url);
   }
+});
+
+test('PDF Utils is listed as an early-access local PDF workspace with explicit limitations', () => {
+  assert.match(projectsSource, /slug: 'pdf-utils'/);
+  assert.match(projectsSource, /type: 'PDF WORKSPACE · EARLY ACCESS'/);
+  assert.match(projectsSource, /https:\/\/leenusdarnal\.github\.io\/pdf-utils\//);
+  assert.match(projectsSource, /The live homepage explicitly labels Annotate as Planned/);
+  assert.match(projectsSource, /Secure redaction is not implemented/);
+  assert.match(projectsSource, /operation-level network traces during actual file processing remain pending/);
+  assert.match(projectActions, /project\.slug === 'pdf-utils' \? 'Open Workspace/);
+  assert.match(source, /project\.visual === 'pdfutils'/);
+  assert.match(projectDetailSource, /project\.slug === 'pdf-utils' \? 'Early-access workspace'/);
+  assert.ok(html.includes('PDF Utils'));
+  assert.ok(html.includes('https://leenusdarnal.github.io/pdf-utils/'));
 });
 
 test('ForgeKit homepage action points to its deployed documentation website', async () => {
@@ -102,7 +119,10 @@ test('daily uptime monitoring checks linked project demos independently from hom
     'https://react-metronome-dusky.vercel.app/',
     'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
-    'https://guitarlab.leenusdarnal.workers.dev/'
+    'https://guitarlab.leenusdarnal.workers.dev/',
+    'https://leenusdarnal.github.io/MeshSpace/',
+    'https://leenusdarnal.github.io/ForgeKit/',
+    'https://leenusdarnal.github.io/pdf-utils/'
   ]) {
     assert.ok(monitorWorkflow.includes(url), 'Missing monitored project URL: ' + url);
   }
@@ -246,9 +266,13 @@ test('the document prevents horizontal page overflow and retains reduced-motion 
 test('each selected project has a prerendered case study page', async () => {
   const projects = [
     ['pixelforge-studio', 'PixelForge Studio'],
+    ['meshspace', 'MeshSpace'],
     ['metronome', 'Metronome'],
     ['sikkim-government-salary-calculator', 'Sikkim Government Salary Calculator'],
-    ['pixelcutout', 'PixelCutout']
+    ['pixelcutout', 'PixelCutout'],
+    ['guitarlab', 'GuitarLab'],
+    ['forgekit', 'ForgeKit'],
+    ['pdf-utils', 'PDF Utils']
   ];
 
   for (const [slug, name] of projects) {
@@ -264,9 +288,13 @@ test('each selected project has a prerendered case study page', async () => {
 test('sitemap includes every prerendered project case study', () => {
   for (const slug of [
     'pixelforge-studio',
+    'meshspace',
     'metronome',
     'sikkim-government-salary-calculator',
-    'pixelcutout'
+    'pixelcutout',
+    'guitarlab',
+    'forgekit',
+    'pdf-utils'
   ]) {
     assert.ok(sitemap.includes(`https://leenusdarnal.github.io/projects/${slug}/`), 'Missing sitemap URL: ' + slug);
   }
@@ -275,9 +303,13 @@ test('sitemap includes every prerendered project case study', () => {
 test('homepage links each project to its case study', () => {
   for (const slug of [
     'pixelforge-studio',
+    'meshspace',
     'metronome',
     'sikkim-government-salary-calculator',
-    'pixelcutout'
+    'pixelcutout',
+    'guitarlab',
+    'forgekit',
+    'pdf-utils'
   ]) {
     assert.ok(html.includes(`/projects/${slug}/`), 'Missing case study link: ' + slug);
   }
@@ -858,8 +890,8 @@ test('project cards and case studies share audience and first-step guidance', as
   const detail = await readFile(new URL('../src/routes/projects/[slug]/+page.svelte', import.meta.url), 'utf8');
   const quickStart = await readFile(new URL('../src/lib/ProjectQuickStart.svelte', import.meta.url), 'utf8');
 
-  assert.equal((catalogue.match(/audience: '/g) ?? []).length, 7);
-  assert.equal((catalogue.match(/firstAction: '/g) ?? []).length, 7);
+  assert.equal((catalogue.match(/audience: '/g) ?? []).length, 8);
+  assert.equal((catalogue.match(/firstAction: '/g) ?? []).length, 8);
   assert.match(homepage, /<ProjectQuickStart audience=\{projects\[0\]\.audience\}/);
   assert.match(homepage, /<ProjectQuickStart audience=\{project\.audience\}/);
   assert.match(detail, /<ProjectQuickStart audience=\{project\.audience\}/);
