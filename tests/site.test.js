@@ -1084,6 +1084,19 @@ test('developer tools and configurator are code-split until the user opens them'
 });
 
 
+test('published browser QA runs responsive and accessibility checks after a successful Pages deployment', async () => {
+  const browserQa = await readFile(new URL('../.github/workflows/published-browser-qa.yml', import.meta.url), 'utf8');
+  assert.match(browserQa, /workflow_run:/);
+  assert.match(browserQa, /workflows: \["Build and deploy SvelteKit site to GitHub Pages"\]/);
+  assert.match(browserQa, /types: \[completed\]/);
+  assert.match(browserQa, /github\.event\.workflow_run\.conclusion == 'success'/);
+  assert.match(browserQa, /playwright@1\.58\.2 axe-core@4\.14\.0/);
+  assert.match(browserQa, /npx playwright install --with-deps chromium/);
+  assert.match(browserQa, /node scripts\/check-responsive\.mjs/);
+  assert.match(browserQa, /node scripts\/check-accessibility\.mjs/);
+  assert.match(browserQa, /actions\/upload-artifact@/);
+});
+
 test('CI performs dependency and generated internal-link audits', async () => {
   const verifyWorkflow = await readFile(new URL('../.github/workflows/verify-sveltekit.yml', import.meta.url), 'utf8');
   const deployWorkflow = await readFile(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
