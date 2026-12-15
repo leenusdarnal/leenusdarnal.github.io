@@ -344,3 +344,26 @@ The owner explicitly approved unrestricted public presentation as an independent
 The homepage integration keeps the independent/non-government disclaimer, metadata-only archive scope, lack of archive-wide PDF full-text search, incomplete historical reconciliation and outstanding backup/security/accessibility gates explicit. Owner approval to show a public preview does not close those release gates. No PDFs were downloaded and no data was submitted during browser verification.
 
 Proposed integration is on branch `feat/phase-1-gazette-desk-preview`; do not merge until CI passes and the homepage preview is reviewed. GitHub Pages remains the homepage's sole production host; Gazette Desk retains its existing external live URL.
+
+## Phase 2 project intelligence implementation — 15 December 2026
+
+**Branch:** `feat/phase-2-project-intelligence`  
+**Base main:** `6cef7a3c9780444903b6282496d342b3c8e796e8`  
+**Scope:** Homepage repository only. No linked application code or deployment targets changed.
+
+Implemented in this branch:
+
+- Expanded the shared project record with controlled lifecycle, commit snapshot date, nullable last-verification date, verification-scope note and latest source update.
+- Classified all nine curated records as live app, early access, research preview or guide.
+- Queried each linked repository's default-branch latest commit and recorded its UTC timestamp, message and direct commit URL. Snapshot checked 15 December 2026; this is not live visitor-time sorting.
+- Recorded verification dates only for destinations inspected on 14–15 December. PixelForge Studio, Metronome, PixelCutout and GuitarLab remain explicitly “Not yet verified” in this catalogue snapshot.
+- Added lifecycle, repository activity and verification details plus latest source update to each prerendered project detail page.
+- Added `docs/PROJECT-CATALOGUE-STANDARD.md` and a README link. It defines the metadata contract, lifecycle states, verification rules, source-update history and repeatable catalogue review.
+- Added regression coverage for all nine records, lifecycle categories, unique slugs, update commit links and project detail metadata.
+- Updated the engineering blueprint to mark Phase 2 complete, with the snapshot and verification limitations recorded.
+
+**Evidence boundary:** A homepage destination check is not an app privacy audit, a feature-completeness test, a salary-rule validation or an archive-completeness certification. Those remain in the separate quality/privacy work register.
+
+**Validation:** Final PR verification run [#49506218610](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49506218610) passed on head `df6dfc0d2f88b3c44b685c71685e78b642f88d00`: clean dependency install, high-severity advisory audit, Svelte checks, static build, internal links and generated-site smoke tests. The smoke tests cover all nine prerendered project routes, lifecycle/verification metadata, source update records and sitemap entries.
+
+**PR:** [#118 — Complete Phase 2 project intelligence](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/118) is open and mergeable. It has not been merged. Production deployment and live verification of the updated detail pages are therefore pending. Do not begin Phase 3 until the owner approves the merge, the GitHub Pages deployment succeeds and the deployed pages are checked. Do not merge without owner approval.

@@ -215,24 +215,33 @@ Acceptance:
 - No duplicate or contradictory project facts appear between the homepage and project detail page.
 - Navigation remains keyboard-operable, touch-friendly and understandable at narrow widths.
 
-### Phase 2 — Strengthen project catalogue and case-study consistency (P1)
+### Phase 2 — Project intelligence (P1)
 
-**Goal:** Make project information easier to maintain without introducing a heavyweight content system.
+**Status:** Completed in the 15 December 2026 catalogue slice.
 
-Slices:
+**Goal:** Make project information easier to maintain and help visitors distinguish project maturity, repository activity and the scope of homepage verification without introducing a heavyweight content system.
 
-- Review the current `ProjectRecord` type and identify only the fields needed to render cards and case studies reliably.
-- If Phase 1 demonstrates ambiguity, introduce a small typed status/availability model (for example live, preview, source-only, documentation-only, archived) with explicit link rules.
-- Keep source-only experiments separate unless consolidating them demonstrably reduces duplication and improves status accuracy.
-- Standardise case-study sections for overview, key features, implementation notes, constraints, next steps, privacy and FAQs where those sections are supported by evidence.
-- Add tests that every catalogue slug has a prerendered route and required link/status invariants.
+Completed implementation:
+
+- The shared `ProjectRecord` schema now requires a controlled lifecycle value, latest repository commit timestamp, commit-snapshot date, last homepage verification date (nullable), verification-scope note and dated source-update record.
+- All nine curated projects have an explicit lifecycle: `live-app`, `early-access`, `research-preview` or `guide`.
+- All nine records have a latest default-branch commit snapshot checked on 15 December 2026 and a direct commit link with the observed commit summary.
+- Verification dates are populated only where the homepage destination was actually inspected. Other entries explicitly show “Not yet verified”; verification notes distinguish page-load/browser checks from runtime privacy, correctness and feature-completeness audits.
+- Project detail pages show lifecycle, repository activity, metadata snapshot date, verification date/scope and latest source update.
+- Existing `caseStudy.nextSteps` and constraints remain the per-project roadmap mechanism; project-specific next steps are retained only where supported by recorded evidence.
+- Added [PROJECT-CATALOGUE-STANDARD.md](./PROJECT-CATALOGUE-STANDARD.md), linked from the README, to define lifecycle semantics, metadata requirements, verification rules, update-history maintenance and release checks.
+- Added regression tests for complete metadata across all nine records, valid lifecycle categories, unique slugs, source-update links and project detail presentation.
 
 Acceptance:
 
 - One catalogue entry drives each project's homepage card and detail page.
-- Status/link combinations are valid and tested; a source-only project cannot accidentally render a live-app action.
-- Project notes explain real capabilities and limitations without unsupported claims.
-- No unnecessary migration or broad component rewrite is required.
+- Status/link combinations are explicit and tested; early-access, research-preview and guide entries cannot be mistaken for ordinary fully released applications.
+- Verification dates and notes state exactly what was checked; unknown checks remain unknown.
+- Repository activity is a dated snapshot, not a visitor-time GitHub API call.
+- Project-specific next steps and source updates are grounded in actual repository evidence.
+- No unnecessary migration, backend or broad component rewrite is introduced.
+
+Maintenance limitation: the latest-commit timestamps are a 15 December 2026 snapshot and must be refreshed during future catalogue reviews. This phase does not certify linked-app runtime privacy, accessibility, legal correctness or operational readiness.
 
 ### Phase 3 — Targeted visual and interaction refinement (P2)
 

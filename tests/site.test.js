@@ -85,7 +85,8 @@ test('all configured live project destinations are represented in the generated 
     'https://guitarlab.leenusdarnal.workers.dev/',
     'https://leenusdarnal.github.io/MeshSpace/',
     'https://leenusdarnal.github.io/ForgeKit/',
-    'https://leenusdarnal.github.io/pdf-utils/'
+    'https://leenusdarnal.github.io/pdf-utils/',
+    'https://gazette-desk.vercel.app/'
   ]) {
     assert.ok(html.includes(url), 'Missing project URL: ' + url);
   }
@@ -285,7 +286,8 @@ test('each selected project has a prerendered case study page', async () => {
     ['pixelcutout', 'PixelCutout'],
     ['guitarlab', 'GuitarLab'],
     ['forgekit', 'ForgeKit'],
-    ['pdf-utils', 'PDF Utils']
+    ['pdf-utils', 'PDF Utils'],
+    ['gazette-desk', 'Gazette Desk']
   ];
 
   for (const [slug, name] of projects) {
@@ -295,6 +297,9 @@ test('each selected project has a prerendered case study page', async () => {
     assert.ok(page.includes('<title>') && page.includes('Leenus Darnal</title>'), 'Missing page title: ' + name);
     assert.match(page, /rel="canonical"/);
     assert.ok(page.includes('href="/#work"') || page.includes('href="/"'), 'Missing return navigation: ' + name);
+    assert.ok(page.includes('Project lifecycle and verification'), 'Missing lifecycle metadata: ' + name);
+    assert.ok(page.includes('Latest source update'), 'Missing source activity record: ' + name);
+    assert.ok(page.includes('snapshot checked 2026-12-15'), 'Missing commit snapshot date: ' + name);
   }
 });
 
@@ -307,7 +312,8 @@ test('sitemap includes every prerendered project case study', () => {
     'pixelcutout',
     'guitarlab',
     'forgekit',
-    'pdf-utils'
+    'pdf-utils',
+    'gazette-desk'
   ]) {
     assert.ok(sitemap.includes(`https://leenusdarnal.github.io/projects/${slug}/`), 'Missing sitemap URL: ' + slug);
   }
@@ -322,7 +328,8 @@ test('homepage links each project to its case study', () => {
     'pixelcutout',
     'guitarlab',
     'forgekit',
-    'pdf-utils'
+    'pdf-utils',
+    'gazette-desk'
   ]) {
     assert.ok(html.includes(`/projects/${slug}/`), 'Missing case study link: ' + slug);
   }
@@ -1213,4 +1220,36 @@ test('featured projects are ordered by latest verified repository commit', () =>
   assert.match(featuredCard, /\{projects\[0\]\.name\}/, 'Featured card identity must follow the sorted first project');
   assert.match(featuredCard, /\{#if projects\[0\]\.caseStudy\.previewImage\}/, 'Responsive preview must only render when the project has a preview image');
   assert.doesNotMatch(featuredCard, /PixelForge Studio|pixelforge-icon/, 'Featured card must not retain project-specific PixelForge copy or artwork');
+});
+
+
+test('project catalogue records lifecycle, dated verification and latest source activity', () => {
+  const records = [...projectsSource.matchAll(/lifecycle: '(live-app|early-access|research-preview|guide)',\s+lastVerifiedAt: (null|'\d{4}-\d{2}-\d{2}'),\s+verificationNote: '([^']+)',\s+updates: \[\{ date: '(\d{4}-\d{2}-\d{2})', summary: '([^']+)', url: '(https:\/\/github\.com\/[^']+\/commit\/[a-f0-9]+)' \}\],\s+slug: '([^']+)'/g)];
+  assert.equal(records.length, 9, 'Every curated project must have complete lifecycle metadata and a latest source event');
+  const slugs = records.map(([, , , , , , , slug]) => slug);
+  assert.equal(new Set(slugs).size, 9, 'Project slugs must remain unique');
+  assert.ok(records.some(([, lifecycle]) => lifecycle === 'early-access'));
+  assert.ok(records.some(([, lifecycle]) => lifecycle === 'research-preview'));
+  assert.ok(records.some(([, lifecycle]) => lifecycle === 'guide'));
+  assert.match(projectsSource, /lastCommitCheckedAt: '2026-12-15'/);
+  assert.match(projectsSource, /export const projects:[\s\S]*?sort\(/);
+});
+
+test('project detail pages expose lifecycle, verification scope and latest source update', () => {
+  assert.match(projectDetailSource, /aria-label="Project lifecycle and verification"/);
+  assert.match(projectDetailSource, /project\.lastCommitAt/);
+  assert.match(projectDetailSource, /project\.lastCommitCheckedAt/);
+  assert.match(projectDetailSource, /project\.lastVerifiedAt \?\? 'Not yet verified'/);
+  assert.match(projectDetailSource, /project\.verificationNote/);
+  assert.match(projectDetailSource, /Latest source update/);
+  assert.match(projectDetailSource, /update\.url/);
+});
+
+test('project catalogue maintenance standard is discoverable from the README', async () => {
+  const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+  const standard = await readFile(new URL('../docs/PROJECT-CATALOGUE-STANDARD.md', import.meta.url), 'utf8');
+  assert.match(readme, /PROJECT-CATALOGUE-STANDARD\.md/);
+  assert.match(standard, /Lifecycle definitions/);
+  assert.match(standard, /Verification rules/);
+  assert.match(standard, /Update history and project roadmaps/);
 });
