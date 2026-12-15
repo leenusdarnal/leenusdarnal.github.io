@@ -83,6 +83,7 @@ test('all configured live project destinations are represented in the generated 
     'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
     'https://guitarlab.leenusdarnal.workers.dev/',
+    'https://leenusdarnal.github.io/pdf-utils/',
     'https://leenusdarnal.github.io/pdf-utils/'
   ]) {
     assert.ok(html.includes(url), 'Missing project URL: ' + url);
