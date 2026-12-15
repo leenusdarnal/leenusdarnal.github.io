@@ -103,6 +103,8 @@ test('PixelForge runtime scenario creates, autosaves, reloads and restores a syn
   assert.match(script, /button\[aria-controls="local-data-panel"\]/);
   assert.match(script, /Saved locally/);
   assert.match(script, /#recovery-title/);
+  assert.match(script, /restoredTitleText/);
+  assert.match(script, /restoredDimensionsText/);
   assert.match(script, /Restore project/);
   assert.match(script, /64 × 64 px/);
 });
