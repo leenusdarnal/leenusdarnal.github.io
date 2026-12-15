@@ -85,7 +85,8 @@ test('all configured live project destinations are represented in the generated 
     'https://guitarlab.leenusdarnal.workers.dev/',
     'https://leenusdarnal.github.io/MeshSpace/',
     'https://leenusdarnal.github.io/ForgeKit/',
-    'https://leenusdarnal.github.io/pdf-utils/'
+    'https://leenusdarnal.github.io/pdf-utils/',
+    'https://gazette-desk.vercel.app/'
   ]) {
     assert.ok(html.includes(url), 'Missing project URL: ' + url);
   }
@@ -285,7 +286,8 @@ test('each selected project has a prerendered case study page', async () => {
     ['pixelcutout', 'PixelCutout'],
     ['guitarlab', 'GuitarLab'],
     ['forgekit', 'ForgeKit'],
-    ['pdf-utils', 'PDF Utils']
+    ['pdf-utils', 'PDF Utils'],
+    ['gazette-desk', 'Gazette Desk']
   ];
 
   for (const [slug, name] of projects) {
@@ -307,7 +309,8 @@ test('sitemap includes every prerendered project case study', () => {
     'pixelcutout',
     'guitarlab',
     'forgekit',
-    'pdf-utils'
+    'pdf-utils',
+    'gazette-desk'
   ]) {
     assert.ok(sitemap.includes(`https://leenusdarnal.github.io/projects/${slug}/`), 'Missing sitemap URL: ' + slug);
   }
