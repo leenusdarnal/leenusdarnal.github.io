@@ -247,6 +247,7 @@ async function main() {
       for (const scenario of result.interactionScenarios) {
         lines.push('- ' + scenario.name + ': ' + scenario.status +
           (scenario.failedStage ? ' at ' + scenario.failedStage : '') +
+          (scenario.alertMessage ? ' — ' + scenario.alertMessage : '') +
           (scenario.requestCount !== undefined ? ' (' + scenario.requestCount + ' requests; ' +
             scenario.thirdPartyRequestCount + ' third-party; ' + scenario.requestsWithBodies + ' with bodies)' : '') +
           (scenario.privacySignalsClear === false ? ' — privacy signal requires review' : ''));
