@@ -400,7 +400,7 @@ test('homepage uses live application screenshots and self-hosted brand assets', 
   ]) {
     assert.ok(html.includes(path), 'Missing same-origin preview: ' + path);
   }
-  assert.ok(html.includes('/images/project-icons/pixelforge-icon.svg'));
+  assert.match(projectsSource, /visual: 'pixel'/);
   assert.ok(html.includes('/images/project-icons/pixelcutout-icon.svg'));
   assert.doesNotMatch(html, /Interface illustration/);
 });
@@ -472,7 +472,7 @@ test('homepage project preview panels show screenshot imagery with real app bran
   assert.ok(html.includes('/images/project-previews/pixelforge.jpg'));
   assert.ok(html.includes('/images/project-previews/pixelcutout.jpg'));
   assert.ok(html.includes('/images/project-previews/salary-calculator.jpg'));
-  assert.ok(html.includes('/images/project-icons/pixelforge-icon.svg'));
+  assert.match(projectsSource, /visual: 'pixel'/);
   assert.ok(html.includes('/images/project-icons/pixelcutout-icon.svg'));
 });
 
@@ -849,7 +849,7 @@ test('Personal Space Configurator validates and bounds local drafts before save 
 test('project imagery never labels generated mockups as authentic application screenshots', async () => {
   const homepage = await readFile(new URL('../src/routes/+page.svelte', import.meta.url), 'utf8');
   const projects = await readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8');
-  assert.match(homepage, /pixelforge-icon\.svg/);
+  assert.match(homepage, /projects\[0\]\.visual === 'pixel'/);
   assert.match(homepage, /pixelcutout-icon\.svg/);
   assert.match(projects, /previewSourceUrl/);
   const detail = await readFile(new URL('../src/routes/projects/[slug]/+page.svelte', import.meta.url), 'utf8');
@@ -1188,4 +1188,29 @@ test('MeshSpace is a featured live 3D workspace with documented format and stora
   assert.match(projectsSource, /not an independent clean-profile network or storage certification/);
   assert.match(source, /project\.visual === 'meshspace'/);
   assert.match(projectActions, /project\.slug === 'meshspace' \? 'Open Viewer/);
+});
+
+
+test('featured projects are ordered by latest verified repository commit', () => {
+  const orderedNames = [
+    'MeshSpace',
+    'ForgeKit',
+    'Gazette Desk',
+    'PDF Utils',
+    'GuitarLab',
+    'Sikkim Government Salary Calculator',
+    'PixelCutout',
+    'PixelForge Studio',
+    'Metronome'
+  ];
+  const projectSection = html.slice(html.indexOf('id="work"'));
+  const positions = orderedNames.map((name) => projectSection.indexOf(name));
+  assert.ok(positions.every((position) => position >= 0), 'Every ordered project must render');
+  assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
+  assert.match(projectsSource, /\.sort\(\(a, b\) => Date\.parse\(b\.lastCommitAt\) - Date\.parse\(a\.lastCommitAt\)\)/);
+  const homepage = source;
+  const featuredCard = homepage.slice(homepage.indexOf('aria-labelledby="project-featured-title"'), homepage.indexOf('      </article>', homepage.indexOf('aria-labelledby="project-featured-title"')));
+  assert.match(featuredCard, /\{projects\[0\]\.name\}/, 'Featured card identity must follow the sorted first project');
+  assert.match(featuredCard, /\{#if projects\[0\]\.caseStudy\.previewImage\}/, 'Responsive preview must only render when the project has a preview image');
+  assert.doesNotMatch(featuredCard, /PixelForge Studio|pixelforge-icon/, 'Featured card must not retain project-specific PixelForge copy or artwork');
 });
