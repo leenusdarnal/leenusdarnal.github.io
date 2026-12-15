@@ -32,9 +32,11 @@
 
 The deployed homepage at commit `f9803b153fbbdb68eec4cea7e0663d599bc30914` passed [Responsive browser QA run #49614984515](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614984515).
 
-The workflow ran the responsive and WCAG 2.2 A/AA/keyboard scripts successfully in Chromium. The responsive script covered 360×800, 390×844, 768×1024, 1024×900 and 1440×1000 CSS-pixel profiles, mobile navigation, theme persistence, all nine catalogue cards and project-note links, horizontal overflow, same-origin assets and browser errors. The accessibility script scanned 13 homepage/project-note states, including both homepage themes, the developer tools and command palette, and ran keyboard focus/activation checks.
+The workflow ran the responsive and WCAG 2.2 A/AA/keyboard scripts successfully in Chromium. The responsive script covered 320×800, 360×800, 390×844, 768×1024, 1024×900 and 1440×1000 CSS-pixel profiles, mobile navigation, theme persistence, all nine catalogue cards and project-note links, horizontal overflow, same-origin assets and browser errors. The accessibility script scanned 13 homepage/project-note states, including both homepage themes, the developer tools and command palette, and ran keyboard focus/activation checks.
 
-This is automated Chromium evidence for the homepage and its project-note pages only. It does not establish accessibility or compatibility of the nine independently deployed applications, and does not replace manual assistive-technology or physical-device testing. The CI artifact is attached to the workflow run above.
+The follow-up Phase 7 implementation was merged as `82d2fa4a452c3a58c13a6ab5b21d50336f7e0d37`. GitHub Pages deployment [#49617289275](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49617289275) and verification [#49617289245](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49617289245) passed. The expanded responsive/accessibility workflow [#49617413156](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49617413156) passed all six viewport profiles, WCAG 2.2 A/AA axe checks, keyboard checks and the new reduced-motion assertion. The script fails on any detected axe violation; the workflow passed. Its artifact retains the detailed report and incomplete/manual-review findings.
+
+This remains automated Chromium evidence for the homepage and its project-note pages only. It does not establish accessibility or compatibility of the nine independently deployed applications, and does not replace manual assistive-technology or physical-device testing.
 
 ## Phase 7 implementation status
 
