@@ -294,3 +294,38 @@ The homepage entry documents GLB/GLTF, OBJ and STL support and the repository-li
 4. Keep runtime privacy/network verification, physical-device accessibility checks and the untested MeshSpace import/export/offline paths explicitly open until evidence is collected.
 
 Do not treat the 14 December project inventory or earlier PR state above as the current repository state.
+
+
+## Continuation update — 15 December 2026
+
+### Homepage release checkpoint
+
+- PR [#110](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/110) corrected the hero glow overflow at 1024px and was squash-merged.
+- PR [#111](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/111) anchored the decorative hero watermark to the hero edge and was squash-merged.
+- Current main commit: `c64608230620a610d9bcaa4bbd18a08322123d93`.
+- GitHub Pages deployment [#49436430238](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49436430238) passed.
+- Main-branch verification [#49436430411](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49436430411) passed.
+- Post-deployment responsive/accessibility QA [#49436531689](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49436531689) passed all five configured viewport profiles and the case-study checks; the eight axe-core scans reported zero WCAG A/AA violations.
+- Lighthouse [#49436531739](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49436531739) passed.
+- GitHub Pages remains the only production deployment target.
+
+### PDF Utils homepage reconciliation
+
+The public [PDF Utils workspace](https://leenusdarnal.github.io/pdf-utils/) and [repository](https://github.com/leenusdarnal/pdf-utils) were reviewed without selecting or uploading files, entering passwords, running transformations or downloading outputs.
+
+- The deployed page labels the viewer “MVP in progress”; its View & read card is marked Available and Annotate is explicitly marked Planned.
+- Read-only empty-state inspection confirmed usable interfaces for merge, split, PDF-to-image, image-to-PDF, compression, TXT/Markdown extraction, English searchable OCR, comparison, repair, password protection, authorized unlocking and the advanced workspace. Required file inputs leave processing buttons disabled until local files are selected.
+- The Organize pages card did not open a separate workspace from its empty state; the landing page does expose a separate local PDF organizer input.
+- The repository's release checklist still states NOT READY FOR FINAL SIGN-OFF. Real-file operation tests, independent-reader fidelity checks, operation-level network traces, actual Safari/physical-device checks and manual assistive-technology review remain open.
+- No PDF Utils application code was changed. The homepage catalogue work is limited to an early-access description, conservative feature claims, an explicit Annotate/secure-redaction caveat, a project-notes page, and independent availability monitoring.
+
+### Current in-flight homepage change
+
+Branch `feat/homepage-pdf-utils-preview` adds PDF Utils as catalogue entry 08, with a dedicated card treatment, “Open Workspace” action, project notes, regression tests, and a separate linked-project availability check. The change deliberately does not claim final release readiness, annotation availability or secure redaction. Review the branch's CI and rendered project card/case-study output before merging.
+
+### Resume order
+
+1. Finish CI and review the PDF Utils homepage PR; confirm the generated project route, sitemap, monitoring URL and accessibility/responsive checks.
+2. After merge, verify the GitHub Pages deployment and live `/projects/pdf-utils/` page.
+3. Continue Gazette Desk public-access and archive verification before deciding whether it belongs on the homepage.
+4. Keep physical-device accessibility, clean-profile runtime privacy traces and remaining project-status reconciliation open until evidence exists.
