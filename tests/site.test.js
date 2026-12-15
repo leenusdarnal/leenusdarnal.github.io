@@ -438,6 +438,10 @@ test('all project preview images use responsive AVIF/WebP with authentic origina
   assert.match(previewOptimizer, /const WIDTHS = \[480, 768, 1200, 1440\]/);
   assert.match(previewOptimizer, /quality: 52/);
   assert.match(previewOptimizer, /quality: 82/);
+  for (const slug of ['meshspace', 'guitarlab', 'forgekit', 'pdf-utils', 'gazette-desk']) {
+    assert.ok(captureScript.includes(`slug: '${slug}'`) || captureScript.includes(`file: '${slug}.jpg'`), `Missing capture target: ${slug}`);
+    assert.ok(previewOptimizer.includes(`slug: '${slug}'`), `Missing optimizer input: ${slug}`);
+  }
   assert.match(previewOptimizer, /originalsPreserved: true/);
   assert.match(source, /<ProjectPreviewImage slug=\{projects\[0\]\.slug\}/);
   assert.match(source, /<ProjectPreviewImage slug=\{project\.slug\}/);
@@ -993,6 +997,11 @@ test('preview refresh dispatches a Pages deployment when captured images change'
   assert.match(workflow, /npm install --no-save --package-lock=false --ignore-scripts sharp@0\.35\.5/);
   assert.match(workflow, /node scripts\/optimize-project-previews\.mjs/);
   assert.ok(workflow.indexOf('Capture live application interfaces') < workflow.indexOf('Regenerate responsive image variants from fresh screenshots'));
+  assert.match(captureScript, /name: 'MeshSpace'[\s\S]*?expectedText: 'MeshSpace'/);
+  assert.match(captureScript, /name: 'GuitarLab'[\s\S]*?expectedText: 'GuitarLab'/);
+  assert.match(captureScript, /name: 'ForgeKit'[\s\S]*?expectedText: 'ForgeKit'/);
+  assert.match(captureScript, /name: 'PDF Utils'[\s\S]*?expectedText: 'Your documents\. Handled locally\.'/);
+  assert.match(captureScript, /name: 'Gazette Desk'[\s\S]*?expectedText: 'Gazette'/);
   assert.ok(workflow.indexOf('Regenerate responsive image variants from fresh screenshots') < workflow.indexOf('Commit updated preview images'));
 });
 
