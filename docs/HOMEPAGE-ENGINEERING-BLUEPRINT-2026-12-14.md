@@ -5,7 +5,7 @@
 **Baseline branch:** `main`  
 **Baseline commit inspected:** `2c0df36d939c13fce87ceb73c396292abe2028e0`  
 **Production target:** GitHub Pages — https://leenusdarnal.github.io/  
-**Status:** Scope confirmed; blueprint prepared for review before implementation slices.
+**Status (15 December 2026):** Phases 0–4 complete. Phase 5 automated responsive, accessibility and Lighthouse evidence is green; manual device/screen-reader and linked-app runtime/privacy checks remain open. Phase 6 handover and maintenance review is in progress.
 
 ## 1. Outcome
 
@@ -357,7 +357,7 @@ A homepage implementation slice is ready to merge only when its relevant gates p
 | Risk / question | Current evidence | Planned handling |
 | --- | --- | --- |
 | Salary Calculator destination is stale | Old source URL and Vercel URL return 404; renamed repository has Pages enabled and a successful historical deployment. | Verify the candidate Pages URL before changing the catalogue; then correct all homepage-owned references in one bounded slice. |
-| Browser QA has drifted from the catalogue | Test expects four cards; current catalogue contains five. | Make test expectations data-driven and cover route generation. |
+| Accessibility browser coverage had drifted from the catalogue | The audit previously covered four project routes; the current catalogue has nine. | Expanded axe coverage to all nine case studies and added a regression test; keep it aligned with the catalogue. |
 | External app outage blocks site monitor | One linked app 404 causes the six-endpoint monitor to fail despite homepage HTTP 200. | Split homepage and external checks in reporting and job semantics. |
 | Preview automation is brittle | One target 404 aborts the capture script. | Isolate targets and preserve last-known-good screenshots. |
 | Human accessibility/privacy evidence is incomplete | Existing docs explicitly record manual and runtime gaps. | Keep these as open evidence tasks; never mark them complete based only on automated source scans. |
