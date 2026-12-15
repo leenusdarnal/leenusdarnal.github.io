@@ -208,24 +208,40 @@
 
       <LabControls projects={[...projects]} onToggleTheme={toggleTheme} />
 
-      <article data-project-card data-category={projects[0].categories.join(' ')} aria-labelledby="project-pixelforge-title" aria-describedby="project-pixelforge-description" class="home-project-card home-project-card--featured project-card group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--panel)] transition duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--accent)_55%,var(--line))]">
+      <article data-project-card data-category={projects[0].categories.join(' ')} aria-labelledby="project-featured-title" aria-describedby="project-featured-description" class="home-project-card home-project-card--featured project-card group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--panel)] transition duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--accent)_55%,var(--line))]">
         <div class="grid lg:grid-cols-[1.12fr_0.88fr]">
-          <div aria-hidden="true" class="relative flex min-h-[220px] items-center justify-center overflow-hidden bg-[var(--panel-soft)] p-0 sm:min-h-[300px] lg:min-h-[370px]">
-            <ProjectPreviewImage slug={projects[0].slug} src={projects[0].caseStudy.previewImage} alt="" width={projects[0].caseStudy.previewWidth ?? 1440} height={projects[0].caseStudy.previewHeight ?? 900} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 48vw, 640px" className="absolute inset-0 size-full object-cover object-top" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/15"></div>
-            <div class="absolute left-4 top-4 flex items-center gap-2 rounded-xl border border-white/20 bg-black/65 px-3 py-2 text-xs font-medium text-white backdrop-blur sm:left-5 sm:top-5">
-              <img src="/images/project-icons/pixelforge-icon.svg" alt="" width="28" height="28" loading="lazy" decoding="async" class="size-7 rounded-md" />
-              <span>PixelForge Studio</span>
-            </div>
-            <p class="absolute bottom-4 right-5 rounded-full border border-white/20 bg-black/65 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white backdrop-blur">Live application preview</p>
+          <div aria-hidden="true" class="relative flex min-h-[220px] items-center justify-center overflow-hidden bg-[var(--panel-soft)] p-5 sm:min-h-[300px] lg:min-h-[370px]">
+            {#if projects[0].caseStudy.previewImage}
+              <ProjectPreviewImage slug={projects[0].slug} src={projects[0].caseStudy.previewImage} alt="" width={projects[0].caseStudy.previewWidth ?? 1440} height={projects[0].caseStudy.previewHeight ?? 900} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 48vw, 640px" className="absolute inset-0 size-full object-cover object-top" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/15"></div>
+              <div class="absolute left-4 top-4 rounded-xl border border-white/20 bg-black/65 px-3 py-2 text-xs font-medium text-white backdrop-blur sm:left-5 sm:top-5">{projects[0].name}</div>
+              <p class="absolute bottom-4 right-5 rounded-full border border-white/20 bg-black/65 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white backdrop-blur">Live application preview</p>
+            {:else if projects[0].visual === 'meshspace'}
+              <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[280px]">
+                <svg viewBox="0 0 240 180" class="h-40 w-56 max-w-full text-[var(--accent)]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M120 12 198 56v68l-78 44-78-44V56L120 12Z" opacity=".9" />
+                  <path d="M120 12v156M42 56l156 68M198 56 42 124M42 56h156M42 124h156" opacity=".75" />
+                  <path d="m81 34 78 44v68M159 34 81 78v68M42 56l39 22 39-22 39 22 39-22M42 124l39-22 39 22 39-22 39 22" opacity=".45" />
+                  <path d="m120 12 39 22-39 22-39-22 39-22Z" opacity=".8" />
+                </svg>
+                <span class="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">Explore · Measure · Inspect</span>
+                <span class="mt-2 text-xs text-[var(--muted)]">A 3D workspace for the browser</span>
+              </div>
+              <p class="absolute bottom-4 right-5 rounded-full border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">Live 3D model viewer</p>
+            {:else}
+              <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[280px]">
+                <span class="text-4xl font-semibold tracking-[-0.07em]">{projects[0].name}<span class="text-[var(--accent)]">.</span></span>
+                <span class="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">{projects[0].type}</span>
+              </div>
+            {/if}
           </div>
 
           <div class="flex min-w-0 flex-col justify-center p-5 sm:p-8 lg:p-12">
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">FEATURED PROJECT · IMAGE EDITOR</p>
-            <h3 id="project-pixelforge-title" class="mt-3 text-2xl font-semibold tracking-[-0.06em] sm:mt-4 sm:text-3xl lg:text-4xl">PixelForge Studio</h3>
-            <p id="project-pixelforge-description" class="mt-5 text-sm leading-7 text-[var(--muted)]">A mobile-friendly, offline-first editor with layers, masks, selection tools and editable text. Projects and autosaves are stored in your browser. Export a .pfs file as a separate backup; browser storage may still be cleared or evicted.</p>
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">FEATURED PROJECT · {projects[0].type}</p>
+            <h3 id="project-featured-title" class="mt-3 text-2xl font-semibold tracking-[-0.06em] sm:mt-4 sm:text-3xl lg:text-4xl">{projects[0].name}</h3>
+            <p id="project-featured-description" class="mt-5 text-sm leading-7 text-[var(--muted)]">{projects[0].description}</p>
             <ProjectQuickStart audience={projects[0].audience} firstAction={projects[0].firstAction} />
-            <ul aria-label="PixelForge Studio highlights" class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs text-[var(--muted)]">
+            <ul aria-label="{projects[0].name} highlights" class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs text-[var(--muted)]">
               {#each projects[0].features as feature}
                 <li class="flex items-center gap-2"><span aria-hidden="true" class="size-1.5 rounded-full bg-[var(--accent)]"></span>{feature}</li>
               {/each}
@@ -234,7 +250,6 @@
               {#each projects[0].stack as item}<span class="rounded-full border border-[var(--line)] px-3 py-1.5 font-mono text-[10px] text-[var(--muted)]">{item}</span>{/each}
             </div>
             <ProjectActions project={projects[0]} />
-            <p class="mt-6 text-[11px] leading-5 text-[var(--muted)]">Offline-first editing with local autosaves. Export a .pfs project file to keep a separate backup of your work.</p>
           </div>
         </div>
       </article>
