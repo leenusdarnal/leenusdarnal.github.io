@@ -43,8 +43,8 @@ export function buildRuntimeAuditReport(results, generatedAt = new Date().toISOS
     generatedAt,
     scope: [
       'Each application was opened in a new browser context with an empty cookie jar and fresh browser storage.',
-      'This run records initial page-load requests for all applications, a synthetic local-recovery create/reload/restore workflow for PixelForge, and a synthetic manual-colour-removal workflow for PixelCutout.',
-      'All fixtures are generated test content. The workflow does not invoke PixelCutout AI inference or download model assets, submit Salary Calculator scenarios, or exercise PixelForge image export.',
+      'This run records initial page-load requests for all applications, a synthetic local-recovery create/reload/restore workflow for PixelForge when the live deployment exposes that UI, a synthetic manual-colour-removal workflow for PixelCutout, and a manual arithmetic/reset workflow for the Salary Calculator.',
+      'All fixtures and salary amounts are generated test content. The workflow does not invoke PixelCutout AI inference or download model assets, or exercise PixelForge image export.'
       'Request bodies, cookie values, authorization headers, local-storage values and page text are never recorded.',
       'URL query values and fragments are discarded; only query parameter names are retained.',
       'Third-party model, font, analytics and application requests are listed as observed destinations, not automatically classified as data exfiltration.',
