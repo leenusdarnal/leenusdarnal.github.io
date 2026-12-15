@@ -1225,7 +1225,7 @@ test('project catalogue records lifecycle, dated verification and latest source 
   assert.ok(records.some(([, lifecycle]) => lifecycle === 'research-preview'));
   assert.ok(records.some(([, lifecycle]) => lifecycle === 'guide'));
   assert.match(projectsSource, /lastCommitCheckedAt: '2026-12-15'/);
-  assert.match(projectsSource, /projects = projectRecords[\s\S]*?sort\(/);
+  assert.match(projectsSource, /export const projects:[\s\S]*?sort\(/);
 });
 
 test('project detail pages expose lifecycle, verification scope and latest source update', () => {
