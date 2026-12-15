@@ -35,6 +35,42 @@ const targets = [
     viewport: { width: 1440, height: 400 },
     colorScheme: 'light'
   }
+
+  {
+    name: 'MeshSpace',
+    file: 'meshspace.jpg',
+    url: 'https://leenusdarnal.github.io/MeshSpace/',
+    expectedText: 'MeshSpace',
+    colorScheme: 'dark'
+  },
+  {
+    name: 'GuitarLab',
+    file: 'guitarlab.jpg',
+    url: 'https://guitarlab.leenusdarnal.workers.dev/',
+    expectedText: 'GuitarLab',
+    colorScheme: 'dark'
+  },
+  {
+    name: 'ForgeKit',
+    file: 'forgekit.jpg',
+    url: 'https://leenusdarnal.github.io/ForgeKit/',
+    expectedText: 'ForgeKit',
+    colorScheme: 'light'
+  },
+  {
+    name: 'PDF Utils',
+    file: 'pdf-utils.jpg',
+    url: 'https://leenusdarnal.github.io/pdf-utils/',
+    expectedText: 'Your documents. Handled locally.',
+    colorScheme: 'light'
+  },
+  {
+    name: 'Gazette Desk',
+    file: 'gazette-desk.jpg',
+    url: 'https://gazette-desk.vercel.app/',
+    expectedText: 'Gazette',
+    colorScheme: 'light'
+  },
 ];
 
 await mkdir(outputDirectory, { recursive: true });
