@@ -567,7 +567,7 @@ test('homepage provides practical visitor FAQs and conservative privacy guidance
   assert.match(html, /Do my files leave my device/);
   assert.match(html, /Offline support varies/);
   assert.match(html, /Are salary estimates official/);
-  assert.match(html, /AI mode downloads model\/runtime files from external hosts/);
+  assert.match(html, /10 GET requests to Hugging Face and two ONNX Runtime WASM GET requests to jsDelivr/);
   assert.match(html, /clean-profile network and storage checks across the linked apps are still pending/);
   assert.match(html, /browser storage may still be cleared or evicted/);
   assert.doesNotMatch(html, /without uploading your image/i);
