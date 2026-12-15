@@ -51,10 +51,16 @@ async function runPixelCutoutManualScenario(page) {
     });
     return { name: 'PixelCutout manual colour removal with synthetic PNG', status: 'passed' };
   } catch {
+    const alertMessage = await page.getByRole('alert').textContent().catch(() => '');
+    const processingOverlayVisible = await page.locator('.processing-overlay').isVisible().catch(() => false);
+    const resultPreviewVisible = await page.locator('#cutout-preview').isVisible().catch(() => false);
     return {
       name: 'PixelCutout manual colour removal with synthetic PNG',
       status: 'failed',
-      failedStage: stage
+      failedStage: stage,
+      alertMessage: alertMessage?.trim().slice(0, 180) || null,
+      processingOverlayVisible,
+      resultPreviewVisible
     };
   }
 }
