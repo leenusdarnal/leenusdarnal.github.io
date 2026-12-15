@@ -127,3 +127,14 @@ test('Salary Calculator runtime scenario uses synthetic values and verifies rese
   assert.match(script, /Clear amounts/);
   assert.match(script, /inputsCleared/);
 });
+
+test('PixelForge runtime scenario verifies PNG and editable project exports', async () => {
+  const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
+  assert.match(script, /runPixelForgeExportScenario/);
+  assert.match(script, /pngSignature/);
+  assert.match(script, /readUInt32BE\(16\)/);
+  assert.match(script, /readUInt32BE\(20\)/);
+  assert.match(script, /data-action="projectSave"/);
+  assert.match(script, /PixelForgeProject/);
+  assert.match(script, /projectLayerCount/);
+});
