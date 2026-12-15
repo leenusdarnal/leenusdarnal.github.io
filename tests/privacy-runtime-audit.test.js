@@ -138,3 +138,15 @@ test('PixelForge runtime scenario verifies PNG and editable project exports', as
   assert.match(script, /PixelForgeProject/);
   assert.match(script, /projectLayerCount/);
 });
+
+test('PixelCutout runtime scenario verifies AI model download, inference and approved hosts', async () => {
+  const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
+  assert.match(script, /runPixelCutoutAiScenario/);
+  assert.match(script, /Back to AI removal/);
+  assert.match(script, /Remove background/);
+  assert.match(script, /#cutout-preview/);
+  assert.match(script, /huggingface\.co/);
+  assert.match(script, /xethub\.hf\.co/);
+  assert.match(script, /unexpectedThirdPartyRequestCount/);
+  assert.match(script, /modelAssetRequestCount/);
+});
