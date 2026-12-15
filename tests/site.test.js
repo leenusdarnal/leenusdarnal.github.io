@@ -371,6 +371,8 @@ test('Metronome case study uses a same-origin screenshot captured from the live 
   assert.ok(projectsSource.includes("previewImage: '/images/metronome-preview.png'"));
   const screenshot = await readFile(new URL('images/metronome-preview.png', buildUrl));
   assert.ok(screenshot.length > 1000, 'self-hosted Metronome screenshot should be present in the generated site');
+  assert.equal(screenshot.readUInt32BE(16), 1440, 'Metronome preview should retain the 1440px capture width');
+  assert.equal(screenshot.readUInt32BE(20), 400, 'Metronome preview should retain the 400px capture height');
   assert.ok(projectsSource.includes("previewSourceUrl: 'https://react-metronome-dusky.vercel.app/'"));
   assert.ok(projectsSource.includes("previewSourceLabel: 'live application'"));
   assert.ok(page.includes('src="/images/metronome-preview.png"'));

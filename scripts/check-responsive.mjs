@@ -308,7 +308,13 @@ try {
     }));
     assert.equal(new URL(previewDetails.src).origin, new URL(baseUrl).origin, 'Metronome screenshot should be served by this site');
     assert.ok(previewDetails.naturalWidth > 0 && previewDetails.naturalHeight > 0, 'Metronome screenshot did not decode');
-    report.metronomePreview = { url: metronomeUrl, ...previewDetails };
+    const previewAspectRatio = previewDetails.naturalWidth / previewDetails.naturalHeight;
+    assert.ok(
+      Math.abs(previewAspectRatio - 3.6) < 0.02,
+      'Metronome preview should use the 1440×400 capture composition (3.6:1); received ' +
+        previewDetails.naturalWidth + '×' + previewDetails.naturalHeight
+    );
+    report.metronomePreview = { url: metronomeUrl, ...previewDetails, aspectRatio: previewAspectRatio };
     await metronomePage.screenshot({
       path: outputDir + '/metronome-case-study-phone.png',
       fullPage: true,
