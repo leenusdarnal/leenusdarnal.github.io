@@ -73,7 +73,7 @@ test('runtime audit workflow is scheduled, reproducible and retains evidence', a
 test('runtime audit records request body size only, never payload contents or cookie values', async () => {
   const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
   assert.match(script, /request\.postDataBuffer\(\)\?\.byteLength/);
-  assert.match(script, /cookieNames: \[[^\]]*cookie\.name/);
+  assert.match(script, /cookies\.map\(\(cookie\) => cookie\.name\)/);
   assert.doesNotMatch(script, /postData\(\)/);
   assert.doesNotMatch(script, /cookie\.value/);
 });
