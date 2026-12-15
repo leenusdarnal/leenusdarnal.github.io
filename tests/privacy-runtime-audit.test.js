@@ -105,7 +105,7 @@ test('PixelForge runtime scenario creates, autosaves, reloads and restores a syn
   assert.match(script, /verify-created-synthetic-document/);
   assert.match(script, /#displayCanvas/);
   assert.match(script, /wait-for-fresh-local-autosave/);
-  assert.match(script, /document\.querySelector\('#saveState'\).*Unsaved changes/);
+  assert.match(script, /querySelectorAll\('\[role="status"\]'\)/);
   assert.match(script, /button\[aria-controls="local-data-panel"\]/);
   assert.match(script, /Saved locally/);
   assert.match(script, /#recovery-title/);
