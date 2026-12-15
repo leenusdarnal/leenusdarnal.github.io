@@ -26,6 +26,15 @@ const previewOptimizer = await readFile(new URL('../scripts/optimize-project-pre
 const captureScript = await readFile(new URL('../scripts/capture-project-previews.mjs', import.meta.url), 'utf8');
 const monitorWorkflow = await readFile(new URL('../.github/workflows/monitor-sites.yml', import.meta.url), 'utf8');
 
+
+test('mobile navigation closes after selection and Escape restores focus to its trigger', () => {
+  assert.match(source, /<details class="mobile-navigation">[\s\S]*?<summary class="mobile-navigation-trigger" onkeydown=\{handleMobileNavigationKeydown\}>/);
+  assert.match(source, /function closeMobileNavigation\(event\)[\s\S]*?closest\('details'\)\?\.removeAttribute\('open'\)/);
+  assert.match(source, /function handleMobileNavigationKeydown\(event\)[\s\S]*?event\.key !== 'Escape'[\s\S]*?menu\.open = false[\s\S]*?menu\.querySelector\('summary'\)\?\.focus\(\)/);
+  assert.match(source, /<a href=\{item\.href\} onclick=\{closeMobileNavigation\} onkeydown=\{handleMobileNavigationKeydown\}>/);
+  assert.match(source, /rel="noopener noreferrer" onclick=\{closeMobileNavigation\} onkeydown=\{handleMobileNavigationKeydown\}>GitHub/);
+});
+
 test('homepage includes a dated updates section with verified release links', () => {
   assert.match(html, /Recent improvements/);
   assert.match(html, /15 Dec 2026/);
