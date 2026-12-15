@@ -903,8 +903,10 @@ test('project cards and case studies share audience and first-step guidance', as
   const detail = await readFile(new URL('../src/routes/projects/[slug]/+page.svelte', import.meta.url), 'utf8');
   const quickStart = await readFile(new URL('../src/lib/ProjectQuickStart.svelte', import.meta.url), 'utf8');
 
-  assert.equal((catalogue.match(/audience: '/g) ?? []).length, 8);
-  assert.equal((catalogue.match(/firstAction: '/g) ?? []).length, 8);
+  const audienceCount = (catalogue.match(/audience: '/g) ?? []).length;
+  const firstActionCount = (catalogue.match(/firstAction: '/g) ?? []).length;
+  assert.ok(audienceCount >= 8, 'the project catalogue should retain its established entries');
+  assert.equal(firstActionCount, audienceCount, 'every project must define both audience and first-step guidance');
   assert.match(homepage, /<ProjectQuickStart audience=\{projects\[0\]\.audience\}/);
   assert.match(homepage, /<ProjectQuickStart audience=\{project\.audience\}/);
   assert.match(detail, /<ProjectQuickStart audience=\{project\.audience\}/);
