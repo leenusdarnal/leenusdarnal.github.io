@@ -5,7 +5,7 @@
 **Baseline branch:** `main`  
 **Baseline commit inspected:** `2c0df36d939c13fce87ceb73c396292abe2028e0`  
 **Production target:** GitHub Pages — https://leenusdarnal.github.io/  
-**Status (15 December 2026):** Phases 0–4 complete. Phase 5 automated responsive, accessibility and Lighthouse evidence is green; manual device/screen-reader and linked-app runtime/privacy checks remain open. Phase 6 handover and maintenance review is in progress.
+**Status (15 December 2026):** Phases 0–4 complete. Phase 5 responsive, accessibility, Lighthouse and first-load runtime evidence is green. A PixelCutout manual-worker handoff defect was found and fixed in its linked repository; post-deploy regression verification is pending. PixelForge autosave/export, Salary Calculator scenarios, manual device/screen-reader checks and domain-specific correctness reviews remain open. Phase 6 handover and maintenance review is in progress.
 
 ## 1. Outcome
 
