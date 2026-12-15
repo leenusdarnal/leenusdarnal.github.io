@@ -1281,7 +1281,7 @@ test('Phase 3 engineering documentation is linked, internally consistent and evi
   assert.match(operations, /rollback \/ recovery/i);
   assert.match(privacy, /not a privacy certification/);
   assert.match(privacy, /clean-profile browser traces/);
-  assert.match(privacy, /request methods, destinations and relevant payload inspection/);
+  assert.match(privacy, /Network request list, methods, destinations and relevant payload inspection/);
   assert.match(handover, /Current known open quality gates/);
   assert.match(blueprint, /Phase 3 — Documentation and engineering transparency/);
   assert.match(blueprint, /Phase 4 — Targeted visual and interaction refinement/);
