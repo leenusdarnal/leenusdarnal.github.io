@@ -87,6 +87,10 @@ async function runPixelForgeRecoveryScenario(page) {
     await panel.waitFor({ state: 'visible', timeout: 10_000 });
     const latestAutosave = panel.locator('dd').first();
     await latestAutosave.waitFor({ state: 'visible' });
+    await page.waitForFunction(() => {
+      const value = document.querySelector('#local-data-panel dd')?.textContent?.trim();
+      return Boolean(value && value !== 'None found');
+    }, undefined, { timeout: 10_000 });
     const savedAt = (await latestAutosave.textContent())?.trim() ?? '';
     if (!savedAt || savedAt === 'None found') throw new Error('No autosave record found');
 
@@ -102,7 +106,7 @@ async function runPixelForgeRecoveryScenario(page) {
       const title = document.querySelector('#docTitle')?.textContent?.trim();
       const dimensions = document.querySelector('#docDimensions')?.textContent?.trim();
       return title === 'Privacy audit fixture' && dimensions === '64 × 64 px';
-    }, { timeout: 15_000 });
+    }, undefined, { timeout: 15_000 });
 
     return {
       name: 'PixelForge local autosave, reload and restore with synthetic document',
