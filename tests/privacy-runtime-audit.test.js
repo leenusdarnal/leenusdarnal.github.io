@@ -80,7 +80,7 @@ test('runtime audit records request body size only, never payload contents or co
 
 test('PixelCutout runtime scenario uses only the manual no-AI path and a synthetic fixture', async () => {
   const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
-  assert.match(script, /privacy-audit-fixture\\.png/);
+  assert.match(script, /privacy-audit-fixture\.png/);
   assert.match(script, /Use manual colour removal/);
   assert.match(script, /Apply at full resolution/);
   assert.match(script, /Download transparent PNG/);
