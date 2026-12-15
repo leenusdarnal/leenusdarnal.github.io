@@ -69,7 +69,7 @@ function isApprovedModelOrigin(origin) {
   return origin === 'https://huggingface.co' ||
     origin === 'https://hf.co' ||
     origin.endsWith('.huggingface.co') ||
-    origin.endsWith('.xethub.hf.co');
+    origin.endsWith('.hf.co');
 }
 
 async function runPixelCutoutAiScenario(page) {
