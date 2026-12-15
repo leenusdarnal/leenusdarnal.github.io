@@ -400,7 +400,7 @@ test('homepage uses live application screenshots and self-hosted brand assets', 
   ]) {
     assert.ok(html.includes(path), 'Missing same-origin preview: ' + path);
   }
-  assert.match(projectsSource, /visual: 'pixelforge'/);
+  assert.match(projectsSource, /visual: 'pixel'/);
   assert.ok(html.includes('/images/project-icons/pixelcutout-icon.svg'));
   assert.doesNotMatch(html, /Interface illustration/);
 });
@@ -472,7 +472,7 @@ test('homepage project preview panels show screenshot imagery with real app bran
   assert.ok(html.includes('/images/project-previews/pixelforge.jpg'));
   assert.ok(html.includes('/images/project-previews/pixelcutout.jpg'));
   assert.ok(html.includes('/images/project-previews/salary-calculator.jpg'));
-  assert.match(projectsSource, /visual: 'pixelforge'/);
+  assert.match(projectsSource, /visual: 'pixel'/);
   assert.ok(html.includes('/images/project-icons/pixelcutout-icon.svg'));
 });
 
