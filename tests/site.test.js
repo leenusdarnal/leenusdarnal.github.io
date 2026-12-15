@@ -1217,7 +1217,7 @@ test('featured projects are ordered by latest verified repository commit', () =>
 
 
 test('project catalogue records lifecycle, dated verification and latest source activity', () => {
-  const records = [...projectsSource.matchAll(/lifecycle: '(live-app|early-access|research-preview|guide)',\\s+lastVerifiedAt: (null|'\\d{4}-\\d{2}-\\d{2}'),\\s+verificationNote: '([^']+)',\\s+updates: \\[\\{ date: '(\\d{4}-\\d{2}-\\d{2})', summary: '([^']+)', url: '(https:\\/\\/github\\.com\\/[^']+\\/commit\\/[a-f0-9]+)' \\}\\],\\s+slug: '([^']+)'/g)];
+  const records = [...projectsSource.matchAll(/lifecycle: '(live-app|early-access|research-preview|guide)',\s+lastVerifiedAt: (null|'\d{4}-\d{2}-\d{2}'),\s+verificationNote: '([^']+)',\s+updates: \[\{ date: '(\d{4}-\d{2}-\d{2})', summary: '([^']+)', url: '(https:\/\/github\.com\/[^']+\/commit\/[a-f0-9]+)' \}\],\s+slug: '([^']+)'/g)];
   assert.equal(records.length, 9, 'Every curated project must have complete lifecycle metadata and a latest source event');
   const slugs = records.map(([, , , , , , , slug]) => slug);
   assert.equal(new Set(slugs).size, 9, 'Project slugs must remain unique');
@@ -1225,23 +1225,23 @@ test('project catalogue records lifecycle, dated verification and latest source 
   assert.ok(records.some(([, lifecycle]) => lifecycle === 'research-preview'));
   assert.ok(records.some(([, lifecycle]) => lifecycle === 'guide'));
   assert.match(projectsSource, /lastCommitCheckedAt: '2026-12-15'/);
-  assert.match(projectsSource, /projects = projectRecords[\\s\\S]*?sort\\(/);
+  assert.match(projectsSource, /projects = projectRecords[\s\S]*?sort\(/);
 });
 
 test('project detail pages expose lifecycle, verification scope and latest source update', () => {
   assert.match(projectDetailSource, /aria-label="Project lifecycle and verification"/);
-  assert.match(projectDetailSource, /project\\.lastCommitAt/);
-  assert.match(projectDetailSource, /project\\.lastCommitCheckedAt/);
-  assert.match(projectDetailSource, /project\\.lastVerifiedAt \\?\\? 'Not yet verified'/);
-  assert.match(projectDetailSource, /project\\.verificationNote/);
+  assert.match(projectDetailSource, /project\.lastCommitAt/);
+  assert.match(projectDetailSource, /project\.lastCommitCheckedAt/);
+  assert.match(projectDetailSource, /project\.lastVerifiedAt \?\? 'Not yet verified'/);
+  assert.match(projectDetailSource, /project\.verificationNote/);
   assert.match(projectDetailSource, /Latest source update/);
-  assert.match(projectDetailSource, /update\\.url/);
+  assert.match(projectDetailSource, /update\.url/);
 });
 
 test('project catalogue maintenance standard is discoverable from the README', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   const standard = await readFile(new URL('../docs/PROJECT-CATALOGUE-STANDARD.md', import.meta.url), 'utf8');
-  assert.match(readme, /PROJECT-CATALOGUE-STANDARD\\.md/);
+  assert.match(readme, /PROJECT-CATALOGUE-STANDARD\.md/);
   assert.match(standard, /Lifecycle definitions/);
   assert.match(standard, /Verification rules/);
   assert.match(standard, /Update history and project roadmaps/);
