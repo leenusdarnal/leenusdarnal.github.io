@@ -66,9 +66,13 @@ try {
         throw new Error(`${target.name} returned HTTP ${response?.status() ?? 'no response'}`);
       }
 
+      const normalizedExpectedText = target.expectedText.replace(/\\s+/g, ' ').trim();
       await page.waitForFunction(
-        expected => document.body?.innerText?.includes(expected),
-        target.expectedText,
+        expected => {
+          const visibleText = document.body?.innerText?.replace(/\\s+/g, ' ').trim() ?? '';
+          return visibleText.includes(expected);
+        },
+        normalizedExpectedText,
         { timeout: 30000 }
       );
       await page.waitForTimeout(1200);
