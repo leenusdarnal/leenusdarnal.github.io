@@ -28,11 +28,11 @@ const monitorWorkflow = await readFile(new URL('../.github/workflows/monitor-sit
 
 
 test('mobile navigation closes after selection and Escape restores focus to its trigger', () => {
-  assert.match(source, /<details class="mobile-navigation" onkeydown=\{handleMobileNavigationKeydown\}>/);
+  assert.match(source, /<details class="mobile-navigation">[\s\S]*?<summary class="mobile-navigation-trigger" onkeydown=\{handleMobileNavigationKeydown\}>/);
   assert.match(source, /function closeMobileNavigation\(event\)[\s\S]*?closest\('details'\)\?\.removeAttribute\('open'\)/);
   assert.match(source, /function handleMobileNavigationKeydown\(event\)[\s\S]*?event\.key !== 'Escape'[\s\S]*?menu\.open = false[\s\S]*?menu\.querySelector\('summary'\)\?\.focus\(\)/);
-  assert.match(source, /<a href=\{item\.href\} onclick=\{closeMobileNavigation\}>/);
-  assert.match(source, /rel="noopener noreferrer" onclick=\{closeMobileNavigation\}>GitHub/);
+  assert.match(source, /<a href=\{item\.href\} onclick=\{closeMobileNavigation\} onkeydown=\{handleMobileNavigationKeydown\}>/);
+  assert.match(source, /rel="noopener noreferrer" onclick=\{closeMobileNavigation\} onkeydown=\{handleMobileNavigationKeydown\}>GitHub/);
 });
 
 test('homepage includes a dated updates section with verified release links', () => {
