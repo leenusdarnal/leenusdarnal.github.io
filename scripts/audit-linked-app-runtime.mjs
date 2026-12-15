@@ -65,6 +65,73 @@ async function runPixelCutoutManualScenario(page) {
   }
 }
 
+async function runPixelForgeRecoveryScenario(page) {
+  let stage = 'create-new-document';
+  try {
+    await page.getByRole('button', { name: /New/ }).first().click({ timeout: 15_000 });
+    await page.locator('#newWidth').fill('64');
+    await page.locator('#newHeight').fill('64');
+    await page.locator('#newName').fill('Privacy audit fixture');
+    await page.locator('#newBg').selectOption('transparent');
+    await page.getByRole('button', { name: 'Create document' }).click();
+
+    stage = 'wait-for-local-autosave';
+    await page.locator('[role="status"]').filter({ hasText: /Saved locally/ }).first().waitFor({
+      state: 'visible',
+      timeout: 15_000
+    });
+
+    stage = 'verify-local-recovery-inventory';
+    await page.getByRole('button', { name: 'Manage local recovery' }).click();
+    const panel = page.locator('#local-data-panel');
+    await panel.waitFor({ state: 'visible', timeout: 10_000 });
+    const latestAutosave = panel.locator('dd').first();
+    await latestAutosave.waitFor({ state: 'visible' });
+    await page.waitForFunction(() => {
+      const value = document.querySelector('#local-data-panel dd')?.textContent?.trim();
+      return Boolean(value && value !== 'None found');
+    }, undefined, { timeout: 10_000 });
+    const savedAt = (await latestAutosave.textContent())?.trim() ?? '';
+    if (!savedAt || savedAt === 'None found') throw new Error('No autosave record found');
+
+    stage = 'reload-clean-page-with-saved-storage';
+    await page.reload({ waitUntil: 'domcontentloaded', timeout: 60_000 });
+
+    stage = 'verify-recovery-prompt';
+    await page.locator('#recovery-title').waitFor({ state: 'visible', timeout: 15_000 });
+
+    stage = 'restore-local-project';
+    await page.getByRole('button', { name: 'Restore project' }).click();
+    await page.waitForFunction(() => {
+      const title = document.querySelector('#docTitle')?.textContent?.trim();
+      const dimensions = document.querySelector('#docDimensions')?.textContent?.trim();
+      return title === 'Privacy audit fixture' && dimensions === '64 × 64 px';
+    }, undefined, { timeout: 15_000 });
+
+    return {
+      name: 'PixelForge local autosave, reload and restore with synthetic document',
+      status: 'passed',
+      savedAtObserved: true,
+      recoveryPromptObserved: true,
+      restoredDocumentVerified: true
+    };
+  } catch {
+    const recoveryPromptVisible = await page.locator('#recovery-title').isVisible().catch(() => false);
+    const panelVisible = await page.locator('#local-data-panel').isVisible().catch(() => false);
+    const restoredTitle = await page.locator('#docTitle').textContent().catch(() => '');
+    const restoredDimensions = await page.locator('#docDimensions').textContent().catch(() => '');
+    return {
+      name: 'PixelForge local autosave, reload and restore with synthetic document',
+      status: 'failed',
+      failedStage: stage,
+      recoveryPromptVisible,
+      panelVisible,
+      restoredTitle: restoredTitle?.trim() === 'Privacy audit fixture',
+      restoredDimensions: restoredDimensions?.trim() === '64 × 64 px'
+    };
+  }
+}
+
 async function inspectTarget(browser, target) {
   const context = await browser.newContext({
     viewport: { width: 1365, height: 900 },
@@ -136,6 +203,16 @@ async function inspectTarget(browser, target) {
 
   const initialLoadRequestCount = requests.length;
   const interactionScenarios = [];
+  if (target.name === 'PixelForge Studio' && navigationStatus === 200) {
+    const scenarioStart = requests.length;
+    const scenario = await runPixelForgeRecoveryScenario(page);
+    const scenarioRequests = requests.slice(scenarioStart);
+    scenario.requestCount = scenarioRequests.length;
+    scenario.thirdPartyRequestCount = scenarioRequests.filter((request) => request.origin !== target.expectedOrigin).length;
+    scenario.requestsWithBodies = scenarioRequests.filter((request) => request.hasBody).length;
+    scenario.privacySignalsClear = scenario.thirdPartyRequestCount === 0 && scenario.requestsWithBodies === 0;
+    interactionScenarios.push(scenario);
+  }
   if (target.name === 'PixelCutout' && navigationStatus === 200) {
     const scenarioStart = requests.length;
     const scenario = await runPixelCutoutManualScenario(page);
