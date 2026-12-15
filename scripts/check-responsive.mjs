@@ -137,14 +137,27 @@ async function checkViewport(browser, viewport) {
 
     const navigation = page.getByRole('navigation', { name: 'Main navigation' });
     const mobileNavigation = navigation.locator('details.mobile-navigation');
-    if (await mobileNavigation.isVisible()) {
-      await mobileNavigation.locator('summary').click();
+    const hasMobileDisclosure = await mobileNavigation.isVisible();
+    if (hasMobileDisclosure) {
+      const menuTrigger = mobileNavigation.locator('summary');
+      await menuTrigger.click();
+      const firstMobileLink = mobileNavigation.getByRole('link', { name: 'Projects', exact: true });
+      await firstMobileLink.focus();
+      await page.keyboard.press('Escape');
+      assert.equal(await mobileNavigation.evaluate((menu) => menu.open), false, viewport.name + ': Escape should close the mobile navigation');
+      assert.equal(await menuTrigger.evaluate((trigger) => trigger === document.activeElement), true, viewport.name + ': Escape should restore focus to the Menu trigger');
     }
     for (const [label, hash] of [['Projects', '#work'], ['About', '#about'], ['Contact', '#contact']]) {
+      if (hasMobileDisclosure && !(await mobileNavigation.evaluate((menu) => menu.open))) {
+        await mobileNavigation.locator('summary').click();
+      }
       const link = navigation.getByRole('link', { name: label, exact: true });
       assert.equal(await link.count(), 1, viewport.name + ': missing ' + label + ' navigation link');
       await link.click();
       await page.waitForFunction((expected) => window.location.hash === expected, hash);
+      if (hasMobileDisclosure) {
+        assert.equal(await mobileNavigation.evaluate((menu) => menu.open), false, viewport.name + ': selecting ' + label + ' should close the mobile navigation');
+      }
     }
 
     const projectCardCount = await page.locator('article[data-project-card]').count();
