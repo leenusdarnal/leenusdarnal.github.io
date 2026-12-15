@@ -373,3 +373,18 @@ A green build is necessary but does not prove live-link correctness, human acces
 ## 15 December 2026 responsive regression closure
 
 PR [#159](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/159) merged as `de14f961ae87a41d857694eb22ea930ad6a78d2c` and deployed successfully to GitHub Pages ([deploy #49597672511](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49597672511), [verification #49597672579](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49597672579)). The post-deployment responsive suite [#49597813592](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49597813592) passed all five profiles (360, 390, 768, 1024 and 1440 CSS px) with no horizontal overflow, all nine project cards and no browser errors. Axe-core scanned 13 states with zero violations and 300 passed rules; 27 checks remain incomplete for human review. Keyboard checks passed. Lighthouse [#49597813695](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49597813695) scored 96 Performance and 100 in Accessibility, Best Practices and SEO (LCP 1.7s, TBT 170ms, CLS 0). These are lab measurements, not field Core Web Vitals. Physical-device/screen-reader and linked-app domain-specific reviews remain open.
+
+
+## Phase 6 maintenance and handoff checkpoint — 15 December 2026
+
+Phase 6 is being closed as a release-maintenance and handoff milestone, not as a claim that all linked products are fully validated.
+
+The current deployed main commit is `c7142280daed2ff37be140c5083423843894be66`. Its GitHub Pages deployment passed in [run #49610988806](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49610988806). The preceding main verification passed in [#49610085315](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49610085315); responsive QA passed in [#49610245423](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49610245423); Lighthouse passed in [#49610244372](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49610244372); and the nine-project preview capture, optimization and asset commit passed in [#49610244290](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49610244290).
+
+The live homepage was browser-checked: ForgeKit remains the first featured card, all nine featured project cards and their current links are present, and an unknown route returns the custom 404 page with HTTP 404. This is a dated spot check.
+
+The Phase 6 maintenance slice adds route and asset checks to the scheduled monitor: all nine project-note routes, sitemap, robots, RSS, custom 404 document, five newly added 1200px AVIF preview assets, and unknown-route 404 response/content. The homepage and linked-app availability checks remain independent. This monitoring change remains subject to its own PR checks, merge, Pages deployment and first successful monitor run; do not treat it as deployed before those gates pass.
+
+The preview asset pipeline documentation and README now describe nine authentic capture targets and 72 responsive AVIF/WebP variants. The handoff records exact release evidence, current production state, rollback procedure and Phase 5 carry-over gates. GitHub Pages remains the sole production target.
+
+**Phase 6 acceptance:** release evidence and recovery steps are documented; current deployment is verified; monitoring covers the homepage and important routes/assets; preview refresh is repeatable; and the next maintainer has a dated resume protocol. Physical-device/screen-reader review and independent product-specific correctness/privacy checks remain open Phase 5 evidence gates.
