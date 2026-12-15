@@ -42,7 +42,7 @@ For a clean dependency install use `npm ci`. If dependencies intentionally chang
 6. Do not merge until the repository owner explicitly approves.
 7. After merge, inspect the main-branch verification and Pages deployment runs. Check the live site when the change affects published content or behaviour.
 
-Pull requests are not production deployments.
+Pull requests are not production deployments. After merge, confirm the Pages deployment corresponds to the reviewed main SHA, then inspect responsive QA, Lighthouse and preview capture as separate post-deploy evidence.
 
 ## Production deployment
 
@@ -73,7 +73,7 @@ If a Pages deployment fails, inspect the build/deploy job logs and artifact step
 | Verify SvelteKit site | PR/push checks | Verifies code/build/generated-site checks in that run |
 | Responsive browser QA | Chromium viewport, interaction, axe and keyboard checks | Does not replace physical-device or manual assistive-technology review |
 | Lighthouse quality audit | Lab performance/accessibility/best-practice/SEO audit | Lab results are not field Core Web Vitals |
-| Daily site monitor | Point-in-time HTTP observations of homepage and linked destinations | Not continuous uptime monitoring |
+| Daily site monitor | Timestamped HTTP checks for the homepage, nine linked apps, nine project-note routes, sitemap, robots, RSS, custom 404 document, five new responsive preview assets and unknown-route 404 behaviour | Homepage and external apps are reported separately; point-in-time checks are not continuous uptime monitoring |
 | Capture project previews | Refresh authentic project screenshots | Screenshot presence is not feature or privacy verification |
 | Linked-app privacy source audit | Scan candidate source patterns in linked repositories | Static source scan only; not runtime network/storage certification |
 

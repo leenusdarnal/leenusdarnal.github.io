@@ -186,3 +186,23 @@ The optimized preview refresh workflow and PixelCutout capture selector fix are 
 ## Conservative project structured data — 23 November 2026
 
 Added schema.org `SoftwareApplication` JSON-LD to the four prerendered case-study pages. The payload uses only existing catalogue fields: project name, case-study summary, category, live URL and source repository. It intentionally omits ratings, prices, operating-system claims and other metadata that has not been independently established. JSON is serialized and HTML-significant characters are Unicode-escaped before being emitted in the head. Generated-site tests parse each JSON-LD block and assert its required fields and safe escaping.
+
+
+## Phase 6 — maintenance, monitoring and handoff — 15 December 2026
+
+**Status:** Implementation complete for this release checkpoint; routine maintenance remains ongoing.
+
+- [x] Keep GitHub Pages as the only production deployment target and verify the deployed main commit after every homepage release.
+- [x] Maintain clean-install, dependency audit, Svelte check, static build, internal-link and generated-site smoke checks in the release workflow.
+- [x] Keep responsive browser QA, Lighthouse, live screenshot capture and source-privacy review as separate evidence-producing workflows with explicit evidence boundaries.
+- [x] Refresh authentic preview screenshots for all nine featured projects; preserve last-known-good assets when an individual target is unavailable.
+- [x] Document the nine-project capture targets, responsive variants, regeneration lifecycle and hosting constraints.
+- [x] Extend the daily monitor to check the homepage, all nine linked application endpoints, nine project-note routes, sitemap, robots, RSS, custom 404 document, five newly introduced preview variants and the actual unknown-route 404 response.
+- [x] Keep homepage availability and linked-app availability in separate jobs so an external app failure is not misreported as a homepage outage.
+- [x] Keep the monitor timestamped and report per-endpoint status plus a summary in the GitHub Actions run.
+- [x] Update README, implementation handoff, engineering blueprint and preview pipeline with the current production SHA, run links, workflow responsibilities and outstanding validation gates.
+- [x] Record rollback and incident-recovery steps in the operations guide.
+
+**Acceptance:** The homepage has one documented and verified production path; release and post-deploy quality workflows are reproducible; daily monitoring checks both the core site and the published routes/assets without conflating external outages; authentic previews are refreshable; and a dated handoff lets the next maintainer resume without guessing.
+
+**Still open outside Phase 6:** Phase 5 human and domain-specific evidence gates remain open, including physical-device/screen-reader review, independent Salary Calculator rule review, representative PixelCutout quality, PDF Utils real-file fidelity and broader Metronome/GuitarLab interaction checks. Phase 6 completion does not close those product-quality gates.

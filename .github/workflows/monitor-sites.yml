@@ -46,6 +46,91 @@ jobs:
             exit 1
           fi
 
+      - name: Check production routes and discovery assets
+        shell: bash
+        run: |
+          set -uo pipefail
+          base="https://leenusdarnal.github.io"
+          checked_at="$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+          paths=(
+            "/"
+            "/projects/forgekit/"
+            "/projects/pixelforge-studio/"
+            "/projects/pixelcutout/"
+            "/projects/meshspace/"
+            "/projects/gazette-desk/"
+            "/projects/pdf-utils/"
+            "/projects/guitarlab/"
+            "/projects/sikkim-government-salary-calculator/"
+            "/projects/metronome/"
+            "/sitemap.xml"
+            "/robots.txt"
+            "/feed.xml"
+            "/404.html"
+            "/images/project-previews/optimized/forgekit-1200.avif"
+            "/images/project-previews/optimized/meshspace-1200.avif"
+            "/images/project-previews/optimized/guitarlab-1200.avif"
+            "/images/project-previews/optimized/pdf-utils-1200.avif"
+            "/images/project-previews/optimized/gazette-desk-1200.avif"
+          )
+          failures=()
+          body_file="$(mktemp)"
+          trap 'rm -f "$body_file"' EXIT
+          {
+            echo "# Production routes and discovery assets"
+            echo
+            echo "**Checked at:** ${checked_at}"
+            echo
+            echo "Checks the published project notes, sitemap, robots, RSS, custom 404 document and five newly added responsive preview assets."
+            echo
+            echo "| Result | HTTP status | Path |"
+            echo "| --- | ---: | --- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          for path in "${paths[@]}"; do
+            if status="$(curl --location --silent --show-error --output "$body_file" --write-out '%{http_code}' --connect-timeout 10 --max-time 30 --max-redirs 5 "${base}${path}" 2>/dev/null)"; then
+              if [[ "$status" == "200" ]]; then
+                result="PASS"
+              else
+                result="FAIL"
+                failures+=("$path returned HTTP $status")
+              fi
+            else
+              status="request error"
+              result="FAIL"
+              failures+=("$path could not be reached")
+            fi
+            printf '%s %s %s\n' "$result" "$status" "$path"
+            printf '| %s | %s | [%s](%s%s) |\n' "$result" "$status" "$path" "$base" "$path" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+          if status="$(curl --location --silent --show-error --output "$body_file" --write-out '%{http_code}' --connect-timeout 10 --max-time 30 --max-redirs 5 "${base}/phase-6-monitor-missing-route-check/" 2>/dev/null)"; then
+            if [[ "$status" == "404" ]] && grep -q "Page not found" "$body_file"; then
+              result="PASS"
+            else
+              result="FAIL"
+              failures+=("unknown-route recovery expected HTTP 404 and the custom not-found page, received HTTP $status")
+            fi
+          else
+            status="request error"
+            result="FAIL"
+            failures+=("unknown-route recovery request failed")
+          fi
+          printf '%s %s unknown-route recovery\n' "$result" "$status"
+          printf '| %s | %s | [unknown-route recovery](%s/phase-6-monitor-missing-route-check/) |\n' "$result" "$status" "$base" >> "$GITHUB_STEP_SUMMARY"
+
+          {
+            echo
+            echo "**Summary:** $(( ${#paths[@]} + 1 - ${#failures[@]} )) of $(( ${#paths[@]} + 1 )) production route and asset checks passed."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if (( ${#failures[@]} > 0 )); then
+            echo
+            echo "Production route failures:"
+            printf -- '- %s\n' "${failures[@]}"
+            exit 1
+          fi
+
   linked-projects:
     name: Linked project availability (independent of homepage)
     runs-on: ubuntu-latest
