@@ -105,6 +105,19 @@ test('PDF Utils is listed as an early-access local PDF workspace with explicit l
   assert.ok(html.includes('https://leenusdarnal.github.io/pdf-utils/'));
 });
 
+test('Gazette Desk is an owner-approved public research preview with source and coverage caveats', () => {
+  assert.match(projectsSource, /slug: 'gazette-desk'/);
+  assert.match(projectsSource, /PUBLIC RESEARCH PREVIEW · SIKKIM GAZETTES/);
+  assert.match(projectsSource, /https:\\/\\/gazette-desk\\.vercel\\.app\\//);
+  assert.match(projectsSource, /https:\\/\\/github\\.com\\/leenusdarnal\\/sikkim-gazette-research-desk/);
+  assert.match(projectsSource, /not proof of historical completeness/);
+  assert.match(projectsSource, /not an official Government of Sikkim website/i);
+  assert.match(projectActions, /project\\.slug === 'gazette-desk' \\? 'Search Gazettes/);
+  assert.match(source, /project\\.visual === 'gazette'/);
+  assert.ok(html.includes('Gazette Desk'));
+  assert.ok(html.includes('https://gazette-desk.vercel.app/'));
+});
+
 test('ForgeKit homepage action points to its deployed documentation website', async () => {
   const catalogue = await readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8');
   const actions = await readFile(new URL('../src/lib/ProjectActions.svelte', import.meta.url), 'utf8');
