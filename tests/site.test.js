@@ -1253,3 +1253,38 @@ test('project catalogue maintenance standard is discoverable from the README', a
   assert.match(standard, /Verification rules/);
   assert.match(standard, /Update history and project roadmaps/);
 });
+
+
+test('Phase 3 engineering documentation is linked, internally consistent and evidence-bounded', async () => {
+  const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+  const architecture = await readFile(new URL('../docs/ARCHITECTURE.md', import.meta.url), 'utf8');
+  const operations = await readFile(new URL('../docs/DEVELOPMENT-AND-OPERATIONS.md', import.meta.url), 'utf8');
+  const privacy = await readFile(new URL('../docs/PRIVACY-AND-DATA-BOUNDARIES.md', import.meta.url), 'utf8');
+  const handover = await readFile(new URL('../docs/PROJECT-HANDOVER.md', import.meta.url), 'utf8');
+  const blueprint = await readFile(new URL('../docs/HOMEPAGE-ENGINEERING-BLUEPRINT-2026-12-14.md', import.meta.url), 'utf8');
+
+  for (const path of [
+    'ARCHITECTURE.md',
+    'DEVELOPMENT-AND-OPERATIONS.md',
+    'PRIVACY-AND-DATA-BOUNDARIES.md',
+    'PROJECT-HANDOVER.md',
+    'decisions/'
+  ]) assert.ok(readme.includes(path), 'README should link ' + path);
+
+  assert.match(architecture, /SvelteKit static adapter/);
+  assert.match(architecture, /GitHub Pages is the sole production target/);
+  assert.match(operations, /npm ci/);
+  assert.match(operations, /npm run check/);
+  assert.match(operations, /npm run build/);
+  assert.match(operations, /node scripts\/check-static-links\.js/);
+  assert.match(operations, /npm test/);
+  assert.match(operations, /Rollback \/ Recovery/);
+  assert.match(privacy, /not a privacy certification/);
+  assert.match(privacy, /clean-profile browser traces/);
+  assert.match(privacy, /request methods, destinations and relevant payload inspection/);
+  assert.match(handover, /Current known open quality gates/);
+  assert.match(blueprint, /Phase 3 — Documentation and engineering transparency/);
+  assert.match(blueprint, /Phase 4 — Targeted visual and interaction refinement/);
+  assert.match(blueprint, /Phase 5 — Complete quality evidence and trust review/);
+  assert.match(blueprint, /Phase 6 — Release, maintenance and handover/);
+});
