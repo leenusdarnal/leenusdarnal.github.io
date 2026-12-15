@@ -382,3 +382,23 @@ Implemented in this branch:
 **Evidence boundary:** This production pass verifies the homepage catalogue and detail-page presentation. It does not close linked-app runtime privacy reviews, salary formula verification, human/physical-device accessibility checks, PDF processing fidelity, or Gazette Desk archive/operational gates. The catalogue continues to show these limitations rather than implying they passed.
 
 **Next phase:** Phase 2 is closed. Phase 3 documentation and engineering transparency may now begin from the roadmap; preserve the outstanding P0/P1 verification work as separate tracked quality gates.
+
+
+## Phase 3 documentation and engineering transparency — implementation candidate
+
+**Branch:** `docs/phase-3-engineering-transparency`  
+**Base main:** `8f152238d49b62008f0c5bcf9fc3cab37ac113a3`
+
+Created the following canonical documents:
+
+- `docs/ARCHITECTURE.md` — static SvelteKit structure, delivery path and system boundaries.
+- `docs/DEVELOPMENT-AND-OPERATIONS.md` — Node/npm setup, validation commands, PR/release flow, GitHub Pages deployment and rollback.
+- `docs/PRIVACY-AND-DATA-BOUNDARIES.md` — homepage versus linked-app boundaries, evidence vocabulary and minimum runtime evidence.
+- `docs/PROJECT-HANDOVER.md` — ownership, release checklist and unresolved quality gates.
+- `docs/decisions/ADR-0001-static-sveltekit.md` — static-first SvelteKit decision.
+- `docs/decisions/ADR-0002-project-catalogue-source-of-truth.md` — shared catalogue decision.
+- `docs/decisions/ADR-0003-github-pages-only.md` — sole production host decision.
+
+README links these documents. The engineering blueprint now identifies documentation/transparency as Phase 3 and shifts the previously listed visual refinement, quality evidence and release/maintenance work to Phases 4–6. This aligns the roadmap with the agreed phase sequence without dropping the existing work.
+
+**Evidence boundary:** This is documentation work. It does not run linked-app runtime privacy audits, validate salary formulas, certify PDF fidelity, complete Gazette Desk operational gates, or perform physical-device accessibility checks. It does not change homepage UI or deployment configuration.
