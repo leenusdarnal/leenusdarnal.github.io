@@ -987,6 +987,8 @@ test('preview refresh dispatches a Pages deployment when captured images change'
   assert.match(workflow, /Capture live project preview screenshots/);
   assert.match(captureScript, /expectedText: 'Keep the subject\.'/);
   assert.ok(captureScript.includes("expectedText: 'Understand your salary, component by component.'"));
+  assert.match(captureScript, /normalizedExpectedText = target\.expectedText\.replace\\(\\/\\\\s\\+\\/g, ' '\\)/);
+  assert.match(captureScript, /visibleText = document\.body\?\.innerText\?\.replace\\(\\/\\\\s\\+\\/g, ' '\\)/);
   assert.doesNotMatch(captureScript, /expectedText: 'Make your subject'/);
   assert.match(workflow, /npm install --no-save --package-lock=false --ignore-scripts sharp@0\.35\.5/);
   assert.match(workflow, /node scripts\/optimize-project-previews\.mjs/);
