@@ -5,7 +5,7 @@
 **Baseline branch:** `main`  
 **Baseline commit inspected:** `2c0df36d939c13fce87ceb73c396292abe2028e0`  
 **Production target:** GitHub Pages — https://leenusdarnal.github.io/  
-**Status (15 December 2026):** Phases 0–4 complete. Phase 5 responsive, accessibility, Lighthouse, PixelCutout manual-mode and Salary Calculator arithmetic/reset runtime checks are green. PixelForge local autosave/recovery and stale metadata defects were fixed in its linked repository; post-deploy recovery verification is pending. PixelCutout AI inference/model loading, PixelForge export, official salary-rule verification, manual device/screen-reader checks and domain-specific correctness reviews remain open. Phase 6 handover and maintenance review is in progress.
+**Status (15 December 2026):** Phases 0–4 complete. Phase 5 responsive, accessibility, Lighthouse and the latest clean-profile runtime audit are green: PixelForge local create/autosave/reload/restore, PixelCutout manual removal and Salary Calculator arithmetic/reset all passed. PixelCutout AI inference/model loading, PixelForge image/project export, official salary-rule verification, manual device/screen-reader checks and domain-specific correctness reviews remain open. Phase 6 handover and maintenance review is in progress.
 
 ## 1. Outcome
 
