@@ -332,7 +332,6 @@ The catalogue entry deliberately avoids claims of final release readiness, annot
 
 ### Resume order
 
-1. Finish CI and review the PDF Utils homepage PR; confirm the generated project route, sitemap, monitoring URL and accessibility/responsive checks.
-2. After merge, verify the GitHub Pages deployment and live `/projects/pdf-utils/` page.
-3. Continue Gazette Desk public-access and archive verification before deciding whether it belongs on the homepage.
-4. Keep physical-device accessibility, clean-profile runtime privacy traces and remaining project-status reconciliation open until evidence exists.
+1. Continue Gazette Desk public-access and archive verification before deciding whether it belongs on the homepage. Its public-access decision and archive completeness gates must be resolved before presenting it as a research preview.
+2. Keep physical-device accessibility, clean-profile runtime privacy traces and remaining project-status reconciliation open until evidence exists.
+3. Recheck all linked-project destinations and the sitemap after future catalogue additions; keep GitHub Pages as the sole homepage deployment target.
