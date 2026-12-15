@@ -1097,6 +1097,24 @@ test('published browser QA runs responsive and accessibility checks after a succ
   assert.match(browserQa, /actions\/upload-artifact@/);
 });
 
+test('accessibility browser QA covers every published project case study', async () => {
+  const accessibility = await readFile(new URL('../scripts/check-accessibility.mjs', import.meta.url), 'utf8');
+  const routeList = accessibility.match(/const routes = \[([^\]]+)\]/)?.[1] ?? '';
+  for (const slug of [
+    'pixelforge-studio',
+    'meshspace',
+    'metronome',
+    'sikkim-government-salary-calculator',
+    'pixelcutout',
+    'guitarlab',
+    'forgekit',
+    'pdf-utils',
+    'gazette-desk'
+  ]) {
+    assert.ok(routeList.includes("'" + slug + "'"), 'Accessibility QA is missing case study: ' + slug);
+  }
+});
+
 test('CI performs dependency and generated internal-link audits', async () => {
   const verifyWorkflow = await readFile(new URL('../.github/workflows/verify-sveltekit.yml', import.meta.url), 'utf8');
   const deployWorkflow = await readFile(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
