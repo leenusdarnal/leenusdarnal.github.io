@@ -112,7 +112,7 @@ jobs:
           done
 
           if status="$(curl --location --silent --show-error --output "$body_file" --write-out '%{http_code}' --connect-timeout 10 --max-time 30 --max-redirs 5 "${base}/phase-6-monitor-missing-route-check/" 2>/dev/null)"; then
-            if [[ "$status" == "404" ]] && grep -q "Page not found" "$body_file"; then
+            if [[ "$status" == "404" ]] && grep -q "This page wandered off" "$body_file"; then
               result="PASS"
             else
               result="FAIL"
