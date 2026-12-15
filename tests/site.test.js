@@ -188,6 +188,11 @@ test('salary calculator details match the current application and remain clearly
   assert.match(projectsSource, /Temporary-pay and arrears planners/);
   assert.match(projectsSource, /GPF, service history and payslip tools/);
   assert.match(projectsSource, /temporary pay, arrears, GPF, pay progression and payslip generation/);
+  assert.match(projectsSource, /Clean-profile audit #22 verified a synthetic/);
+  assert.match(projectsSource, /all 794 populated cells/);
+  assert.match(projectsSource, /549 values cross-check against State Bank of Sikkim Annexure-I/);
+  assert.match(projectsSource, /245 Gazette-only values are manually transcribed/);
+  assert.match(projectsSource, /second independent reviewer sign-off.*pending/);
 });
 
 test('external links opened in new tabs use safe rel attributes', () => {
