@@ -243,7 +243,28 @@ Acceptance:
 
 Maintenance limitation: the latest-commit timestamps are a 15 December 2026 snapshot and must be refreshed during future catalogue reviews. This phase does not certify linked-app runtime privacy, accessibility, legal correctness or operational readiness.
 
-### Phase 3 — Targeted visual and interaction refinement (P2)
+### Phase 3 — Documentation and engineering transparency (P1)
+
+**Goal:** Make the architecture, key decisions, developer workflow, privacy boundaries and maintainer handover understandable and reproducible without changing the homepage experience.
+
+Slices:
+
+- Document the current static SvelteKit architecture and system boundaries.
+- Record accepted decisions for static-first SvelteKit, the shared project catalogue and GitHub Pages-only production.
+- Document local setup, validation commands, pull-request flow, deployment, rollback and operational workflows.
+- Clarify homepage data handling versus independently operated linked applications; preserve the distinction between documentation/source review and runtime evidence.
+- Provide a concise project handover, ownership model, release checklist and open quality-gate register.
+- Link canonical documents from the README and avoid duplicating ForgeKit methodology or existing quality standards.
+
+Acceptance:
+
+- Documentation matches the inspected repository scripts, routes and workflows.
+- Hosting is explicitly GitHub Pages only.
+- No linked-app privacy, security, feature completeness or availability claim is upgraded without evidence.
+- A maintainer can follow the local validation and release/rollback instructions.
+- No homepage visual or runtime behaviour changes are introduced by this phase.
+
+### Phase 4 — Targeted visual and interaction refinement (P2)
 
 **Goal:** Improve demonstrated usability issues while protecting the 13 December redesign.
 
@@ -261,7 +282,7 @@ Acceptance:
 - No new decorative dashboard patterns or unnecessary animations are introduced.
 - Reduced-motion and both theme variants remain supported.
 
-### Phase 4 — Complete quality evidence and trust review (P1/P2)
+### Phase 5 — Complete quality evidence and trust review (P1/P2)
 
 **Goal:** Make release claims proportionate to actual test coverage.
 
@@ -281,7 +302,7 @@ Acceptance:
 - Privacy copy is conservative and traceable to reviewed evidence.
 - No broken internal links or unverified production destinations remain.
 
-### Phase 5 — Release, maintenance and handover (P2)
+### Phase 6 — Release, maintenance and handover (P2)
 
 **Goal:** Leave a reproducible and understandable operating baseline.
 
