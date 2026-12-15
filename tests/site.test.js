@@ -120,6 +120,8 @@ test('daily uptime monitoring checks linked project demos independently from hom
     'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
     'https://guitarlab.leenusdarnal.workers.dev/',
+    'https://leenusdarnal.github.io/MeshSpace/',
+    'https://leenusdarnal.github.io/ForgeKit/',
     'https://leenusdarnal.github.io/pdf-utils/'
   ]) {
     assert.ok(monitorWorkflow.includes(url), 'Missing monitored project URL: ' + url);
