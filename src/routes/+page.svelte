@@ -86,6 +86,17 @@
       // The theme still works when browser storage is unavailable.
     }
   }
+
+  function closeMobileNavigation(event) {
+    event.currentTarget.closest('details')?.removeAttribute('open');
+  }
+
+  function handleMobileNavigationKeydown(event) {
+    if (event.key !== 'Escape') return;
+    const menu = event.currentTarget;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  }
 </script>
 
 <svelte:head>
@@ -126,7 +137,7 @@
         {/each}
         <a href={personalSpaceConfig.site.githubUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center px-1 transition-colors hover:text-[var(--ink)]">GitHub ↗</a>
       </div>
-      <details class="mobile-navigation">
+      <details class="mobile-navigation" onkeydown={handleMobileNavigationKeydown}>
         <summary class="mobile-navigation-trigger">
           <span>Menu</span>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
@@ -134,9 +145,9 @@
         <div class="mobile-navigation-panel">
           <p class="mobile-navigation-label">Navigate</p>
           {#each navigation as item}
-            <a href={item.href}>{item.label}<span aria-hidden="true">↘</span></a>
+            <a href={item.href} onclick={closeMobileNavigation}>{item.label}<span aria-hidden="true">↘</span></a>
           {/each}
-          <a href={personalSpaceConfig.site.githubUrl} target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true">↗</span></a>
+          <a href={personalSpaceConfig.site.githubUrl} target="_blank" rel="noopener noreferrer" onclick={closeMobileNavigation}>GitHub<span aria-hidden="true">↗</span></a>
         </div>
       </details>
       <button type="button" aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={theme === 'light'} onclick={toggleTheme} class="theme-toggle grid size-11 shrink-0 place-items-center rounded-full border border-[var(--line)] text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:size-10">
