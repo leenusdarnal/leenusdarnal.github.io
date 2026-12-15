@@ -55,7 +55,7 @@ test('runtime audit report documents its bounded initial-load scope', () => {
   }], '2026-12-15T00:00:00.000Z');
 
   assert.equal(report.generatedAt, '2026-12-15T00:00:00.000Z');
-  assert.ok(report.scope.some((item) => item.includes('initial page-load requests only')));
+  assert.ok(report.scope.some((item) => item.includes('initial page-load requests for all applications')));
   assert.ok(report.scope.some((item) => item.includes('Request bodies, cookie values')));
   assert.deepEqual(report.results[0].storage.localStorageKeys, ['draft']);
 });
@@ -76,4 +76,15 @@ test('runtime audit records request body size only, never payload contents or co
   assert.match(script, /cookies\.map\(\(cookie\) => cookie\.name\)/);
   assert.doesNotMatch(script, /postData\(\)/);
   assert.doesNotMatch(script, /cookie\.value/);
+});
+
+test('PixelCutout runtime scenario uses only the manual no-AI path and a synthetic fixture', async () => {
+  const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
+  assert.match(script, /privacy-audit-fixture\\.png/);
+  assert.match(script, /Use manual colour removal/);
+  assert.match(script, /Apply at full resolution/);
+  assert.match(script, /Download transparent PNG/);
+  assert.doesNotMatch(script, /Remove background/);
+  assert.match(script, /requestsWithBodies/);
+  assert.match(script, /privacySignalsClear/);
 });
