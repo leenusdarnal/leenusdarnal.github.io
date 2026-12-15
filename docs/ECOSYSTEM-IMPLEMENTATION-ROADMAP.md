@@ -135,21 +135,20 @@ This is the master implementation register for the personal website and connecte
 
 ## Phase 7 — Accessibility and responsive design (P1)
 
-**Status: In progress — homepage automation is established; linked-application and human/device evidence is not complete.**
+**Status: In progress — homepage automated gates pass; linked-application and human/device evidence remains incomplete.**
 
 - [x] Adopt WCAG 2.2 AA as the target for essential journeys in the shared quality standard.
-- [~] Verify keyboard operation, visible focus and logical focus order on the homepage through automated Playwright checks; repeat for each linked application.
-- [~] Check accessible names, labels, landmarks and status handling on the homepage through axe-core; application-level review remains.
+- [~] Verify keyboard operation, visible focus and logical focus order on the homepage through automated Playwright checks; existing app-specific suites cover selected projects, but not all workflows.
+- [~] Check accessible names, labels, landmarks and status handling on the homepage through axe-core; continue app-level review.
 - [~] Scan homepage light/dark states with axe-core; manually verify contrast and content clarity in all application themes.
-- [~] Honour `prefers-reduced-motion` in the shared homepage stylesheet; add a dedicated automated assertion in this implementation slice.
-- [ ] Check touch target size and alternatives to drag-only actions in each application.
-- [~] Test homepage responsive behaviour in Chromium CI; extend the narrow-phone profile to 320 CSS pixels and validate each application independently.
+- [x] Honour `prefers-reduced-motion` in the homepage stylesheet and assert it in browser CI; reduced-motion support is also added to PixelForge, Salary Calculator and React Metronome.
+- [~] Verify touch targets and alternatives to pointer-only actions in selected projects (including MeshSpace and ForgeKit); complete app-by-app review.
+- [~] Test homepage responsive behaviour in Chromium CI at 320, 360, 390, 768, 1024 and 1440 CSS pixels; validate each application independently.
 - [~] Run automated homepage checks; manual keyboard, physical-device and screen-reader review remains open.
 
-**Evidence (15 December 2026):** Homepage responsive/accessibility workflow [#49614984515](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614984515) passed on commit `f9803b153fbbdb68eec4cea7e0663d599bc30914`. It scanned 13 homepage/project-note states and ran keyboard checks. These are homepage-only Chromium CI results, not linked-app certification. The Phase 7 branch adds 320px and reduced-motion regression checks; its CI result is pending.
+**Evidence (16 December 2026):** Phase 7 homepage slice merged as `82d2fa4a452c3a58c13a6ab5b21d50336f7e0d37`. Verification [#49617289245](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49617289245), GitHub Pages deployment [#49617289275](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49617289275) and expanded responsive/accessibility run [#49617413156](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49617413156) passed. The latter includes six viewport profiles, WCAG 2.2 A/AA axe scans, keyboard checks and reduced-motion verification. App-level improvements merged with passing CI: PixelForge PR #19 / run [#49617180016](https://github.com/leenusdarnal/pixelforge-studio/actions/runs/49617180016); Salary Calculator PR #19 / build and Pages deployment [#49617194933](https://github.com/leenusdarnal/sikkim-govt-salary-calculator-/actions/runs/49617194933); React Metronome PR #17 / run [#49617170778](https://github.com/leenusdarnal/react-metronome/actions/runs/49617170778). Existing automated accessibility suites are also present in GuitarLab, MeshSpace, ForgeKit and PDF Utils; Gazette Desk and PixelCutout have narrower accessibility/contrast contract tests. See [ACCESSIBILITY-IMPLEMENTATION-REGISTER.md](./ACCESSIBILITY-IMPLEMENTATION-REGISTER.md).
 
-**Acceptance:** No known critical accessibility blocker remains in each application's essential journeys; physical-device and assistive-technology results are documented; exceptions have an owner, impact and review point. Do not close this phase based only on the homepage's automated scans.
-
+**Acceptance:** No known critical accessibility blocker remains in each application's essential journeys; physical-device and assistive-technology results are documented; exceptions have an owner, impact and review point. Do not close this phase based only on automated scans or successful builds.
 ## Phase 8 — Automated tests and visual regression (P1)
 
 - [ ] Add browser end-to-end tests for critical workflows where coverage is missing.
