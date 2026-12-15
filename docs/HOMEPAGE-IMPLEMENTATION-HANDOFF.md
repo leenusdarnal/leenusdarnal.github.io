@@ -344,3 +344,24 @@ The owner explicitly approved unrestricted public presentation as an independent
 The homepage integration keeps the independent/non-government disclaimer, metadata-only archive scope, lack of archive-wide PDF full-text search, incomplete historical reconciliation and outstanding backup/security/accessibility gates explicit. Owner approval to show a public preview does not close those release gates. No PDFs were downloaded and no data was submitted during browser verification.
 
 Proposed integration is on branch `feat/phase-1-gazette-desk-preview`; do not merge until CI passes and the homepage preview is reviewed. GitHub Pages remains the homepage's sole production host; Gazette Desk retains its existing external live URL.
+
+## Phase 2 project intelligence implementation — 15 December 2026
+
+**Branch:** `feat/phase-2-project-intelligence`  
+**Base main:** `6cef7a3c9780444903b6282496d342b3c8e796e8`  
+**Scope:** Homepage repository only. No linked application code or deployment targets changed.
+
+Implemented in this branch:
+
+- Expanded the shared project record with controlled lifecycle, commit snapshot date, nullable last-verification date, verification-scope note and latest source update.
+- Classified all nine curated records as live app, early access, research preview or guide.
+- Queried each linked repository's default-branch latest commit and recorded its UTC timestamp, message and direct commit URL. Snapshot checked 15 December 2026; this is not live visitor-time sorting.
+- Recorded verification dates only for destinations inspected on 14–15 December. PixelForge Studio, Metronome, PixelCutout and GuitarLab remain explicitly “Not yet verified” in this catalogue snapshot.
+- Added lifecycle, repository activity and verification details plus latest source update to each prerendered project detail page.
+- Added `docs/PROJECT-CATALOGUE-STANDARD.md` and a README link. It defines the metadata contract, lifecycle states, verification rules, source-update history and repeatable catalogue review.
+- Added regression coverage for all nine records, lifecycle categories, unique slugs, update commit links and project detail metadata.
+- Updated the engineering blueprint to mark Phase 2 complete, with the snapshot and verification limitations recorded.
+
+**Evidence boundary:** A homepage destination check is not an app privacy audit, a feature-completeness test, a salary-rule validation or an archive-completeness certification. Those remain in the separate quality/privacy work register.
+
+**Next:** Run clean-install checks, Svelte validation, static build and generated-site tests; inspect the generated homepage and all nine project detail pages; then open a PR. Do not begin Phase 3 until Phase 2's CI and deployed verification evidence is complete. Do not merge without owner approval.
