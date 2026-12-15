@@ -76,18 +76,31 @@ async function runPixelForgeRecoveryScenario(page) {
   }
   let stage = 'create-new-document';
   try {
-    await page.getByRole('button', { name: /New/ }).first().click({ timeout: 15_000 });
+    await page.locator('#newBtn').click({ timeout: 15_000 });
+    await page.locator('#newModal.open').waitFor({ state: 'visible', timeout: 5_000 });
     await page.locator('#newWidth').fill('64');
     await page.locator('#newHeight').fill('64');
     await page.locator('#newName').fill('Privacy audit fixture');
     await page.locator('#newBg').selectOption('transparent');
-    await page.getByRole('button', { name: 'Create document' }).click();
+    await page.locator('#createDocBtn').click();
 
-    stage = 'wait-for-local-autosave';
-    await page.locator('[role="status"]').filter({ hasText: /Saved locally/ }).first().waitFor({
-      state: 'visible',
-      timeout: 15_000
-    });
+    stage = 'verify-created-synthetic-document';
+    await page.waitForFunction(() => {
+      const title = document.querySelector('#docTitle')?.textContent?.trim();
+      const dimensions = document.querySelector('#docDimensions')?.textContent?.trim();
+      const canvas = document.querySelector('#displayCanvas');
+      return title === 'Privacy audit fixture' &&
+        dimensions === '64 × 64 px' &&
+        canvas?.width === 64 &&
+        canvas?.height === 64;
+    }, undefined, { timeout: 10_000 });
+
+    stage = 'wait-for-fresh-local-autosave';
+    const saveState = page.locator('#saveState');
+    await saveState.getByText('Unsaved changes').waitFor({ state: 'visible', timeout: 10_000 });
+    await page.waitForFunction(() =>
+      document.querySelector('#saveState')?.textContent?.includes('Saved locally')
+    , undefined, { timeout: 15_000 });
 
     stage = 'verify-local-recovery-inventory';
     await page.locator('button[aria-controls="local-data-panel"]').click();
