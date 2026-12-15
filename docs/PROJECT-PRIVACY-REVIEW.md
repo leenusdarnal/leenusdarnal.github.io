@@ -178,3 +178,24 @@ Each target is opened in a new browser context with an empty cookie jar and fres
 The runner intentionally does not save request bodies, authorization headers, cookie values, local/session storage values or page text. Query values and URL fragments are discarded. Reports are uploaded as a 90-day GitHub Actions artifact.
 
 **Scope boundary:** this is the first-load baseline only. It does not yet trigger PixelCutout AI model loading, upload a test image, exercise PixelForge autosave/recovery/export, submit calculator scenarios, or verify deletion/restore. A POST request with a body is a review lead, not proof of an image/payroll upload. The first live artifact must be reviewed against exact application revisions before any privacy statement is strengthened.
+
+### First live clean-profile runtime result — 15 December 2026
+
+The new Playwright workflow completed successfully in [runtime audit run #3](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49538348381). Its 90-day evidence artifact is named `linked-app-clean-profile-runtime-audit` (artifact ID `16879830524`). The run used a new browser context for each public application URL.
+
+| Application | Navigation | Requests | Third-party requests | Requests with bodies | Failed requests | Page/console errors |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| PixelForge Studio | HTTP 200 | 38 | 0 | 0 | 0 | 0 |
+| PixelCutout | HTTP 200 | 30 | 0 | 0 | 0 | 0 |
+| Salary Calculator | HTTP 200 | 13 | 0 | 0 | 0 | 0 |
+
+All 81 observed requests were GET requests to the expected application origin. No request body was observed. The URL query values and request bodies were not retained by the audit.
+
+**Storage names observed on initial load:**
+- PixelForge Studio: IndexedDB database `pixelforge-studio-local`, Cache Storage entry `pixelforge-1794363213167`, and a same-origin service-worker registration. No localStorage/sessionStorage keys or cookies were observed.
+- PixelCutout: Cache Storage entry `pixelcutout-1795539966109` and a same-origin service-worker registration. No localStorage/sessionStorage keys, IndexedDB databases or cookies were observed.
+- Salary Calculator: no localStorage/sessionStorage keys, IndexedDB databases, Cache Storage entries, service-worker registrations or cookies were observed.
+
+The adjacent [source-pattern audit run #6](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49537834277) recorded these repository heads: PixelForge Studio `8aa93682d0c5b9e8bdb761e76a235cd2a55423c3`, PixelCutout `95ffcb6af5cb2a3ff1488dbb4fd055c14cd2939f`, and Salary Calculator `4493787e09883353e0175a4f5756bbd2694eb463`. These are source-scan revisions, not independently verified deployment/build identifiers for the runtime pages.
+
+**Interpretation:** the observed initial loads made no cross-origin requests and sent no request bodies during the observation window. This does not establish that no external request occurs after a user starts an interactive workflow. PixelCutout's worker bundle was fetched from its own origin, but AI model loading/inference was not invoked. PixelForge recovery/export and Salary Calculator scenario workflows were not exercised. No privacy claim should be broadened on the basis of this first-load baseline alone.
