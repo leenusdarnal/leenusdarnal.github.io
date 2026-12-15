@@ -402,3 +402,15 @@ Created the following canonical documents:
 README links these documents. The engineering blueprint now identifies documentation/transparency as Phase 3 and shifts the previously listed visual refinement, quality evidence and release/maintenance work to Phases 4–6. This aligns the roadmap with the agreed phase sequence without dropping the existing work.
 
 **Evidence boundary:** This is documentation work. It does not run linked-app runtime privacy audits, validate salary formulas, certify PDF fidelity, complete Gazette Desk operational gates, or perform physical-device accessibility checks. It does not change homepage UI or deployment configuration.
+
+
+## Phase 4 — visual and interaction refinement (in progress)
+
+**Branch:** `feat/phase-4-visual-interaction-refinement`  
+**Base:** `dd2a735090193ebcd01d70a399a2557174dbb892`
+
+Initial audit reconciled the November UX findings against current source and production workflows. The stale monitor target, sequential section labels and linked hero shortcuts have already been corrected in prior work; the mobile navigation uses a disclosure at narrow widths and 44px targets.
+
+**Current implementation slice:** improve the mobile navigation disclosure's keyboard and selection lifecycle. Selecting an in-page or external navigation link closes the disclosure. Escape closes it and returns focus to the Menu trigger. A source regression test protects both behaviours.
+
+**Phase 4 remains open.** Next work is to visually inspect current deployed project previews at mobile and desktop sizes, replace only genuinely stale imagery with authentic captures, and address remaining measured readability/focus issues. Automated responsive and Lighthouse workflows are evidence, not a substitute for physical-device or manual screen-reader checks.
