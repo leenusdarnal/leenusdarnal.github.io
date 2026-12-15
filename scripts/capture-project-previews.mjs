@@ -34,8 +34,7 @@ const targets = [
     expectedText: 'Metronome',
     viewport: { width: 1440, height: 400 },
     colorScheme: 'light'
-  }
-
+  },
   {
     name: 'MeshSpace',
     file: 'meshspace.jpg',
