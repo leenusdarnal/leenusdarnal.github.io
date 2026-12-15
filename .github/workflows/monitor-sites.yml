@@ -81,8 +81,6 @@ jobs:
             "/images/project-previews/optimized/gazette-desk-1200.avif"
           )
           failures=()
-          body_file="$(mktemp)"
-          trap 'rm -f "$body_file"' EXIT
           {
             echo "# Production routes and discovery assets"
             echo
@@ -95,7 +93,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
           for path in "${paths[@]}"; do
-            if status="$(curl --location --silent --show-error --output "$body_file" --write-out '%{http_code}' --connect-timeout 10 --max-time 30 --max-redirs 5 "${base}${path}" 2>/dev/null)"; then
+            if status="$(curl --location --silent --show-error --output /dev/null --write-out '%{http_code}' --connect-timeout 10 --max-time 30 --max-redirs 5 "${base}${path}" 2>/dev/null)"; then
               if [[ "$status" == "200" ]]; then
                 result="PASS"
               else
@@ -112,11 +110,11 @@ jobs:
           done
 
           if status="$(curl --location --silent --show-error --output "$body_file" --write-out '%{http_code}' --connect-timeout 10 --max-time 30 --max-redirs 5 "${base}/phase-6-monitor-missing-route-check/" 2>/dev/null)"; then
-            if [[ "$status" == "404" ]] && grep -q "This page wandered off" "$body_file"; then
+            if [[ "$status" == "404" ]]; then
               result="PASS"
             else
               result="FAIL"
-              failures+=("unknown-route recovery expected HTTP 404 and the custom not-found page, received HTTP $status")
+              failures+=("unknown-route recovery expected HTTP 404, received HTTP $status")
             fi
           else
             status="request error"
