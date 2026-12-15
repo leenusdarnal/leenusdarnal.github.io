@@ -9,7 +9,7 @@ const site = (process.env.SITE_URL || 'https://leenusdarnal.github.io/').replace
 const output = 'artifacts/responsive';
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const routes = ['pixelforge-studio', 'meshspace', 'metronome', 'sikkim-government-salary-calculator', 'pixelcutout', 'guitarlab', 'forgekit', 'pdf-utils', 'gazette-desk'];
-const report = { site, testedAt: new Date().toISOString(), axeCoreVersion: '4.14.0', standards: tags, scans: [], keyboard: null, failure: null };
+const report = { site, testedAt: new Date().toISOString(), axeCoreVersion: '4.14.0', standards: tags, scans: [], keyboard: null, reducedMotion: null, failure: null };
 let browser;
 
 async function makePage(theme, viewport) {
@@ -178,6 +178,42 @@ async function keyboardAudit() {
   }
 }
 
+async function reducedMotionAudit() {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: 'reduce'
+  });
+  const page = await context.newPage();
+  try {
+    const response = await page.goto(site, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    assert.ok(response && response.status() < 400, 'Reduced-motion QA homepage failed to load');
+    const result = await page.evaluate(() => {
+      const sample = document.querySelector('.project-card, .terminal-card') || document.body;
+      const style = getComputedStyle(sample);
+      const toSeconds = (value) => {
+        const amount = Number.parseFloat(value);
+        return value.trim().endsWith('ms') ? amount / 1000 : amount;
+      };
+      return {
+        preferenceDetected: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+        transitionDurationsSeconds: style.transitionDuration.split(',').map(toSeconds),
+        animationDurationsSeconds: style.animationDuration.split(',').map(toSeconds)
+      };
+    });
+    assert.equal(result.preferenceDetected, true, 'Browser reduced-motion preference was not detected');
+    assert.equal(result.scrollBehavior, 'auto', 'Smooth scrolling must be disabled for reduced motion');
+    assert.ok(
+      [...result.transitionDurationsSeconds, ...result.animationDurationsSeconds].every((value) => Number.isFinite(value) && value <= 0.001),
+      'Motion duration was not reduced to 1ms or less: ' + JSON.stringify(result)
+    );
+    report.reducedMotion = result;
+    console.log('PASS reduced-motion preference and motion suppression');
+  } finally {
+    await context.close();
+  }
+}
+
 try {
   await mkdir(output, { recursive: true });
   browser = await chromium.launch({ headless: true });
@@ -207,6 +243,7 @@ try {
   }
 
   await keyboardAudit();
+  await reducedMotionAudit();
   const violations = report.scans.flatMap((scan) => scan.violations.map((item) => ({
     scan: scan.label, id: item.id, impact: item.impact, help: item.help,
     targets: item.nodes.map((node) => node.target)
@@ -223,6 +260,7 @@ try {
   assert.equal(report.totals.violations, 0, 'axe found WCAG violations: ' + JSON.stringify(violations, null, 2));
   assert.deepEqual(report.runtimeErrors ?? [], [], 'Browser runtime errors occurred during accessibility QA');
   assert.ok(report.keyboard && Object.values(report.keyboard).every(Boolean), 'One or more keyboard checks failed');
+  assert.ok(report.reducedMotion, 'Reduced-motion checks did not run');
   console.log('Accessibility QA passed: ' + report.totals.scans + ' axe scans, zero WCAG A/AA violations.');
 } catch (error) {
   report.failure = error.message;
