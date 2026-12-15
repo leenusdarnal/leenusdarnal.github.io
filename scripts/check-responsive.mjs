@@ -8,6 +8,7 @@ const projectCatalogueSource = await readFile(new URL('../src/lib/projects.ts', 
 const projectSlugs = [...projectCatalogueSource.matchAll(/^\s+slug: '([^']+)'/gm)].map(([, slug]) => slug);
 assert.ok(projectSlugs.length > 0, 'Project catalogue must contain at least one project slug');
 const viewports = [
+  { name: 'phone-320', width: 320, height: 800, mobile: true },
   { name: 'phone-360', width: 360, height: 800, mobile: true },
   { name: 'phone-390', width: 390, height: 844, mobile: true },
   { name: 'tablet-768', width: 768, height: 1024, mobile: true },
