@@ -96,8 +96,9 @@ async function runPixelForgeRecoveryScenario(page) {
     }, undefined, { timeout: 10_000 });
 
     stage = 'wait-for-fresh-local-autosave';
-    const saveState = page.locator('#saveState');
-    await saveState.getByText('Unsaved changes').waitFor({ state: 'visible', timeout: 10_000 });
+    await page.waitForFunction(() =>
+      document.querySelector('#saveState')?.textContent?.trim() === 'Unsaved changes'
+    , undefined, { timeout: 10_000 });
     await page.waitForFunction(() =>
       document.querySelector('#saveState')?.textContent?.includes('Saved locally')
     , undefined, { timeout: 15_000 });
