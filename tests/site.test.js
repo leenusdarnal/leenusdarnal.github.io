@@ -1087,6 +1087,7 @@ test('developer tools and configurator are code-split until the user opens them'
 test('published browser QA runs responsive and accessibility checks after a successful Pages deployment', async () => {
   const browserQa = await readFile(new URL('../.github/workflows/published-browser-qa.yml', import.meta.url), 'utf8');
   assert.match(browserQa, /workflow_run:/);
+  assert.match(browserQa, /runs-on: ubuntu-24\.04/);
   assert.match(browserQa, /workflows: \["Build and deploy SvelteKit site to GitHub Pages"\]/);
   assert.match(browserQa, /types: \[completed\]/);
   assert.match(browserQa, /github\.event\.workflow_run\.conclusion == 'success'/);
