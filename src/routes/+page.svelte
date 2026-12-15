@@ -487,6 +487,7 @@
         </article>
         <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
           <h3 class="font-semibold">Can I use the tools offline?</h3>
+          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">PixelForge Studio stores projects and autosaves in this browser. Export a .pfs project file as a separate backup; browser storage may still be cleared or evicted.</p>
           <p class="mt-2 text-sm leading-7 text-[var(--muted)]">Offline support varies. Some features need an initial download or an internet connection. Each project page explains known limitations; do not assume every feature works offline.</p>
         </article>
         <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
