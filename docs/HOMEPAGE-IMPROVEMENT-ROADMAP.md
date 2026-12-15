@@ -206,3 +206,10 @@ Added schema.org `SoftwareApplication` JSON-LD to the four prerendered case-stud
 **Acceptance:** The homepage has one documented and verified production path; release and post-deploy quality workflows are reproducible; daily monitoring checks both the core site and the published routes/assets without conflating external outages; authentic previews are refreshable; and a dated handoff lets the next maintainer resume without guessing.
 
 **Still open outside Phase 6:** Phase 5 human and domain-specific evidence gates remain open, including physical-device/screen-reader review, independent Salary Calculator rule review, representative PixelCutout quality, PDF Utils real-file fidelity and broader Metronome/GuitarLab interaction checks. Phase 6 completion does not close those product-quality gates.
+
+
+### Phase 6 release verification — 15 December 2026
+
+The monitor rollout passed its first corrected post-deployment run [#49614377161](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614377161): 20/20 homepage route/discovery-asset checks passed, including the unknown-route HTTP 404, and all 9/9 linked application endpoints returned HTTP 200. Main verification [#49614207973](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614207973) and GitHub Pages deployment [#49614208054](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614208054) passed for production SHA `a2c0180ee5539a7921843c65ed77307b875b7f04`.
+
+**Phase 6 is complete for this release checkpoint.** Daily/manual/post-deploy monitoring, nine-project preview maintenance, GitHub Pages-only release operations and a dated resume/rollback handoff are implemented. Phase 5 human and domain-specific review gates remain open as documented above.
