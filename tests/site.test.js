@@ -568,7 +568,7 @@ test('homepage provides practical visitor FAQs and conservative privacy guidance
   assert.match(html, /Offline support varies/);
   assert.match(html, /Are salary estimates official/);
   assert.match(html, /10 GET requests to Hugging Face and two ONNX Runtime WASM GET requests to jsDelivr/);
-  assert.match(html, /clean-profile network and storage checks across the linked apps are still pending/);
+  assert.match(html, /Clean-profile checks verified PixelCutout's synthetic manual and AI workflows/);
   assert.match(html, /browser storage may still be cleared or evicted/);
   assert.doesNotMatch(html, /without uploading your image/i);
   assert.doesNotMatch(projectsSource, /IMAGE TOOL · PRIVACY-FIRST/);
