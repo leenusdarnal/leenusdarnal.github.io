@@ -82,7 +82,7 @@ async function runPixelForgeRecoveryScenario(page) {
     });
 
     stage = 'verify-local-recovery-inventory';
-    await page.getByRole('button', { name: 'Manage local recovery' }).click();
+    await page.locator('button[aria-controls="local-data-panel"]').click();
     const panel = page.locator('#local-data-panel');
     await panel.waitFor({ state: 'visible', timeout: 10_000 });
     const latestAutosave = panel.locator('dd').first();
@@ -118,6 +118,11 @@ async function runPixelForgeRecoveryScenario(page) {
   } catch {
     const recoveryPromptVisible = await page.locator('#recovery-title').isVisible().catch(() => false);
     const panelVisible = await page.locator('#local-data-panel').isVisible().catch(() => false);
+    const manageButton = page.locator('button[aria-controls="local-data-panel"]');
+    const manageButtonCount = await manageButton.count().catch(() => 0);
+    const manageButtonExpanded = await manageButton.getAttribute('aria-expanded').catch(() => null);
+    const statusTexts = (await page.locator('[role="status"]').allTextContents().catch(() => []))
+      .map((value) => value.trim()).filter(Boolean).slice(0, 4);
     const restoredTitle = await page.locator('#docTitle').textContent().catch(() => '');
     const restoredDimensions = await page.locator('#docDimensions').textContent().catch(() => '');
     return {
@@ -126,6 +131,9 @@ async function runPixelForgeRecoveryScenario(page) {
       failedStage: stage,
       recoveryPromptVisible,
       panelVisible,
+      manageButtonCount,
+      manageButtonExpanded,
+      statusTexts,
       restoredTitle: restoredTitle?.trim() === 'Privacy audit fixture',
       restoredDimensions: restoredDimensions?.trim() === '64 × 64 px'
     };
