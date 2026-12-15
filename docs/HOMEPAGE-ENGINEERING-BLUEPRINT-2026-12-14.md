@@ -217,7 +217,7 @@ Acceptance:
 
 ### Phase 2 — Project intelligence (P1)
 
-<badge>Completed in the 15 December 2026 catalogue slice</badge>
+**Status:** Completed in the 15 December 2026 catalogue slice.
 
 **Goal:** Make project information easier to maintain and help visitors distinguish project maturity, repository activity and the scope of homepage verification without introducing a heavyweight content system.
 
