@@ -578,7 +578,7 @@ test('homepage provides practical visitor FAQs and conservative privacy guidance
   assert.doesNotMatch(html, /without uploading your image/i);
   assert.doesNotMatch(projectsSource, /IMAGE TOOL · PRIVACY-FIRST/);
   assert.match(projectsSource, /Clean-profile audit #21/);
-  assert.match(projectsSource, /not an independent network-traffic certification/);
+  assert.match(projectsSource, /does not certify salary rules, current rates or an official pay determination/);
 });
 
 test('client diagnostics report WebGPU, FP16, buffer limits, isolation and display capabilities', () => {
