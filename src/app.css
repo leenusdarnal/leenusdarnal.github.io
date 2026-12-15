@@ -888,7 +888,7 @@ samp {
 }
 .hero-section::before {
   top: 0;
-  right: -4rem;
+  right: -2.5rem;
   width: min(52vw, 38rem);
   opacity: .72;
 }
