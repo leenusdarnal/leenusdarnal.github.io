@@ -250,7 +250,7 @@
               {#each projects[0].stack as item}<span class="rounded-full border border-[var(--line)] px-3 py-1.5 font-mono text-[10px] text-[var(--muted)]">{item}</span>{/each}
             </div>
             <ProjectActions project={projects[0]} />
-            {#if projects[0].visual === 'pixelforge'}
+            {#if projects[0].visual === 'pixel'}
               <p class="mt-6 text-[11px] leading-5 text-[var(--muted)]">Offline-first editing with local autosaves. Export a .pfs project file to keep a separate backup of your work; browser storage may still be cleared or evicted.</p>
             {/if}
           </div>
