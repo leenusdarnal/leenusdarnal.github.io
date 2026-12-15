@@ -1203,7 +1203,8 @@ test('featured projects are ordered by latest verified repository commit', () =>
     'PixelForge Studio',
     'Metronome'
   ];
-  const positions = orderedNames.map((name) => html.indexOf(name));
+  const projectSection = html.slice(html.indexOf('id="work"'));
+  const positions = orderedNames.map((name) => projectSection.indexOf(name));
   assert.ok(positions.every((position) => position >= 0), 'Every ordered project must render');
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
   assert.match(projectsSource, /\.sort\(\(a, b\) => Date\.parse\(b\.lastCommitAt\) - Date\.parse\(a\.lastCommitAt\)\)/);
