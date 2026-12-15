@@ -1189,3 +1189,22 @@ test('MeshSpace is a featured live 3D workspace with documented format and stora
   assert.match(source, /project\.visual === 'meshspace'/);
   assert.match(projectActions, /project\.slug === 'meshspace' \? 'Open Viewer/);
 });
+
+
+test('featured projects are ordered by latest verified repository commit', () => {
+  const orderedNames = [
+    'MeshSpace',
+    'ForgeKit',
+    'Gazette Desk',
+    'PDF Utils',
+    'GuitarLab',
+    'Sikkim Government Salary Calculator',
+    'PixelCutout',
+    'PixelForge Studio',
+    'Metronome'
+  ];
+  const positions = orderedNames.map((name) => html.indexOf(name));
+  assert.ok(positions.every((position) => position >= 0), 'Every ordered project must render');
+  assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
+  assert.match(projectsSource, /\.sort\(\(a, b\) => Date\.parse\(b\.lastCommitAt\) - Date\.parse\(a\.lastCommitAt\)\)/);
+});
