@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: '23 2 * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Build and deploy SvelteKit site to GitHub Pages
+    types:
+      - completed
+    branches:
+      - main
 
 permissions:
   contents: read
