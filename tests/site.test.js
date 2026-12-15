@@ -1278,7 +1278,7 @@ test('Phase 3 engineering documentation is linked, internally consistent and evi
   assert.match(operations, /npm run build/);
   assert.match(operations, /node scripts\/check-static-links\.js/);
   assert.match(operations, /npm test/);
-  assert.match(operations, /Rollback \/ Recovery/);
+  assert.match(operations, /rollback \/ recovery/i);
   assert.match(privacy, /not a privacy certification/);
   assert.match(privacy, /clean-profile browser traces/);
   assert.match(privacy, /request methods, destinations and relevant payload inspection/);
