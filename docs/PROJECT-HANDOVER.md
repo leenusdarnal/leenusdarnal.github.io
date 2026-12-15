@@ -93,3 +93,10 @@ Keep this handoff concise and evidence-linked. Do not copy entire workflow logs 
 5. Record physical-device and screen-reader results with exact browser/device versions.
 
 Do not upgrade linked-app privacy, security or feature-completeness claims based only on homepage browser QA or source-pattern scans.
+
+### Phase 5 runtime privacy work — 15 December 2026
+
+- Added a clean-profile Playwright audit for the first-load request and storage inventory of PixelForge Studio, PixelCutout and the Salary Calculator.
+- The runner records request destinations/methods/body sizes and response statuses; it stores no request body, cookie value, authorization header, or browser storage value. URL query values are redacted.
+- A monthly/manual GitHub Actions workflow uploads JSON and Markdown evidence for 90 days.
+- **First live artifact is pending CI after this change merges.** This baseline does not yet exercise image upload, PixelCutout AI inference/model loading, PixelForge autosave/export, or salary scenario submission and deletion. Those interactive scenarios remain explicit Phase 5 gates.

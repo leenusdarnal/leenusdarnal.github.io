@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFile } from 'node:fs/promises';
+
+import {
+  RUNTIME_AUDIT_TARGETS,
+  buildRuntimeAuditReport,
+  sanitizeRequestUrl,
+  summarizeStorageSnapshot
+} from '../scripts/privacy-runtime-audit-core.mjs';
+
+test('runtime audit covers the three privacy-sensitive linked applications', () => {
+  assert.deepEqual(RUNTIME_AUDIT_TARGETS.map((target) => target.name), [
+    'PixelForge Studio',
+    'PixelCutout',
+    'Sikkim Government Salary Calculator'
+  ]);
+});
+
+test('request URL summaries discard query values and fragments', () => {
+  assert.deepEqual(
+    sanitizeRequestUrl('https://models.example.test/resolve?token=secret&revision=main#fragment'),
+    {
+      origin: 'https://models.example.test',
+      pathname: '/resolve',
+      queryKeys: ['revision', 'token']
+    }
+  );
+});
+
+test('storage inventory is deterministic and records names only', () => {
+  assert.deepEqual(summarizeStorageSnapshot({
+    localStorageKeys: ['z', 'a', 'a'],
+    sessionStorageKeys: [],
+    indexedDbNames: ['editor', 'cache'],
+    cacheNames: ['app-v2'],
+    serviceWorkerScopes: ['/'],
+    cookieNames: ['session', 'theme']
+  }), {
+    localStorageKeys: ['a', 'z'],
+    sessionStorageKeys: [],
+    indexedDbNames: ['cache', 'editor'],
+    cacheNames: ['app-v2'],
+    serviceWorkerScopes: ['/'],
+    cookieNames: ['session', 'theme']
+  });
+});
+
+test('runtime audit report documents its bounded initial-load scope', () => {
+  const report = buildRuntimeAuditReport([{
+    name: 'Fixture',
+    requests: [{ origin: 'https://example.test', pathname: '/', queryKeys: [] }],
+    responses: [],
+    storage: { localStorageKeys: ['draft'] }
+  }], '2026-12-15T00:00:00.000Z');
+
+  assert.equal(report.generatedAt, '2026-12-15T00:00:00.000Z');
+  assert.ok(report.scope.some((item) => item.includes('initial page-load requests only')));
+  assert.ok(report.scope.some((item) => item.includes('Request bodies, cookie values')));
+  assert.deepEqual(report.results[0].storage.localStorageKeys, ['draft']);
+});
+
+test('runtime audit workflow is scheduled, reproducible and retains evidence', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/privacy-runtime-audit.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.match(workflow, /schedule:/);
+  assert.match(workflow, /runs-on: ubuntu-24\.04/);
+  assert.match(workflow, /playwright@1\.62\.1/);
+  assert.match(workflow, /node scripts\/audit-linked-app-runtime\.mjs/);
+  assert.match(workflow, /retention-days: 90/);
+});
+
+test('runtime audit records request body size only, never payload contents or cookie values', async () => {
+  const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
+  assert.match(script, /request\.postDataBuffer\(\)\?\.byteLength/);
+  assert.match(script, /cookies\.map\(\(cookie\) => cookie\.name\)/);
+  assert.doesNotMatch(script, /postData\(\)/);
+  assert.doesNotMatch(script, /cookie\.value/);
+});

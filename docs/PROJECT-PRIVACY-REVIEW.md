@@ -168,3 +168,13 @@ The workflow runs monthly, on relevant changes to the scanner/audit record on th
 - Inspect actual localStorage, sessionStorage, IndexedDB, Cache Storage, cookies and service-worker behaviour, including deletion and restore.
 - Review the linked apps' transitive dependency and remote runtime/model inventories.
 - Keep homepage privacy language qualified until these tests have dated browser/OS evidence.
+
+## Clean-profile runtime audit automation — 15 December 2026
+
+A repeatable Playwright runner has been added at `scripts/audit-linked-app-runtime.mjs`, with redaction/report helpers in `scripts/privacy-runtime-audit-core.mjs` and regression tests in `tests/privacy-runtime-audit.test.js`. The workflow `.github/workflows/privacy-runtime-audit.yml` runs monthly, on relevant audit changes to the homepage repository's `main`, or by manual dispatch.
+
+Each target is opened in a new browser context with an empty cookie jar and fresh browser storage. The first implementation covers the initial page load for PixelForge Studio, PixelCutout and the Salary Calculator. It records request origin/path, query-parameter names, method, resource type, whether a body exists and its byte length, response status, failed request destinations, error counts, and browser storage/database/cache/service-worker/cookie **names only**.
+
+The runner intentionally does not save request bodies, authorization headers, cookie values, local/session storage values or page text. Query values and URL fragments are discarded. Reports are uploaded as a 90-day GitHub Actions artifact.
+
+**Scope boundary:** this is the first-load baseline only. It does not yet trigger PixelCutout AI model loading, upload a test image, exercise PixelForge autosave/recovery/export, submit calculator scenarios, or verify deletion/restore. A POST request with a body is a review lead, not proof of an image/payroll upload. The first live artifact must be reviewed against exact application revisions before any privacy statement is strengthened.
