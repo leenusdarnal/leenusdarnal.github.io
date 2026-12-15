@@ -5,7 +5,7 @@
  * UI components own only presentation; route files select records by slug.
  */
 export type ProjectCategory = 'client-compute' | 'full-stack' | 'svelte' | 'react';
-export type ProjectVisual = 'pixel' | 'meshspace' | 'metro' | 'salary' | 'cutout' | 'guitar' | 'forgekit' | 'pdfutils';
+export type ProjectVisual = 'pixel' | 'meshspace' | 'metro' | 'salary' | 'cutout' | 'guitar' | 'forgekit' | 'pdfutils' | 'gazette';
 
 export interface ProjectRecord {
   number: string;
