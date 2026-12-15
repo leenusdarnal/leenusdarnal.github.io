@@ -465,6 +465,6 @@ const projectRecords: readonly ProjectRecord[] = [
 
 // Snapshot of each repository's latest default-branch commit; refresh during catalogue audits.
 export const projects: readonly ProjectRecord[] = [...projectRecords]
-  .sort((a, b) => Date.parse(b.lastCommitAt) - Date.parse(a.lastCommitAt))
+  .sort((a, b) => Number(b.slug === 'forgekit') - Number(a.slug === 'forgekit') || Date.parse(b.lastCommitAt) - Date.parse(a.lastCommitAt))
   .map((project, index) => ({ ...project, number: String(index + 1).padStart(2, '0') }));
 
