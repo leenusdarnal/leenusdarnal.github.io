@@ -127,6 +127,11 @@ async function keyboardAudit() {
     await page.waitForFunction(() => location.hash === '#main');
     result.skipLinkActivatesMain = true;
 
+    // The skip-link check moves focus into <main>, after the site header in DOM order.
+    // Reload before the theme-toggle check so the tab sequence starts at the document beginning.
+    await page.goto(site, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.keyboard.press('Tab');
+
     const theme = page.getByRole('button', { name: /^Switch to (light|dark) theme$/ });
     await tabUntilFocused(page, theme, 'theme toggle');
     const previousTheme = await page.locator('html').getAttribute('data-theme');
