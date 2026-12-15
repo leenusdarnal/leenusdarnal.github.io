@@ -569,3 +569,57 @@ These are one dated Lighthouse lab run, not field Core Web Vitals or a continuou
 - Phase 6 remains in progress. Continue to keep project commit timestamps as dated snapshots, not live visitor-time sorting.
 - GitHub Pages remains the only production target. Do not introduce a secondary hosting provider.
 
+
+
+## Phase 6 maintenance and handoff checkpoint — 15 December 2026
+
+**Current production commit:** `c7142280daed2ff37be140c5083423843894be66`  
+**Production URL:** https://leenusdarnal.github.io/  
+**Production hosting:** GitHub Pages only.
+
+### Verified release evidence
+
+- [PR #168](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/168) repaired the preview capture target-list syntax and was merged after verification passed.
+- [Main verification #49610085315](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49610085315) — success.
+- [GitHub Pages deployment #49610085406](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49610085406) — success for the PR merge commit.
+- [Responsive browser QA #49610245423](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49610245423) — success.
+- [Lighthouse audit #49610244372](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49610244372) — success.
+- [Nine-project capture #49610244290](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49610244290) — all capture, optimization, asset commit and workflow deployment steps succeeded.
+- [Preview asset commit / current main #c714228](https://github.com/leenusdarnal/leenusdarnal.github.io/commit/c7142280daed2ff37be140c5083423843894be66).
+- [GitHub Pages deployment #49610988806](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49610988806) — success for the current production commit.
+
+A live browser read on 15 December confirmed the homepage title/content, ForgeKit first in the featured catalogue, all nine featured project cards, their source and launch links, project-note links, and the current recent-improvements section. A live unknown route returned the custom “Page not found” page with HTTP 404. These checks are point-in-time observations, not continuous availability guarantees.
+
+### Phase 6 maintenance changes in review
+
+The Phase 6 maintenance branch `chore/phase-6-maintenance-handoff` extends the daily monitor with:
+- Nine project-note routes.
+- Sitemap, robots, RSS and the custom 404 document.
+- The five newly introduced 1200px AVIF preview assets.
+- An explicit unknown-route check requiring HTTP 404 and the custom not-found content.
+- A per-endpoint timestamped job summary.
+
+Homepage and linked-application checks remain separate. The monitor change is not complete until its PR verification passes, it is merged, and the updated scheduled/manual monitor run is observed. Do not mark monitoring rollout complete before those gates.
+
+### Current Phase 5 carry-over gates
+
+Phase 6 does not close product validation. Keep these explicit:
+1. Physical Android/iOS device and manual screen-reader checks; review the 27 axe incomplete items from the current 13-state scan.
+2. Independent second review of the Salary Calculator's 794-cell pay matrix, Gazette source mapping, rule effective dates and employee applicability.
+3. Representative PixelCutout quality review for portraits, pets, products, fine edges and complex backgrounds.
+4. PDF Utils real-file operation fidelity, independent PDF-reader output checks and operation-level network traces; secure redaction is not implemented.
+5. Broader browser/device interaction checks for Metronome and GuitarLab beyond bounded smoke coverage.
+6. Gazette Desk archive completeness, backup, security and accessibility review.
+
+### Resume / maintenance protocol
+
+1. Fetch current `main`, open PRs and the latest workflow runs before changing files.
+2. Keep GitHub Pages as the sole production target.
+3. Make small, evidence-backed changes on a feature branch; do not edit generated screenshots by hand or fabricate a preview.
+4. Require PR verification, then confirm main verification and Pages deployment.
+5. After deployment, inspect responsive QA, Lighthouse and screenshot-capture results independently.
+6. Review the daily monitor summary; a linked-app failure is not a homepage outage.
+7. Refresh this handoff and the roadmap with exact commit SHAs, dated evidence and unresolved risks.
+8. Roll back by reverting the offending commit through a reviewed PR, then verify the Pages deployment and affected production route.
+
+**Phase 6 definition of done:** current production commit and Pages deployment are verified; the maintenance workflows and their boundaries are documented; monitoring covers the homepage, linked apps, important routes and discovery assets; screenshots are authentic and refreshable; operational recovery and a dated handoff are recorded. Routine future maintenance and Phase 5 human/domain reviews remain ongoing work, not a reason to mislabel the checkpoint.
