@@ -1208,4 +1208,9 @@ test('featured projects are ordered by latest verified repository commit', () =>
   assert.ok(positions.every((position) => position >= 0), 'Every ordered project must render');
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
   assert.match(projectsSource, /\.sort\(\(a, b\) => Date\.parse\(b\.lastCommitAt\) - Date\.parse\(a\.lastCommitAt\)\)/);
+  const homepage = readFileSync(new URL('../src/routes/+page.svelte', import.meta.url), 'utf8');
+  const featuredCard = homepage.slice(homepage.indexOf('aria-labelledby="project-featured-title"'), homepage.indexOf('      </article>', homepage.indexOf('aria-labelledby="project-featured-title"')));
+  assert.match(featuredCard, /\{projects\[0\]\.name\}/, 'Featured card identity must follow the sorted first project');
+  assert.match(featuredCard, /\{#if projects\[0\]\.caseStudy\.previewImage\}/, 'Responsive preview must only render when the project has a preview image');
+  assert.doesNotMatch(featuredCard, /PixelForge Studio|pixelforge-icon/, 'Featured card must not retain project-specific PixelForge copy or artwork');
 });
