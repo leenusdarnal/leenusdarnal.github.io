@@ -1101,7 +1101,8 @@ test('existing responsive browser QA runs after successful Pages deployment and 
   assert.match(browserQa, /github\.event\.workflow_run\.conclusion == 'success'/);
   assert.match(browserQa, /schedule:/);
   assert.match(browserQa, /playwright@1\.62\.1 axe-core@4\.14\.0/);
-  assert.match(browserQa, /npx playwright install --with-deps chromium/);
+  assert.match(browserQa, /timeout-minutes: 5/);
+  assert.match(browserQa, /npx playwright install chromium/);
   assert.match(browserQa, /node scripts\/check-responsive\.mjs/);
   assert.match(browserQa, /node scripts\/check-accessibility\.mjs/);
   assert.match(browserQa, /actions\/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9/);
