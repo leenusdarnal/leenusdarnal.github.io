@@ -106,3 +106,16 @@ test('PixelForge runtime scenario creates, autosaves, reloads and restores a syn
   assert.match(script, /Restore project/);
   assert.match(script, /64 × 64 px/);
 });
+
+test('Salary Calculator runtime scenario uses synthetic values and verifies reset', async () => {
+  const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
+  assert.match(script, /#basic-pay/);
+  assert.match(script, /#allowances/);
+  assert.match(script, /#deductions/);
+  assert.match(script, /'56000'/);
+  assert.match(script, /'12000'/);
+  assert.match(script, /'8000'/);
+  assert.match(script, /60,000/);
+  assert.match(script, /Clear amounts/);
+  assert.match(script, /inputsCleared/);
+});
