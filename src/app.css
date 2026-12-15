@@ -830,7 +830,7 @@ samp {
 .hero-tool-arrow { color: var(--accent); font-size: .95rem; }
 .hero-tool-footnote { border-top: 1px solid var(--line); padding-top: .8rem; color: var(--muted); font-size: .75rem; line-height: 1.6; }
 .hero-watermark {
-  position: absolute; top: -.1em; right: -.07em; z-index: -1; color: var(--accent);
+  position: absolute; top: -.1em; right: 0; z-index: -1; color: var(--accent);
   font-size: clamp(10rem, 28vw, 22rem); font-weight: 750; line-height: 1; letter-spacing: -.12em;
   opacity: .025; pointer-events: none; user-select: none;
 }
@@ -848,7 +848,7 @@ samp {
   .hero-shortcuts a { min-height: 2.35rem; font-size: .78rem; }
   .hero-aside { gap: 1.15rem; }
   .hero-tool-launcher { padding: 1rem 1rem .85rem; }
-  .hero-watermark { top: .15em; right: -.06em; opacity: .018; }
+  .hero-watermark { top: .15em; right: 0; opacity: .018; }
 }
 @media (min-width: 480px) and (max-width: 1023px) {
   .hero-section { padding-top: 4.5rem; padding-bottom: 4.75rem; }
