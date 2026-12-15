@@ -500,3 +500,25 @@ A read-only production check on 15 December 2026 confirmed that the homepage, al
 5. After merge, verify the GitHub Pages deployment and affected production routes. Update verification dates only after the actual check.
 
 **Scope reminder:** This repository owns the homepage, catalogue, case studies, static assets and GitHub Pages workflow. Do not move linked applications to a different host, introduce a second homepage production target, or claim linked-app release readiness from homepage CI.
+
+
+## Responsive overflow regression closure — 15 December 2026
+
+**Reviewed main commit:** `de14f961ae87a41d857694eb22ea930ad6a78d2c`  
+**Production:** https://leenusdarnal.github.io/ (GitHub Pages only)
+
+PR [#159](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/159) was merged as `de14f961`. It contains the decorative hero glow through the tablet breakpoint (up to 1023px), fixing the 8px overflow previously measured at 768px. The post-merge GitHub Pages build/deployment [#49597672511](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49597672511) and SvelteKit verification [#49597672579](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49597672579) both succeeded.
+
+Post-deployment evidence:
+
+- [Responsive browser QA #49597813592](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49597813592) — success. Inspected artifact `responsive-and-accessibility-qa`, tested at 360, 390, 768, 1024 and 1440 CSS pixels. Every profile returned HTTP 200, had matching document/body and viewport widths, no horizontal overflow, no detected offenders, all nine project cards, successful navigation/theme persistence, same-origin resources and no browser errors.
+- Axe-core 4.14.0 scanned 13 homepage/case-study states against WCAG 2.2 A/AA-related rules: zero violations, 300 passed rules and 27 incomplete checks. Automated keyboard checks passed for skip-link order/activation, visible focus, theme activation/persistence, developer-tools activation, command-palette opening/arrow navigation and Escape focus restoration. The incomplete contrast/ARIA/link-distinction checks still require human judgement; automated results are not certification.
+- [Lighthouse #49597813695](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49597813695) — success. Reviewed JSON artifact: Performance 96, Accessibility 100, Best Practices 100, SEO 100; FCP 1.7s, LCP 1.7s, TBT 170ms, CLS 0. These are a dated lab result, not field Core Web Vitals.
+- [Live project preview capture #49597813541](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49597813541) — success.
+
+### Updated release state
+
+- Phase 5 automated responsive, accessibility and Lighthouse gates are green for `de14f961ae87a41d857694eb22ea930ad6a78d2c`.
+- Phase 5 remains partially complete because physical-device/screen-reader review and domain-specific independent reviews remain open as listed above.
+- Phase 6 maintenance evidence now includes the latest Pages deployment, verification, responsive/accessibility artifact and reviewed Lighthouse artifact. Keep catalogue commit snapshots as dated snapshots, not visitor-time sorting.
+- No linked application code or deployment target changed. GitHub Pages remains the sole production host for this homepage.
