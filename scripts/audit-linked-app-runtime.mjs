@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 import {
@@ -166,6 +166,62 @@ async function runPixelForgeRecoveryScenario(page) {
   }
 }
 
+async function runPixelForgeExportScenario(page) {
+  let stage = 'export-synthetic-png';
+  try {
+    await page.locator('#exportBtn').click();
+    await page.locator('#exportModal.open').waitFor({ state: 'visible', timeout: 5_000 });
+    await page.locator('#exportFormat').selectOption('png');
+    const pngDownloadPromise = page.waitForEvent('download', { timeout: 15_000 });
+    await page.locator('#downloadExport').click();
+    const pngDownload = await pngDownloadPromise;
+    const pngPath = await pngDownload.path();
+    if (!pngPath) throw new Error('PNG download did not produce a file');
+    const png = await readFile(pngPath);
+    const pngSignature = '89504e470d0a1a0a';
+    if (png.subarray(0, 8).toString('hex') !== pngSignature) throw new Error('Export is not a PNG file');
+    const pngWidth = png.readUInt32BE(16);
+    const pngHeight = png.readUInt32BE(20);
+    if (pngWidth !== 64 || pngHeight !== 64) throw new Error('PNG dimensions do not match the synthetic document');
+
+    stage = 'export-editable-project';
+    await page.getByRole('button', { name: /^File/ }).click();
+    const projectDownloadPromise = page.waitForEvent('download', { timeout: 15_000 });
+    await page.locator('[data-action="projectSave"]').click();
+    const projectDownload = await projectDownloadPromise;
+    const projectPath = await projectDownload.path();
+    if (!projectPath) throw new Error('Editable project download did not produce a file');
+    const project = JSON.parse(await readFile(projectPath, 'utf8'));
+    if (
+      project.format !== 'PixelForgeProject' ||
+      project.w !== 64 ||
+      project.h !== 64 ||
+      !Array.isArray(project.layers) ||
+      project.layers.length === 0
+    ) throw new Error('Editable project metadata does not match the synthetic document');
+
+    return {
+      name: 'PixelForge PNG and editable-project export with synthetic document',
+      status: 'passed',
+      pngExportVerified: true,
+      pngWidth,
+      pngHeight,
+      pngBytes: png.byteLength,
+      projectExportVerified: true,
+      projectWidth: project.w,
+      projectHeight: project.h,
+      projectLayerCount: project.layers.length,
+      projectBytes: (await readFile(projectPath)).byteLength
+    };
+  } catch {
+    return {
+      name: 'PixelForge PNG and editable-project export with synthetic document',
+      status: 'failed',
+      failedStage: stage
+    };
+  }
+}
+
 async function runSalaryCalculatorScenario(page) {
   let stage = 'enter-synthetic-arithmetic-values';
   try {
@@ -285,6 +341,22 @@ async function inspectTarget(browser, target) {
     scenario.requestsWithBodies = scenarioRequests.filter((request) => request.hasBody).length;
     scenario.privacySignalsClear = scenario.thirdPartyRequestCount === 0 && scenario.requestsWithBodies === 0;
     interactionScenarios.push(scenario);
+    if (scenario.status === 'passed') {
+      const exportStart = requests.length;
+      const exportScenario = await runPixelForgeExportScenario(page);
+      const exportRequests = requests.slice(exportStart);
+      exportScenario.requestCount = exportRequests.length;
+      exportScenario.thirdPartyRequestCount = exportRequests.filter((request) => request.origin !== target.expectedOrigin).length;
+      exportScenario.requestsWithBodies = exportRequests.filter((request) => request.hasBody).length;
+      exportScenario.privacySignalsClear = exportScenario.thirdPartyRequestCount === 0 && exportScenario.requestsWithBodies === 0;
+      interactionScenarios.push(exportScenario);
+    } else {
+      interactionScenarios.push({
+        name: 'PixelForge PNG and editable-project export with synthetic document',
+        status: 'skipped',
+        skipReason: 'Local recovery did not pass, so the export fixture was not considered trustworthy.'
+      });
+    }
   }
   if (target.name === 'PixelCutout' && navigationStatus === 200) {
     const scenarioStart = requests.length;
