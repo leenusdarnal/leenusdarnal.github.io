@@ -56,7 +56,7 @@ const projectRecords: readonly ProjectRecord[] = [
     lastCommitCheckedAt: '2026-12-15',
     lifecycle: 'live-app',
     lastVerifiedAt: '2026-12-15',
-    verificationNote: 'Clean-profile audit #21 verified local autosave/recovery plus 64×64 PNG and editable .pfs export; these interactions made no third-party requests or request bodies.',
+    verificationNote: 'Clean-profile audit #21 verified local autosave/recovery plus 64×64 PNG and editable .pfs export; these interactions made no third-party requests or request bodies. Read-only browser interaction check on 2026-12-15 verified File/Edit/View menus, Layers/Adjust/History panels, Brush tool selection and the visible editor controls; no files were opened or saved, no edits or exports were made, and no uncaught browser errors were observed.',
     updates: [{ date: '2026-12-15', summary: 'Fix: refresh document metadata after local project restore (#18)', url: 'https://github.com/leenusdarnal/pixelforge-studio/commit/3bfc9f2fa11afe2246beeaa2299cd636066204ab' }],
     slug: 'pixelforge-studio',
     categories: ['svelte'],
