@@ -87,8 +87,8 @@ async function inspectTarget(browser, target) {
       const safe = async (operation, fallback = []) => {
         try { return await operation(); } catch { return fallback; }
       };
-      const localStorageKeys = safe(() => Object.keys(localStorage));
-      const sessionStorageKeys = safe(() => Object.keys(sessionStorage));
+      const localStorageKeys = await safe(() => Object.keys(localStorage));
+      const sessionStorageKeys = await safe(() => Object.keys(sessionStorage));
       const indexedDbNames = await safe(async () => {
         if (typeof indexedDB.databases !== 'function') return [];
         return (await indexedDB.databases()).map((database) => database.name).filter(Boolean);
