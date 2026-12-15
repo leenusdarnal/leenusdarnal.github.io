@@ -497,7 +497,7 @@
         </article>
         <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
           <h3 class="font-semibold">Do my files leave my device?</h3>
-          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">That depends on the tool and feature. Read its Privacy and files note before processing sensitive material. PixelCutout's AI mode downloads model/runtime files from external hosts; its source is designed to process the selected image in the browser. A source-level review is documented, but clean-profile network and storage checks across the linked apps are still pending. Do not assume every feature is offline or makes no external requests.</p>
+          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">That depends on the tool and feature. Read its Privacy and files note before processing sensitive material. Clean-profile checks verified PixelCutout's synthetic manual and AI workflows. AI model/runtime files load only after you start removal: the tested run made 10 GET requests to Hugging Face and two ONNX Runtime WASM GET requests to jsDelivr, with no request bodies and no model requests on initial page load. The selected image is processed in the browser; these checks cover the tested flow, not every feature or device. Do not assume every tool is offline or makes no external requests.</p>
         </article>
         <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
           <h3 class="font-semibold">Can I use the tools offline?</h3>
