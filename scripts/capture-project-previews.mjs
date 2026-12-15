@@ -66,10 +66,10 @@ try {
         throw new Error(`${target.name} returned HTTP ${response?.status() ?? 'no response'}`);
       }
 
-      const normalizedExpectedText = target.expectedText.replace(/\\s+/g, ' ').trim();
+      const normalizedExpectedText = target.expectedText.replace(/\s+/g, ' ').trim();
       await page.waitForFunction(
         expected => {
-          const visibleText = document.body?.innerText?.replace(/\\s+/g, ' ').trim() ?? '';
+          const visibleText = document.body?.innerText?.replace(/\s+/g, ' ').trim() ?? '';
           return visibleText.includes(expected);
         },
         normalizedExpectedText,
