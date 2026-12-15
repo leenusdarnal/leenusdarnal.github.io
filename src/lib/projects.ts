@@ -149,7 +149,7 @@ const projectRecords: readonly ProjectRecord[] = [
     lastCommitCheckedAt: '2026-12-15',
     lifecycle: 'live-app',
     lastVerifiedAt: '2026-12-15',
-    verificationNote: 'Read-only browser interaction check on 2026-12-15 verified 80 BPM, 1/4–4/4 meter options and Play → Stop → Play state changes. No preferences were changed or persisted.'
+    verificationNote: 'Read-only browser interaction check on 2026-12-15 verified 80 BPM, 1/4–4/4 meter options and Play → Stop → Play state changes. No preferences were changed or persisted.',
     updates: [{ date: '2026-11-11', summary: 'chore: stagger and group dependency updates (#14)', url: 'https://github.com/leenusdarnal/react-metronome/commit/3e49b16937e5c5261dd29d08bc7ab9924ff086de' }],
     slug: 'metronome',
     categories: ['react'],
@@ -279,7 +279,7 @@ const projectRecords: readonly ProjectRecord[] = [
     lastCommitCheckedAt: '2026-12-15',
     lifecycle: 'live-app',
     lastVerifiedAt: '2026-12-15',
-    verificationNote: 'Read-only browser interaction check on 2026-12-15 opened the Fretboard Explorer and verified Find a note mode, note selection, hint/reveal/next controls and fret-position buttons. No profile, progress, microphone or saved data was used.'
+    verificationNote: 'Read-only browser interaction check on 2026-12-15 opened the Fretboard Explorer and verified Find a note mode, note selection, hint/reveal/next controls and fret-position buttons. No profile, progress, microphone or saved data was used.',
     updates: [{ date: '2026-12-11', summary: 'Merge pull request #326 from leenusdarnal/docs/curriculum-v1-0-19-mapping-register', url: 'https://github.com/leenusdarnal/guitarlab/commit/c6d69797133ca49c9dad6ceb30376968e9668c00' }],
     slug: 'guitarlab',
     categories: ['svelte'],
