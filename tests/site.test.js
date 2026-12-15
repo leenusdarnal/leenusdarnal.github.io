@@ -1094,7 +1094,7 @@ test('published browser QA runs responsive and accessibility checks after a succ
   assert.match(browserQa, /npx playwright install --with-deps chromium/);
   assert.match(browserQa, /node scripts\/check-responsive\.mjs/);
   assert.match(browserQa, /node scripts\/check-accessibility\.mjs/);
-  assert.match(browserQa, /uses: actions\\/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9/);
+  assert.match(browserQa, /uses: actions\/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9/);
 });
 
 test('accessibility browser QA covers every published project case study', async () => {
