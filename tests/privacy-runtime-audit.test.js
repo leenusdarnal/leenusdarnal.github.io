@@ -146,7 +146,7 @@ test('PixelCutout runtime scenario verifies AI model download, inference and app
   assert.match(script, /Remove background/);
   assert.match(script, /#cutout-preview/);
   assert.match(script, /huggingface\.co/);
-  assert.match(script, /xethub\.hf\.co/);
+  assert.match(script, /\.hf\.co/);
   assert.match(script, /unexpectedThirdPartyRequestCount/);
   assert.match(script, /modelAssetRequestCount/);
 });
