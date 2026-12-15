@@ -63,6 +63,21 @@
       <p class="mt-12 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">{project.number} / {project.caseStudy.category}</p>
       <h1 class="mt-4 max-w-4xl text-[clamp(2.7rem,9vw,5.8rem)] font-semibold leading-[0.96] tracking-[-0.075em]">{project.name}<span class="text-[var(--accent)]">.</span></h1>
       <p class="mt-7 max-w-3xl text-xl leading-relaxed tracking-[-0.03em] text-[var(--muted)] sm:text-2xl">{project.caseStudy.summary}</p>
+      <section class="mt-7 grid gap-3 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5 text-sm sm:grid-cols-2" aria-label="Project lifecycle and verification">
+        <div>
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">Lifecycle</p>
+          <p class="mt-1 font-semibold capitalize">{project.lifecycle.replaceAll('-', ' ')}</p>
+        </div>
+        <div>
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">Latest repository commit</p>
+          <p class="mt-1"><time datetime={project.lastCommitAt}>{project.lastCommitAt.slice(0, 10)}</time> <span class="text-[var(--muted)]">(snapshot checked {project.lastCommitCheckedAt})</span></p>
+        </div>
+        <div>
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">Last homepage verification</p>
+          <p class="mt-1">{project.lastVerifiedAt ?? 'Not yet verified'}</p>
+        </div>
+        <p class="text-[var(--muted)] sm:col-span-2">{project.verificationNote}</p>
+      </section>
 
       <div class="mt-10 flex flex-wrap gap-3">
         {#if project.live}
@@ -71,6 +86,19 @@
         <a href={project.source} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] px-5 py-3 text-sm font-semibold transition hover:border-[var(--accent)]">View source code ↗</a>
       </div>
       <ProjectQuickStart audience={project.audience} firstAction={project.firstAction} />
+      {#if project.updates.length}
+        <section class="mt-12 border-t border-[var(--line)] pt-7" aria-labelledby="project-updates-heading">
+          <h2 id="project-updates-heading" class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">Latest source update</h2>
+          <ul class="mt-4">
+            {#each project.updates as update}
+              <li class="flex flex-col gap-2 text-sm sm:flex-row sm:items-baseline sm:justify-between">
+                <span><time datetime={update.date}>{update.date}</time> · {update.summary}</span>
+                <a href={update.url} target="_blank" rel="noopener noreferrer" class="shrink-0 font-medium text-[var(--accent)] underline underline-offset-4">View commit ↗</a>
+              </li>
+            {/each}
+          </ul>
+        </section>
+      {/if}
 
       {#if project.caseStudy.previewImage}
         <figure class="mt-14 overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--panel)]">
