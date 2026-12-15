@@ -20,7 +20,12 @@ export const PREVIEW_INPUTS = [
   { slug: 'pixelforge-studio', path: 'static/images/project-previews/pixelforge.jpg' },
   { slug: 'metronome', path: 'static/images/metronome-preview.png' },
   { slug: 'sikkim-government-salary-calculator', path: 'static/images/project-previews/salary-calculator.jpg' },
-  { slug: 'pixelcutout', path: 'static/images/project-previews/pixelcutout.jpg' }
+  { slug: 'pixelcutout', path: 'static/images/project-previews/pixelcutout.jpg' },
+  { slug: 'meshspace', path: 'static/images/project-previews/meshspace.jpg' },
+  { slug: 'guitarlab', path: 'static/images/project-previews/guitarlab.jpg' },
+  { slug: 'forgekit', path: 'static/images/project-previews/forgekit.jpg' },
+  { slug: 'pdf-utils', path: 'static/images/project-previews/pdf-utils.jpg' },
+  { slug: 'gazette-desk', path: 'static/images/project-previews/gazette-desk.jpg' }
 ];
 
 export async function optimizeProjectPreviews() {
