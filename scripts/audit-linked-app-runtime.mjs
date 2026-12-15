@@ -142,6 +142,8 @@ async function runPixelForgeRecoveryScenario(page) {
       manageButtonCount,
       manageButtonExpanded,
       statusTexts,
+      restoredTitleText: restoredTitle?.trim() ?? null,
+      restoredDimensionsText: restoredDimensions?.trim() ?? null,
       restoredTitle: restoredTitle?.trim() === 'Privacy audit fixture',
       restoredDimensions: restoredDimensions?.trim() === '64 × 64 px'
     };
