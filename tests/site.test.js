@@ -1254,10 +1254,10 @@ test('MeshSpace is a featured live 3D workspace with documented format and stora
 
 test('featured projects are ordered by latest verified repository commit', () => {
   const orderedNames = [
+    'ForgeKit',
     'PixelForge Studio',
     'PixelCutout',
     'MeshSpace',
-    'ForgeKit',
     'Gazette Desk',
     'PDF Utils',
     'GuitarLab',
@@ -1268,7 +1268,7 @@ test('featured projects are ordered by latest verified repository commit', () =>
   const positions = orderedNames.map((name) => projectSection.indexOf(name));
   assert.ok(positions.every((position) => position >= 0), 'Every ordered project must render');
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
-  assert.match(projectsSource, /\.sort\(\(a, b\) => Date\.parse\(b\.lastCommitAt\) - Date\.parse\(a\.lastCommitAt\)\)/);
+  assert.match(projectsSource, /\.sort\(\(a, b\) => Number\(b\.slug === 'forgekit'\) - Number\(a\.slug === 'forgekit'\) \|\| Date\.parse\(b\.lastCommitAt\) - Date\.parse\(a\.lastCommitAt\)\)/);
   const homepage = source;
   const featuredCard = homepage.slice(homepage.indexOf('aria-labelledby="project-featured-title"'), homepage.indexOf('      </article>', homepage.indexOf('aria-labelledby="project-featured-title"')));
   assert.match(featuredCard, /\{projects\[0\]\.name\}/, 'Featured card identity must follow the sorted first project');
