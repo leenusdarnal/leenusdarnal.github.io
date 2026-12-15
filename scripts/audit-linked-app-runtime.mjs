@@ -12,6 +12,53 @@ const outputDirectory = resolve(process.env.PRIVACY_RUNTIME_AUDIT_DIR ?? 'artifa
 const navigationTimeoutMs = 60_000;
 const observationWindowMs = 7_000;
 
+const PIXELCUTOUT_FIXTURE_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAA3klEQVR4nO3awQ3CMBAFUYJohloogfoogVooxxRkArSAJgG0gGar+hqsOMQqborjJyABtIAmAbSAJgG0gCYBtIAmAbSAJgG0gCYBtIAmAbSAJgG0gCYBtIAmAbSAJgG0gCYBtIAmAbSAJgG0gCYBtIAmAbSAJgG0gCYBtIAmAbSAZnyAsp+k/oXxE5AAWkCTAFpAkwBaQJMAWkCTAFpAMz7AE/9cHDwblQa9AAAAAElFTkSuQmCC',
+  'base64'
+);
+
+async function runPixelCutoutManualScenario(page) {
+  let stage = 'select-synthetic-image';
+  try {
+    await page.locator('input[type="file"]').setInputFiles({
+      name: 'privacy-audit-fixture.png',
+      mimeType: 'image/png',
+      buffer: PIXELCUTOUT_FIXTURE_PNG
+    });
+
+    stage = 'switch-to-manual-mode';
+    await page.getByRole('button', { name: /Use manual colour removal/ }).click({ timeout: 15_000 });
+
+    stage = 'sample-background-colour';
+    const image = page.locator('button.sampler img');
+    await image.waitFor({ state: 'visible', timeout: 15_000 });
+    const bounds = await image.boundingBox();
+    if (!bounds) throw new Error('Image preview is not measurable');
+    await page.mouse.click(
+      bounds.x + Math.max(2, bounds.width * 0.08),
+      bounds.y + Math.max(2, bounds.height * 0.08)
+    );
+
+    stage = 'apply-full-resolution-manual-removal';
+    const apply = page.getByRole('button', { name: 'Apply at full resolution' });
+    await apply.waitFor({ state: 'visible', timeout: 15_000 });
+    await apply.click();
+
+    stage = 'wait-for-local-result';
+    await page.getByRole('button', { name: /Download transparent PNG/ }).waitFor({
+      state: 'visible',
+      timeout: 30_000
+    });
+    return { name: 'PixelCutout manual colour removal with synthetic PNG', status: 'passed' };
+  } catch {
+    return {
+      name: 'PixelCutout manual colour removal with synthetic PNG',
+      status: 'failed',
+      failedStage: stage
+    };
+  }
+}
+
 async function inspectTarget(browser, target) {
   const context = await browser.newContext({
     viewport: { width: 1365, height: 900 },
@@ -81,6 +128,19 @@ async function inspectTarget(browser, target) {
 
   await page.waitForTimeout(observationWindowMs).catch(() => {});
 
+  const initialLoadRequestCount = requests.length;
+  const interactionScenarios = [];
+  if (target.name === 'PixelCutout' && navigationStatus === 200) {
+    const scenarioStart = requests.length;
+    const scenario = await runPixelCutoutManualScenario(page);
+    const scenarioRequests = requests.slice(scenarioStart);
+    scenario.requestCount = scenarioRequests.length;
+    scenario.thirdPartyRequestCount = scenarioRequests.filter((request) => request.origin !== target.expectedOrigin).length;
+    scenario.requestsWithBodies = scenarioRequests.filter((request) => request.hasBody).length;
+    scenario.privacySignalsClear = scenario.thirdPartyRequestCount === 0 && scenario.requestsWithBodies === 0;
+    interactionScenarios.push(scenario);
+  }
+
   let storage = {};
   try {
     storage = await page.evaluate(async () => {
@@ -129,7 +189,9 @@ async function inspectTarget(browser, target) {
     navigationError,
     pageErrorCount,
     consoleErrorCount,
+    initialLoadRequestCount,
     requestCount: requests.length,
+    interactionScenarios,
     thirdPartyRequestCount: requests.filter((request) => request.origin !== target.expectedOrigin).length,
     requests,
     responses,
@@ -174,6 +236,17 @@ async function main() {
   lines.push('', '## Observed requests', '');
   for (const result of report.results) {
     lines.push('### ' + result.name, '');
+    if (result.interactionScenarios.length) {
+      lines.push('**Interactive scenarios:**', '');
+      for (const scenario of result.interactionScenarios) {
+        lines.push('- ' + scenario.name + ': ' + scenario.status +
+          (scenario.failedStage ? ' at ' + scenario.failedStage : '') +
+          (scenario.requestCount !== undefined ? ' (' + scenario.requestCount + ' requests; ' +
+            scenario.thirdPartyRequestCount + ' third-party; ' + scenario.requestsWithBodies + ' with bodies)' : '') +
+          (scenario.privacySignalsClear === false ? ' — privacy signal requires review' : ''));
+      }
+      lines.push('');
+    }
     lines.push('| Method | Origin | Path | Query keys | Type | Body present | Body bytes |');
     lines.push('| --- | --- | --- | --- | --- | --- | ---: |');
     for (const request of result.requests) {
@@ -193,13 +266,15 @@ async function main() {
     result.navigationError || result.navigationStatus === null ||
     result.navigationStatus < 200 || result.navigationStatus >= 400
   );
+  const failedScenarios = results.flatMap((result) => result.interactionScenarios)
+    .filter((scenario) => scenario.status !== 'passed' || scenario.privacySignalsClear === false);
   process.stdout.write('Runtime audit wrote ' + jsonPath + ' and ' + markdownPath + '\n');
   process.stdout.write(results.map((result) =>
     result.name + ': HTTP ' + (result.navigationStatus ?? result.navigationError) +
     ', ' + result.requestCount + ' requests, ' + result.thirdPartyRequestCount + ' third-party'
   ).join('\n') + '\n');
 
-  if (failedNavigations.length) process.exitCode = 1;
+  if (failedNavigations.length || failedScenarios.length) process.exitCode = 1;
 }
 
 main().catch((error) => {
