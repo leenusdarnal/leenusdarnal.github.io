@@ -325,7 +325,8 @@ test('homepage links each project to its case study', () => {
     'pixelcutout',
     'guitarlab',
     'forgekit',
-    'pdf-utils'
+    'pdf-utils',
+    'gazette-desk'
   ]) {
     assert.ok(html.includes(`/projects/${slug}/`), 'Missing case study link: ' + slug);
   }
