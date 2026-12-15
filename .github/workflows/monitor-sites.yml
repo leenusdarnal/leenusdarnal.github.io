@@ -62,6 +62,7 @@ jobs:
             "https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/"
             "https://pixelcutout-three.vercel.app/"
             "https://guitarlab.leenusdarnal.workers.dev/"
+            "https://leenusdarnal.github.io/pdf-utils/"
           )
           failures=()
           {
