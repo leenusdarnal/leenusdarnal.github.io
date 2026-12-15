@@ -81,7 +81,7 @@ test('runtime audit records request body size only, never payload contents or co
 test('PixelCutout runtime scenario uses only the manual no-AI path and a synthetic fixture', async () => {
   const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
   assert.match(script, /privacy-audit-fixture\.png/);
-  const fixtureBase64 = script.match(/const PIXELCUTOUT_FIXTURE_PNG = Buffer\\.from\\(\\s*'([^']+)'/)?.[1];
+  const fixtureBase64 = script.match(/const PIXELCUTOUT_FIXTURE_PNG = Buffer\.from\(\s*'([^']+)'/)?.[1];
   assert.ok(fixtureBase64, 'The synthetic image fixture must be embedded in the runtime audit');
   const fixture = Buffer.from(fixtureBase64, 'base64');
   assert.deepEqual([...fixture.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
