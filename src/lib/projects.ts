@@ -305,8 +305,7 @@ export const projects: readonly ProjectRecord[] = [
       constraints: ['ForgeKit is a methodology and documentation toolkit, not a runnable application or code generator.', 'It does not promise bug-free software; it provides practices for reducing avoidable mistakes and exposing uncertainty.', 'The documentation website is published to GitHub Pages at https://leenusdarnal.github.io/ForgeKit/ from the ForgeKit repository workflow.'],
       nextSteps: ['Continue validating the workflow across real owner projects and supported AI coding agents.', 'Keep templates, skills and quality gates aligned as the methodology evolves.']
     }
-  },,
-
+  },
   {
     number: '08',
     slug: 'pdf-utils',
