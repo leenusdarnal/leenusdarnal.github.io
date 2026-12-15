@@ -52,7 +52,7 @@ jobs:
           node --check scripts/privacy-runtime-audit-core.mjs
           node --test tests/privacy-runtime-audit.test.js
 
-      - name: Capture initial-load and PixelCutout manual-mode runtime evidence
+      - name: Capture initial-load and linked-app interaction runtime evidence
         env:
           PRIVACY_RUNTIME_AUDIT_DIR: artifacts/privacy-runtime-audit
         run: node scripts/audit-linked-app-runtime.mjs
