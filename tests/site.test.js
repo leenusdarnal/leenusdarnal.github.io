@@ -82,10 +82,25 @@ test('all configured live project destinations are represented in the generated 
     'https://react-metronome-dusky.vercel.app/',
     'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
-    'https://guitarlab.leenusdarnal.workers.dev/'
+    'https://guitarlab.leenusdarnal.workers.dev/',
+    'https://leenusdarnal.github.io/pdf-utils/'
   ]) {
     assert.ok(html.includes(url), 'Missing project URL: ' + url);
   }
+});
+
+test('PDF Utils is listed as an early-access local PDF workspace with explicit limitations', () => {
+  assert.match(projectsSource, /slug: 'pdf-utils'/);
+  assert.match(projectsSource, /type: 'PDF WORKSPACE · EARLY ACCESS'/);
+  assert.match(projectsSource, /https:\/\/leenusdarnal\.github\.io\/pdf-utils\//);
+  assert.match(projectsSource, /The live homepage explicitly labels Annotate as Planned/);
+  assert.match(projectsSource, /Secure redaction is not implemented/);
+  assert.match(projectsSource, /operation-level network traces during actual file processing remain pending/);
+  assert.match(projectActions, /project\.slug === 'pdf-utils' \? 'Open Workspace/);
+  assert.match(source, /project\.visual === 'pdfutils'/);
+  assert.match(projectDetailSource, /project\.slug === 'pdf-utils' \? 'Early-access workspace'/);
+  assert.ok(html.includes('PDF Utils'));
+  assert.ok(html.includes('https://leenusdarnal.github.io/pdf-utils/'));
 });
 
 test('ForgeKit homepage action points to its deployed documentation website', async () => {
@@ -248,7 +263,8 @@ test('each selected project has a prerendered case study page', async () => {
     ['pixelforge-studio', 'PixelForge Studio'],
     ['metronome', 'Metronome'],
     ['sikkim-government-salary-calculator', 'Sikkim Government Salary Calculator'],
-    ['pixelcutout', 'PixelCutout']
+    ['pixelcutout', 'PixelCutout'],
+    ['pdf-utils', 'PDF Utils']
   ];
 
   for (const [slug, name] of projects) {
@@ -266,7 +282,8 @@ test('sitemap includes every prerendered project case study', () => {
     'pixelforge-studio',
     'metronome',
     'sikkim-government-salary-calculator',
-    'pixelcutout'
+    'pixelcutout',
+    'pdf-utils'
   ]) {
     assert.ok(sitemap.includes(`https://leenusdarnal.github.io/projects/${slug}/`), 'Missing sitemap URL: ' + slug);
   }
@@ -277,7 +294,8 @@ test('homepage links each project to its case study', () => {
     'pixelforge-studio',
     'metronome',
     'sikkim-government-salary-calculator',
-    'pixelcutout'
+    'pixelcutout',
+    'pdf-utils'
   ]) {
     assert.ok(html.includes(`/projects/${slug}/`), 'Missing case study link: ' + slug);
   }
