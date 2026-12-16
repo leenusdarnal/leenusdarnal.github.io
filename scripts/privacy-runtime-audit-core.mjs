@@ -23,8 +23,8 @@ const SENSITIVE_PATH_SEGMENT_PATTERNS = [
   /^npm_[A-Za-z0-9]{20,}$/i,
   /^AKIA[0-9A-Z]{16}$/i,
   /^sk-[A-Za-z0-9_-]{20,}$/i,
-  /^eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/,
-  /^(?:bearer|basic)\\s+\\S+$/i,
+  /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/,
+  /^(?:bearer|basic)\s+\S+$/i,
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 ];
 
