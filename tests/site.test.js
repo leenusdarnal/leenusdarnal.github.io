@@ -88,7 +88,6 @@ test('homepage is framed as a personal project space, not a job-search portfolio
 test('all configured live project destinations are represented in the generated homepage', () => {
   for (const url of [
     'https://pixelforge-studio-pied.vercel.app/',
-    'https://react-metronome-dusky.vercel.app/',
     'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
     'https://guitarlab.leenusdarnal.workers.dev/',
@@ -139,7 +138,6 @@ test('ForgeKit homepage action points to its deployed documentation website', as
 test('daily uptime monitoring checks linked project demos independently from homepage availability', () => {
   for (const url of [
     'https://pixelforge-studio-pied.vercel.app/',
-    'https://react-metronome-dusky.vercel.app/',
     'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     'https://pixelcutout-three.vercel.app/',
     'https://guitarlab.leenusdarnal.workers.dev/',
@@ -295,8 +293,7 @@ test('each selected project has a prerendered case study page', async () => {
   const projects = [
     ['pixelforge-studio', 'PixelForge Studio'],
     ['meshspace', 'MeshSpace'],
-    ['metronome', 'Metronome'],
-    ['sikkim-government-salary-calculator', 'Sikkim Government Salary Calculator'],
+        ['sikkim-government-salary-calculator', 'Sikkim Government Salary Calculator'],
     ['pixelcutout', 'PixelCutout'],
     ['guitarlab', 'GuitarLab'],
     ['forgekit', 'ForgeKit'],
@@ -321,7 +318,6 @@ test('sitemap includes every prerendered project case study', () => {
   for (const slug of [
     'pixelforge-studio',
     'meshspace',
-    'metronome',
     'sikkim-government-salary-calculator',
     'pixelcutout',
     'guitarlab',
@@ -337,7 +333,6 @@ test('homepage links each project to its case study', () => {
   for (const slug of [
     'pixelforge-studio',
     'meshspace',
-    'metronome',
     'sikkim-government-salary-calculator',
     'pixelcutout',
     'guitarlab',
@@ -371,27 +366,12 @@ test('Pages deployment uses reproducible cached installs and only deploys main',
 });
 
 
-test('Metronome case study uses a same-origin screenshot captured from the live app', async () => {
-  const page = await readFile(new URL('projects/metronome/index.html', buildUrl), 'utf8');
-  assert.ok(projectsSource.includes("previewImage: '/images/metronome-preview.png'"));
-  const screenshot = await readFile(new URL('images/metronome-preview.png', buildUrl));
-  assert.ok(screenshot.length > 1000, 'self-hosted Metronome screenshot should be present in the generated site');
-  assert.equal(screenshot.readUInt32BE(16), 1440, 'Metronome preview should retain the 1440px capture width');
-  assert.equal(screenshot.readUInt32BE(20), 400, 'Metronome preview should retain the 400px capture height');
-  assert.ok(projectsSource.includes("previewSourceUrl: 'https://react-metronome-dusky.vercel.app/'"));
-  assert.ok(projectsSource.includes("previewSourceLabel: 'live application'"));
-  assert.ok(page.includes('src="/images/metronome-preview.png"'));
-  assert.match(page, /Authentic interface preview/);
-  assert.match(page, /alt="Screenshot of the Metronome web app interface, captured from its live application/);
-});
-
 test('all live project case studies use genuine, same-origin application previews', async () => {
   const previews = [
     ['pixelforge-studio', 'images/project-previews/pixelforge.jpg'],
     ['sikkim-government-salary-calculator', 'images/project-previews/salary-calculator.jpg'],
     ['pixelcutout', 'images/project-previews/pixelcutout.jpg'],
-    ['metronome', 'images/metronome-preview.png']
-  ];
+      ];
   for (const [slug, assetPath] of previews) {
     const page = await readFile(new URL(`projects/${slug}/index.html`, buildUrl), 'utf8');
     const image = await readFile(new URL(assetPath, buildUrl));
@@ -415,11 +395,9 @@ test('homepage uses live application screenshots and self-hosted brand assets', 
     '/images/project-previews/pixelforge.jpg',
     '/images/project-previews/salary-calculator.jpg',
     '/images/project-previews/pixelcutout.jpg',
-    '/images/metronome-preview.png',
     '/images/project-previews/optimized/pixelforge-studio-480.avif',
     '/images/project-previews/optimized/sikkim-government-salary-calculator-480.avif',
     '/images/project-previews/optimized/pixelcutout-480.avif',
-    '/images/project-previews/optimized/metronome-480.avif'
   ]) {
     assert.ok(html.includes(path), 'Missing same-origin preview: ' + path);
   }
@@ -449,8 +427,7 @@ test('all project preview images use responsive AVIF/WebP with authentic origina
 
   const pages = [
     ['pixelforge-studio', '/images/project-previews/pixelforge.jpg'],
-    ['metronome', '/images/metronome-preview.png'],
-    ['sikkim-government-salary-calculator', '/images/project-previews/salary-calculator.jpg'],
+        ['sikkim-government-salary-calculator', '/images/project-previews/salary-calculator.jpg'],
     ['pixelcutout', '/images/project-previews/pixelcutout.jpg']
   ];
   for (const [slug, fallback] of pages) {
@@ -462,7 +439,7 @@ test('all project preview images use responsive AVIF/WebP with authentic origina
 });
 
 test('responsive modern project image variants exist in the production build when required', { skip: process.env.REQUIRE_OPTIMIZED_PREVIEWS !== '1' }, async () => {
-  const slugs = ['pixelforge-studio', 'metronome', 'sikkim-government-salary-calculator', 'pixelcutout'];
+  const slugs = ['pixelforge-studio', 'sikkim-government-salary-calculator', 'pixelcutout'];
   for (const slug of slugs) {
     for (const width of [480, 768, 1200, 1440]) {
       for (const format of ['avif', 'webp']) {
@@ -474,7 +451,7 @@ test('responsive modern project image variants exist in the production build whe
 });
 
 test('case studies provide social preview metadata', async () => {
-  for (const slug of ['pixelforge-studio', 'metronome', 'sikkim-government-salary-calculator', 'pixelcutout']) {
+  for (const slug of ['pixelforge-studio', 'sikkim-government-salary-calculator', 'pixelcutout']) {
     const page = await readFile(new URL(`projects/${slug}/index.html`, buildUrl), 'utf8');
     assert.match(page, /property="og:image"/);
     assert.match(page, /name="twitter:card" content="summary_large_image"/);
@@ -485,7 +462,7 @@ test('case studies provide social preview metadata', async () => {
 test('accent buttons use theme-aware high-contrast foregrounds', async () => {
   assert.ok(!html.includes('text-[#10150d]'));
   assert.ok(html.includes('text-[var(--accent-contrast)]'));
-  for (const slug of ['pixelforge-studio', 'metronome', 'sikkim-government-salary-calculator', 'pixelcutout']) {
+  for (const slug of ['pixelforge-studio', 'sikkim-government-salary-calculator', 'pixelcutout']) {
     const page = await readFile(new URL(`projects/${slug}/index.html`, buildUrl), 'utf8');
     assert.ok(!page.includes('text-[#10150d]'));
   }
@@ -781,7 +758,7 @@ test('Runtime Inspector clearly qualifies browser hints and restricted transfer-
 test('projects are maintained in a dedicated typed catalogue, separate from page layout', () => {
   assert.ok(source.includes("import('../lib/PersonalSpaceConfigurator.svelte')"));
   assert.match(projectsSource, /export const projects: readonly ProjectRecord\[\] = \[/);
-  for (const slug of ['pixelforge-studio', 'metronome', 'sikkim-government-salary-calculator', 'pixelcutout']) {
+  for (const slug of ['pixelforge-studio', 'sikkim-government-salary-calculator', 'pixelcutout']) {
     assert.ok(projectsSource.includes(slug), 'Missing project data: ' + slug);
   }
   assert.doesNotMatch(source, /const projects = \[/);
@@ -819,7 +796,7 @@ test('homepage and case-study routes use the same single typed project catalogue
   assert.match(projectDetailSource, /personalSpaceConfig\.identity\.name/);
   assert.match(projectDetailSource, /personalSpaceConfig\.site\.projectSocialImage/);
   assert.match(projectsSource, /readonly ProjectRecord\[\] = \[/);
-  for (const slug of ['pixelforge-studio', 'metronome', 'sikkim-government-salary-calculator', 'pixelcutout']) {
+  for (const slug of ['pixelforge-studio', 'sikkim-government-salary-calculator', 'pixelcutout']) {
     assert.ok(projectsSource.includes(slug), 'Missing shared project record: ' + slug);
     assert.ok(projectsSource.includes('caseStudy:'), 'Missing case study content in shared catalogue');
   }
@@ -1024,7 +1001,7 @@ test('accessibility QA audits WCAG 2.2 A/AA and keyboard interactions on publish
   assert.ok(workflow.includes('Run WCAG 2.2 A/AA and keyboard accessibility checks'));
   assert.ok(workflow.includes('node scripts/check-accessibility.mjs'));
   assert.ok(workflow.includes('name: responsive-and-accessibility-qa'));
-  for (const slug of ['pixelforge-studio', 'metronome', 'sikkim-government-salary-calculator', 'pixelcutout']) {
+  for (const slug of ['pixelforge-studio', 'sikkim-government-salary-calculator', 'pixelcutout']) {
     assert.ok(runner.includes("'" + slug + "'"));
   }
   for (const tag of ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']) {
@@ -1123,7 +1100,6 @@ test('accessibility browser QA covers every published project case study', async
   for (const slug of [
     'pixelforge-studio',
     'meshspace',
-    'metronome',
     'sikkim-government-salary-calculator',
     'pixelcutout',
     'guitarlab',
@@ -1150,7 +1126,7 @@ test('CI performs dependency and generated internal-link audits', async () => {
 
 
 test('project case studies publish valid, conservative SoftwareApplication JSON-LD', async () => {
-  const slugs = ['pixelforge-studio', 'metronome', 'sikkim-government-salary-calculator', 'pixelcutout', 'guitarlab'];
+  const slugs = ['pixelforge-studio', 'sikkim-government-salary-calculator', 'pixelcutout', 'guitarlab'];
 
   for (const slug of slugs) {
     const page = await readFile(new URL(`projects/${slug}/index.html`, buildUrl), 'utf8');
@@ -1200,11 +1176,6 @@ test('project case-study FAQs render source-backed product, privacy and limitati
       questions: ['Is learner progress synced to the cloud?', 'Does GuitarLab listen through my microphone automatically?', 'Have all 152 lessons been musically reviewed?'],
       answer: 'browser-local IndexedDB'
     },
-    {
-      slug: 'metronome',
-      questions: ['What tempo range can I set?', 'Which time signatures are available?', 'Can I change tempo while playback is running?'],
-      answer: '30 to 240 BPM'
-    }
   ];
 
   for (const item of cases) {
@@ -1217,10 +1188,7 @@ test('project case-study FAQs render source-backed product, privacy and limitati
     assert.ok(page.toLowerCase().includes(item.answer.toLowerCase()), item.slug + ' missing source-backed answer.');
   }
 
-  const metronome = await readFile(new URL('projects/metronome/index.html', buildUrl), 'utf8');
-  assert.match(metronome, /80 BPM/);
-  assert.match(metronome, /3\/4/);
-});
+  });
 
 
 test('new project entries reflect their source repository scope and maturity', async () => {
@@ -1275,8 +1243,7 @@ test('featured projects are ordered by latest verified repository commit', () =>
     'PDF Utils',
     'GuitarLab',
     'Sikkim Government Salary Calculator',
-    'Metronome'
-  ];
+    ];
   const projectSection = html.slice(html.indexOf('id="work"'));
   const positions = orderedNames.map((name) => projectSection.indexOf(name));
   assert.ok(positions.every((position) => position >= 0), 'Every ordered project must render');
@@ -1292,9 +1259,9 @@ test('featured projects are ordered by latest verified repository commit', () =>
 
 test('project catalogue records lifecycle, dated verification and latest source activity', () => {
   const records = [...projectsSource.matchAll(/lifecycle: '(live-app|early-access|research-preview|guide)',\s+lastVerifiedAt: (null|'\d{4}-\d{2}-\d{2}'),\s+verificationNote: '([^']+)',\s+updates: \[\{ date: '(\d{4}-\d{2}-\d{2})', summary: '([^']+)', url: '(https:\/\/github\.com\/[^']+\/commit\/[a-f0-9]+)' \}\],\s+slug: '([^']+)'/g)];
-  assert.equal(records.length, 9, 'Every curated project must have complete lifecycle metadata and a latest source event');
+  assert.equal(records.length, 8, 'Every curated project must have complete lifecycle metadata and a latest source event');
   const slugs = records.map(([, , , , , , , slug]) => slug);
-  assert.equal(new Set(slugs).size, 9, 'Project slugs must remain unique');
+  assert.equal(new Set(slugs).size, 8, 'Project slugs must remain unique');
   assert.ok(records.some(([, lifecycle]) => lifecycle === 'early-access'));
   assert.ok(records.some(([, lifecycle]) => lifecycle === 'research-preview'));
   assert.ok(records.some(([, lifecycle]) => lifecycle === 'guide'));

@@ -45,7 +45,6 @@ The workflow list showed these runs on `main` at the baseline commit above. Rech
 The current tree contains:
 
 - SvelteKit homepage and project case-study routes.
-- Four featured projects: PixelForge Studio, React Metronome, Sikkim Government Salary Calculator and PixelCutout.
 - Filter-free project discovery, hybrid hero/visitor paths, developer diagnostics, command palette and theme switcher.
 - Personal Space configurator and guarded configuration-publishing workflow.
 - Authentic project previews, local icons/fonts, social preview assets, sitemap, robots file, RSS feed and custom 404.
@@ -160,12 +159,9 @@ The PixelCutout case study was corrected to match the current app README and Pro
 
 ## Case-study FAQ implementation — 23 November 2026
 
-Added source-backed native disclosure FAQs for PixelForge Studio, PixelCutout, the Salary Calculator and Metronome. The shared project catalogue owns each question and answer; the case-study route renders them as semantic `details/summary` disclosures with visible focus treatment. The regression test checks the prerendered case-study HTML and deliberately verifies that no unsupported FAQ is emitted for Metronome.
 
 
-## Metronome FAQ source review — 23 November 2026
 
-The Metronome README did not contain enough text for FAQs, so the source components were reviewed directly. The new answers are grounded in `src/Metronome.tsx`, `src/components/Slider.tsx`, `src/components/Tempo.tsx`, `src/components/PlayButton.tsx` and `src/App.tsx`: 30–240 BPM, default 80 BPM, 1/4–4/4 beat options, interval updates while playing and localStorage-backed dark-mode preference. The regression test now asserts the corresponding prerendered page output.
 
 
 ## Lighthouse accessibility follow-up — 23 November 2026
@@ -216,7 +212,6 @@ The active blueprint supersedes the sequencing in older homepage roadmaps while 
 
 - The push-triggered SvelteKit verification and GitHub Pages deployment both succeeded for the inspected commit.
 - The post-deployment Lighthouse workflow completed successfully.
-- The catalogue currently contains five project records: PixelForge Studio, Metronome, Sikkim Government Salary Calculator, PixelCutout and GuitarLab.
 - The current homepage also keeps source/architecture experiments separate from the five project records.
 
 ### Open failures and exact evidence
@@ -262,7 +257,6 @@ ForgeKit is included in the homepage catalogue as a documentation/engineering gu
 - [PR #106](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/106) subsequently merged the reviewed GitHub Actions setup-node pin update in commit `e7d52f57a18b04eb97d3eefb3c3f6b0b92b49a95`.
 - The GitHub Pages deployment [run #49364775181](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49364775181) and site verification [run #49364775274](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49364775274) passed for that main commit.
 
-The six-project catalogue on that main commit contains PixelForge Studio, Metronome, Sikkim Government Salary Calculator, PixelCutout, GuitarLab and ForgeKit. MeshSpace is the next Phase 1 addition under [PR #109](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/109); it is not part of the production homepage until that PR is merged and the resulting Pages deployment is verified.
 
 ## Current continuation checkpoint — 15 December 2026
 
@@ -279,7 +273,6 @@ The homepage entry documents GLB/GLTF, OBJ and STL support and the repository-li
 
 ### PR #109 implementation and verification
 
-- Adds MeshSpace as catalogue project 02, moves the three hero shortcuts to PixelForge Studio, MeshSpace and Metronome, and adds a dedicated 3D-viewer card treatment, “Open Viewer” action and automatically prerendered project-notes route.
 - Updates the README project inventory and replaces stale November update cards with four items from merged PR #108.
 - Adds regression coverage for the MeshSpace link, documented limits, viewer action and seven project quick-start records.
 - The first verification run [#49365338011](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49365338011) exposed a stale homepage test that still expected the November update dates. The test was corrected to assert the current 15 December items.
@@ -356,7 +349,6 @@ Implemented in this branch:
 - Expanded the shared project record with controlled lifecycle, commit snapshot date, nullable last-verification date, verification-scope note and latest source update.
 - Classified all nine curated records as live app, early access, research preview or guide.
 - Queried each linked repository's default-branch latest commit and recorded its UTC timestamp, message and direct commit URL. Snapshot checked 15 December 2026; this is not live visitor-time sorting.
-- Recorded verification dates only for destinations inspected on 14–15 December. PixelForge Studio, Metronome, PixelCutout and GuitarLab remain explicitly “Not yet verified” in this catalogue snapshot.
 - Added lifecycle, repository activity and verification details plus latest source update to each prerendered project detail page.
 - Added `docs/PROJECT-CATALOGUE-STANDARD.md` and a README link. It defines the metadata contract, lifecycle states, verification rules, source-update history and repeatable catalogue review.
 - Added regression coverage for all nine records, lifecycle categories, unique slugs, update commit links and project detail metadata.
@@ -377,7 +369,6 @@ Implemented in this branch:
 - Post-merge main verification: [run #49507123172](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49507123172) — passed.
 - GitHub Pages build/deploy: [run #49507123300](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49507123300) — build, generated-site checks, artifact upload and deployment all passed.
 - Production homepage and all nine project detail routes were opened in a browser after deployment. The pages displayed the expected lifecycle, commit snapshot, verification scope and latest source update fields. The nine routes are represented in the homepage sitemap.
-- Production homepage ordering remains MeshSpace, ForgeKit, Gazette Desk, PDF Utils, GuitarLab, Salary Calculator, PixelCutout, PixelForge Studio and Metronome.
 
 **Evidence boundary:** This production pass verifies the homepage catalogue and detail-page presentation. It does not close linked-app runtime privacy reviews, salary formula verification, human/physical-device accessibility checks, PDF processing fidelity, or Gazette Desk archive/operational gates. The catalogue continues to show these limitations rather than implying they passed.
 
@@ -413,12 +404,9 @@ Initial audit reconciled the November UX findings against current source and pro
 
 **Current implementation slice:** improve the mobile navigation disclosure's keyboard and selection lifecycle. Selecting an in-page or external navigation link closes the disclosure. Escape closes it and returns focus to the Menu trigger. A source regression test protects both behaviours.
 
-**Historical status note:** Phase 4 was still open when this implementation slice was first recorded. Its mobile-navigation lifecycle work and the authentic Metronome 1440×400 preview composition have since landed on `main`. The 15 December 2026 production checkpoint below supersedes this earlier status. Physical-device and manual screen-reader checks remain separate Phase 5 evidence gates.
 
 
-### Phase 4 visual refinement — Metronome preview composition — 15 December 2026
 
-A live capture review found that the authentic Metronome screenshot was taken at 1440×900 even though the real heading and controls occupy only the upper third of the viewport. The merged Phase 4 slice changes this capture target to 1440×400, keeps the other project screenshots at their existing viewport, updates the catalogue's intrinsic image dimensions, and adds regression assertions. No application UI is fabricated or modified. The post-deployment capture workflow completed successfully in run [#49562982550](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49562982550); because individual capture failures preserve last-known-good images without failing the job, inspect the workflow summary before asserting that a particular external screenshot was refreshed. Manual device and screen-reader review remain separate Phase 5 evidence gates.
 
 
 ## Resume checkpoint — 15 December 2026 (Phase 6)
@@ -436,7 +424,6 @@ A live capture review found that the authentic Metronome screenshot was taken at
 | 1 — curated project catalogue | Complete | Nine curated project records and dedicated prerendered detail routes are published. |
 | 2 — project intelligence | Complete | Lifecycle, default-branch commit snapshots, verification dates and source-update links are published. |
 | 3 — engineering transparency | Complete | Architecture, operations, privacy boundaries, ADRs and handover documentation are present. |
-| 4 — visual and interaction refinement | Complete | Mobile navigation lifecycle and authentic Metronome 1440×400 preview composition are merged; responsive image delivery remains in place. |
 | 5 — quality and evidence | Partially complete | Latest build/deploy, Lighthouse, preview capture, responsive browser QA and automated accessibility checks passed. Manual device/screen-reader checks and domain-specific independent reviews remain open. |
 | 6 — release maintenance and handover | In progress | This checkpoint records the latest deployed preview assets and automated QA evidence; human acceptance gates remain explicit. |
 
@@ -459,7 +446,6 @@ The browser QA artifact was inspected, not inferred solely from the green workfl
 
 - Five configured profiles ran: 360×800, 390×844, 768×1024, 1024×900 and 1440×1000.
 - Each profile returned HTTP 200, displayed all nine project cards, reported no horizontal overflow, no uncaught browser errors, successful navigation and theme persistence, and same-origin image/resource loading.
-- PixelForge's mobile case-study route returned HTTP 200 with no reported horizontal overflow or browser errors. The Metronome preview image loaded from the site's optimized asset path.
 - Axe-core 4.14.0 scanned 13 homepage/case-study states against WCAG 2.2 A/AA-related rules: 0 violations, 300 passed rules and 27 incomplete checks. Incomplete checks include items requiring human judgement, including contrast and link distinction; they are not recorded as passes.
 - Automated keyboard checks passed for skip-link order/activation, visible focus, theme activation/persistence, developer-tools activation, command-palette opening/arrow navigation and Escape focus restoration.
 
@@ -477,7 +463,6 @@ A read-only production check on 15 December 2026 confirmed that the homepage, al
 2. **Salary Calculator independent review:** obtain a second reviewer sign-off for the 2018 Gazette Part A matrix transcription and confirm employee applicability/current rule interpretation against signed orders. Existing fixtures cover 794 cells (549 cross-checked against State Bank of Sikkim Annexure-I; 245 manually transcribed Gazette-only values), but fixture coverage is not independent sign-off.
 3. **PixelCutout representative-image quality:** test representative, non-sensitive images across portraits, pets, products, fine edges and complex backgrounds; record quality limitations. Do not imply a successful synthetic runtime test proves general model quality.
 4. **PDF Utils file-operation fidelity:** use representative non-sensitive fixtures, exercise real operations, inspect exported files in independent PDF readers and capture operation-level network traces. Keep the release checklist and Annotate/secure-redaction limitations visible.
-5. **Other linked-app interaction coverage:** complete a current interaction-level Metronome and GuitarLab check. Their homepage destinations loading is not sufficient to mark the product journeys verified.
 
 ### Phase 6 maintenance checklist
 
@@ -545,7 +530,6 @@ The responsive QA, Lighthouse and preview-capture workflows were rerun against t
 
 ### Fresh responsive and accessibility evidence
 
-The responsive artifact was generated on 15 December 2026 at 17:46 UTC. All five profiles (360×800, 390×844, 768×1024, 1024×900 and 1440×1000) returned HTTP 200, displayed all nine project cards, reported no horizontal overflow or detected offenders, passed navigation and theme-persistence checks, loaded same-origin image/resources, and recorded no browser errors. The PixelForge mobile case-study route returned HTTP 200 without overflow or browser errors; the Metronome preview image loaded from the optimized same-origin asset path.
 
 Axe-core 4.14.0 scanned 13 states (homepage dark/light, developer tools open, command palette open and all nine case studies) against WCAG 2.2 A/AA-related rules: **0 violations, 300 passed rules, 27 incomplete checks**. The incomplete checks are not passes and still require human review. Automated keyboard checks completed successfully in the workflow. This is automated evidence, not accessibility certification or a substitute for physical-device and screen-reader testing.
 
@@ -565,7 +549,6 @@ These are one dated Lighthouse lab run, not field Core Web Vitals or a continuou
 
 - The responsive overflow regression is closed at the five tested viewport widths, including the previously failing 768px tablet profile.
 - The Chromium workflow setup issue is resolved for both preview capture and responsive QA; their bounded install steps completed in the fresh runs.
-- Phase 5 remains **partially complete**. Real-device Android/iOS and manual screen-reader review, plus the Salary Calculator, PixelCutout and PDF Utils independent/domain-specific evidence gates remain open. The bounded Metronome, GuitarLab and PixelForge interaction notes do not certify full application quality or compatibility.
 - Phase 6 remains in progress. Continue to keep project commit timestamps as dated snapshots, not live visitor-time sorting.
 - GitHub Pages remains the only production target. Do not introduce a secondary hosting provider.
 
@@ -608,7 +591,6 @@ Phase 6 does not close product validation. Keep these explicit:
 2. Independent second review of the Salary Calculator's 794-cell pay matrix, Gazette source mapping, rule effective dates and employee applicability.
 3. Representative PixelCutout quality review for portraits, pets, products, fine edges and complex backgrounds.
 4. PDF Utils real-file operation fidelity, independent PDF-reader output checks and operation-level network traces; secure redaction is not implemented.
-5. Broader browser/device interaction checks for Metronome and GuitarLab beyond bounded smoke coverage.
 6. Gazette Desk archive completeness, backup, security and accessibility review.
 
 ### Resume / maintenance protocol

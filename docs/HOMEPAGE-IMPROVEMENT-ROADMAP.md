@@ -23,7 +23,6 @@ This file records homepage-specific decisions. Cross-repository implementation i
 - Publish only privacy claims tied to a tested commit and dated evidence.
 
 ### P1 — visitor experience
-- [x] Keep the authentic Metronome screenshot in the homepage repository rather than requesting it from a third-party raw-image host.
 - [x] Capture authentic screenshots for PixelForge, PixelCutout and Salary Calculator. PR [#77](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/77) integrated the real Playwright captures as same-origin JPEG assets in the homepage cards and case studies; the post-deployment workflow refreshes them.
 - [x] Improve each project card's what-it-does / who-it-helps / first-action hierarchy with shared, catalogue-driven audience and first-step guidance.
 - Keep technical diagnostics collapsed and clearly labelled for developers.
@@ -61,7 +60,6 @@ Accessibility automation was added in PR #66. The first live run surfaced a repe
 
 - [x] Enforce a 12px minimum for small utility and technical labels across all five responsive viewport profiles (360, 390, 768, 1024 and 1440 CSS px); add a Playwright assertion.
 - [x] Add a dated What's New section linking to the underlying changes and CI history.
-- [x] Move the authentic Metronome preview into the site's own static assets, update the homepage to use it, and self-host the authentic PixelForge and PixelCutout app icons.
 - [x] Add a deployed Playwright guard that fails if homepage images or initial resource loads use a cross-origin origin.
 - [~] Perform a targeted source-pattern scan of key application modules for network APIs and browser storage; findings and scope are recorded in PROJECT-PRIVACY-REVIEW.md. This is not a complete dependency or deployed-network audit.
 - [x] Capture authentic PixelForge, PixelCutout and Salary Calculator interfaces with Playwright, commit compressed screenshots as same-origin assets, and integrate them into homepage cards and case studies. A post-deployment GitHub Actions job refreshes the captures.
@@ -74,8 +72,6 @@ Accessibility automation was added in PR #66. The first live run surfaced a repe
 The final homepage release is deployed at commit `dea5bb2ebd912600800a0479fa39d4db49ebf78b`.
 
 - PR [#72](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/72) fixed the tablet text-size defect and established the 12px floor for utility/technical labels. The follow-up extended that floor to every viewport profile after the 1024px desktop profile exposed the same small labels.
-- PR [#73](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/73) self-hosted the two authentic project icons, switched the homepage to the already-local Metronome screenshot, and added same-origin resource regression coverage.
-- [Responsive browser and accessibility QA](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/42974411330) passed at 360×800, 390×844, 768×1024, 1024×900 and 1440×1000. Navigation, project links, theme switching/persistence, overflow, PixelForge case-study behaviour and the Metronome local preview passed. The new initial-resource/image origin check also passed.
 - The same run passed eight axe-core 4.14.0 WCAG A/AA scans with zero violations and all nine keyboard checks. Axe incomplete checks still require manual review; automated scans are not a screen-reader certification.
 - [Lighthouse quality audit](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/42974411418) passed with 100/100 in Performance, Accessibility, Best Practices and SEO.
 - [Static build, generated-site checks and smoke tests](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/42974325867) passed.
@@ -96,7 +92,6 @@ These are automated Chromium/Playwright and Lighthouse results for the homepage 
 
 PR [#76](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/76) added a Playwright capture workflow, merged after all repository verification checks passed. The workflow runs after a successful GitHub Pages deployment and can also be run manually. It captures the real production interfaces for PixelForge Studio, PixelCutout and the Sikkim Government Salary Calculator in isolated Chromium contexts at 1440×900, checks the expected interface content and HTTP response, then commits compressed JPEGs to `static/images/project-previews/`.
 
-The first production capture completed successfully in [workflow run #42981740301](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/42981740301). The resulting files are approximately 103.5 KB (PixelForge), 73.8 KB (PixelCutout) and 78.1 KB (Salary Calculator). PR [#77](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/77) integrates the captured assets into the homepage cards and all four case-study pages, including the existing Metronome preview.
 
 Screenshot captures are visual evidence of the initial interface only. They do not imply successful interaction testing, certify privacy/network behaviour, or replace physical-device and manual assistive-technology checks.
 
@@ -133,7 +128,6 @@ The homepage is deployed from `main` commit `56096739972e56f81b8eb3e12b5c61791f6
 - [Lighthouse audit #42990517096](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/42990517096): Performance 100, Accessibility 100, Best Practices 100 and SEO 100. FCP 1.3 s, LCP 1.3 s, TBT 30 ms and CLS 0.
 - [Live preview capture #42990517127](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/42990517127): PixelForge, PixelCutout and Salary Calculator interfaces returned HTTP 200 and the generated previews were unchanged after capture.
 
-A separate live content check successfully extracted both the application pages and project-detail pages for PixelForge Studio, Metronome, the Salary Calculator and PixelCutout. The 11 November note in this log incorrectly stated that PixelCutout's current release supported sequential batch processing for up to 20 images and ZIP export. That claim is withdrawn: the current PixelCutout README and Project Tracker v1.4 (updated 22 November 2026) define a one-image-at-a-time product and explicitly place batch queues and ZIP export out of scope; crop tools are also outside the current release. The homepage case study and card are corrected on 23 November to match that current product scope. Regression tests prevent the unsupported batch, ZIP and crop claims from returning.
 
 The automated QA results do not substitute for physical Android/iOS testing, manual screen-reader review or clean-profile network/storage inspection across the linked applications. Those remain explicitly unverified evidence gates rather than homepage implementation blockers.
 
@@ -148,12 +142,9 @@ No open PRs were returned by the repository query at this checkpoint. PRs #74 an
 
 ## Source-backed case-study FAQs — 23 November 2026
 
-Added native, keyboard-operable disclosure FAQs to the PixelForge Studio, PixelCutout and Sikkim Government Salary Calculator case studies. Questions and answers are maintained in the shared project catalogue so content stays alongside each project's source, constraints and privacy note. Answers cover documented local autosave/recovery and file-size guardrails, PixelCutout's one-image and AI-download behaviour, and the Salary Calculator's estimate-only status and unautomated rule-dependent cases. Metronome FAQs were added in a follow-up after inspecting its actual React components (`src/Metronome.tsx`, `Slider.tsx`, `Tempo.tsx` and `PlayButton.tsx`), which verify its 30–240 BPM range, 80 BPM default, 1/4–4/4 meter options and localStorage-backed theme choice. Regression tests inspect the built HTML for the expected questions and source-backed answers.
 
 
-### Metronome FAQ source review — 23 November 2026
 
-The initial FAQ pass omitted Metronome because its README contains only a screenshot. A subsequent review of the live source repository confirmed concrete behaviours in `src/Metronome.tsx`, `src/components/Slider.tsx`, `src/components/Tempo.tsx`, `src/components/PlayButton.tsx` and `src/App.tsx`. The case study now answers the documented tempo range (30–240 BPM), default tempo (80 BPM), available beat choices (1/4 through 4/4, default 3/4), tempo changes during playback and browser-local dark-mode preference. These are implementation facts, not broader compatibility or audio-performance guarantees.
 
 
 ## Lighthouse accessible-name remediation — 23 November 2026
@@ -170,7 +161,6 @@ The optimizer report from GitHub Actions run [#45132643426](https://github.com/l
 | Project | Original | AVIF | Reduction |
 | --- | ---: | ---: | ---: |
 | PixelForge Studio | 103,501 B | 33,017 B | 68.1% |
-| Metronome | 19,704 B | 4,706 B | 76.1% |
 | Salary Calculator | 78,113 B | 23,927 B | 69.4% |
 | PixelCutout | 72,584 B | 28,122 B | 61.3% |
 | **Combined** | **273,902 B** | **89,772 B** | **67.2%** |
@@ -205,7 +195,6 @@ Added schema.org `SoftwareApplication` JSON-LD to the four prerendered case-stud
 
 **Acceptance:** The homepage has one documented and verified production path; release and post-deploy quality workflows are reproducible; daily monitoring checks both the core site and the published routes/assets without conflating external outages; authentic previews are refreshable; and a dated handoff lets the next maintainer resume without guessing.
 
-**Still open outside Phase 6:** Phase 5 human and domain-specific evidence gates remain open, including physical-device/screen-reader review, independent Salary Calculator rule review, representative PixelCutout quality, PDF Utils real-file fidelity and broader Metronome/GuitarLab interaction checks. Phase 6 completion does not close those product-quality gates.
 
 
 ### Phase 6 release verification — 15 December 2026

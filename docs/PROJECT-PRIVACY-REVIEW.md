@@ -25,7 +25,6 @@ The implementation branch for the current review removes the RepoMetadata compon
 A live extraction after the final deployment showed the three homepage project visuals served from the personal site's own origin:
 
 - `/images/project-icons/pixelforge-icon.svg`
-- `/images/metronome-preview.png`
 - `/images/project-icons/pixelcutout-icon.svg`
 
 PR [#73](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/73) replaced the prior Vercel-hosted app-icon URLs and raw GitHub screenshot URL with these same-origin static assets. The deployed [responsive browser QA run](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/42974411330) now inspects image origins and Resource Timing entries in a fresh browser context at all five viewport profiles and passed without a cross-origin homepage resource.

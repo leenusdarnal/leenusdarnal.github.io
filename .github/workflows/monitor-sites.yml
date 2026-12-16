@@ -69,7 +69,6 @@ jobs:
             "/projects/pdf-utils/"
             "/projects/guitarlab/"
             "/projects/sikkim-government-salary-calculator/"
-            "/projects/metronome/"
             "/sitemap.xml"
             "/robots.txt"
             "/feed.xml"
@@ -148,7 +147,6 @@ jobs:
           checked_at="$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
           urls=(
             "https://pixelforge-studio-pied.vercel.app/"
-            "https://react-metronome-dusky.vercel.app/"
             "https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/"
             "https://pixelcutout-three.vercel.app/"
             "https://guitarlab.leenusdarnal.workers.dev/"

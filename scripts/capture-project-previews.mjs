@@ -27,15 +27,6 @@ const targets = [
     colorScheme: 'light'
   },
   {
-    name: 'Metronome',
-    file: 'metronome-preview.png',
-    outputDirectory: 'static/images',
-    url: 'https://react-metronome-dusky.vercel.app/',
-    expectedText: 'Metronome',
-    viewport: { width: 1440, height: 400 },
-    colorScheme: 'light'
-  },
-  {
     name: 'MeshSpace',
     file: 'meshspace.jpg',
     url: 'https://leenusdarnal.github.io/MeshSpace/',

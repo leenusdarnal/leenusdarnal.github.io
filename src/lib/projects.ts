@@ -6,7 +6,7 @@
  */
 export type ProjectCategory = 'client-compute' | 'full-stack' | 'svelte' | 'react';
 export type ProjectLifecycle = 'live-app' | 'early-access' | 'research-preview' | 'guide';
-export type ProjectVisual = 'pixel' | 'meshspace' | 'metro' | 'salary' | 'cutout' | 'guitar' | 'forgekit' | 'pdfutils' | 'gazette';
+export type ProjectVisual = 'pixel' | 'meshspace' | 'salary' | 'cutout' | 'guitar' | 'forgekit' | 'pdfutils' | 'gazette';
 
 export interface ProjectRecord {
   number: string;
@@ -145,48 +145,6 @@ const projectRecords: readonly ProjectRecord[] = [
   },
   {
     number: '00',
-    lastCommitAt: '2026-11-11T02:38:46Z',
-    lastCommitCheckedAt: '2026-12-15',
-    lifecycle: 'live-app',
-    lastVerifiedAt: '2026-12-15',
-    verificationNote: 'Read-only browser interaction check on 2026-12-15 verified 80 BPM, 1/4–4/4 meter options and Play → Stop → Play state changes. No preferences were changed or persisted.',
-    updates: [{ date: '2026-11-11', summary: 'chore: stagger and group dependency updates (#14)', url: 'https://github.com/leenusdarnal/react-metronome/commit/3e49b16937e5c5261dd29d08bc7ab9924ff086de' }],
-    slug: 'metronome',
-    categories: ['react'],
-    name: 'Metronome',
-    type: 'MUSIC PRACTICE · WEB APP',
-    description: 'Keep a steady practice tempo with simple playback controls, adjustable BPM and selectable time signatures.',
-    audience: 'Musicians and learners who want a quick, focused practice tempo.',
-    firstAction: 'Set the BPM, choose a time signature and press Play.',
-    stack: ['React', 'TypeScript', 'Vite'],
-    features: ['Tempo control', 'Playback controls', 'Selectable time signatures'],
-    live: 'https://react-metronome-dusky.vercel.app/',
-    source: 'https://github.com/leenusdarnal/react-metronome',
-    visual: 'metro',
-    caseStudy: {
-      category: 'Music practice · Web app',
-      summary: 'A focused practice metronome with tempo and time-signature controls.',
-      description: 'A lightweight browser tool for keeping a steady practice tempo. The interface focuses on quick tempo adjustment, playback and selecting a time signature without unnecessary setup.',
-      role: 'Independent project',
-      highlights: ['Tempo control', 'Playback controls', 'Selectable time signatures'],
-      approach: ['The interface centres the practice loop on tempo, playback and time-signature selection.', 'The implementation uses React, TypeScript and Vite.'],
-      constraints: ['The portfolio describes the visible product scope and does not claim unverified advanced practice features.'],
-      faqs: [
-        { question: 'What tempo range can I set?', answer: 'The tempo slider ranges from 30 to 240 BPM. The metronome starts at 80 BPM.' },
-        { question: 'Which time signatures are available?', answer: 'You can choose 1/4, 2/4, 3/4 or 4/4. The default selection is 3/4.' },
-        { question: 'Can I change tempo while playback is running?', answer: 'Yes. Changing BPM or the selected beat count updates the playback interval while the metronome is running.' },
-        { question: 'Is my dark-mode preference remembered?', answer: 'The app stores the dark-mode choice in this browser’s localStorage and reads it when the app loads.' }
-      ],
-      previewImage: '/images/metronome-preview.png',
-      previewAlt: 'Screenshot of the Metronome web app interface, captured from its live application.',
-      previewSourceUrl: 'https://react-metronome-dusky.vercel.app/',
-      previewSourceLabel: 'live application',
-      previewWidth: 1440,
-      previewHeight: 400
-    }
-  },
-  {
-    number: '00',
     lastCommitAt: '2026-11-28T13:44:17Z',
     lastCommitCheckedAt: '2026-12-15',
     lifecycle: 'live-app',
@@ -289,16 +247,16 @@ const projectRecords: readonly ProjectRecord[] = [
     audience: 'Guitar learners who want a structured learning path and a private practice history on their own device.',
     firstAction: 'Create a local learner profile, choose a lesson from the curriculum and start a guided practice session.',
     stack: ['SvelteKit', 'Svelte 5', 'TypeScript', 'Tailwind CSS 4', 'Cloudflare Workers', 'Drizzle / D1'],
-    features: ['152 versioned lesson records', 'Local lesson progress and practice history', 'Fretboard, chord, tuner, metronome and ear-training tools'],
+    features: ['152 versioned lesson records', 'Local lesson progress and practice history', 'Fretboard, chord, tuner and ear-training tools'],
     live: 'https://guitarlab.leenusdarnal.workers.dev/',
     source: 'https://github.com/leenusdarnal/guitarlab',
     visual: 'guitar',
     caseStudy: {
       category: 'Education · Guitar learning and practice',
       summary: 'A local-first guitar-learning workspace combining a structured curriculum, guided lessons, practice planning and interactive music tools.',
-      description: 'GuitarLab brings a structured guitar curriculum and day-to-day practice into one mobile-friendly workspace. Learners can work through lessons, resume checkpoints, record practice sessions, review progress and use a fretboard explorer, chord tools, metronome, tuner and ear training. Learner profiles and practice history are designed to stay in browser-local storage rather than being synced to a cloud learner-data store.',
+      description: 'GuitarLab brings a structured guitar curriculum and day-to-day practice into one mobile-friendly workspace. Learners can work through lessons, resume checkpoints, record practice sessions, review progress and use a fretboard explorer, chord tools, tuner and ear training. Learner profiles and practice history are designed to stay in browser-local storage rather than being synced to a cloud learner-data store.',
       role: 'Independent project',
-      highlights: ['152 lesson records across a two-year core curriculum and optional specialisations', 'Local learner profiles, lesson checkpoints, completion and practice history', 'Practice planner, fretboard explorer, chord tools, metronome, tuner and ear training', 'Responsive offline app shell with export, restore and reset workflows'],
+      highlights: ['152 lesson records across a two-year core curriculum and optional specialisations', 'Local learner profiles, lesson checkpoints, completion and practice history', 'Practice planner, fretboard explorer, chord tools, tuner and ear training', 'Responsive offline app shell with export, restore and reset workflows'],
       approach: [
         'SvelteKit, Svelte 5, TypeScript and Tailwind CSS 4 provide the application structure; the app is deployed to a Cloudflare Workers runtime.',
         'The versioned curriculum contains 152 lesson records: 52 weeks in Year 1, 52 weeks in Year 2 and four optional 12-week Year 3+ specialisations.',

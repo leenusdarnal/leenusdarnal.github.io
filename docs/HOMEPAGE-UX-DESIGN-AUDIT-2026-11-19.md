@@ -9,7 +9,6 @@
 
 The homepage is a strong hybrid personal project space: practical tools are discoverable for general visitors, while project notes and source links serve developers. The slate-and-emerald visual system, project-card structure, personal introduction and privacy explanations are coherent.
 
-No critical homepage blocker was identified in the inspected journeys. The highest-value follow-ups are correcting a stale uptime-monitor target and refreshing the Metronome project preview. Smaller improvements concern mobile navigation readability, section numbering and the affordance of the hero topic pills.
 
 ## Findings
 
@@ -22,7 +21,6 @@ The scheduled **Check live sites** workflow failed on 17 and 18 November 2026. T
 - `https://leenusdarnal.github.io/` — HTTP 200
 - `https://leenusdarnal.vercel.app/` — HTTP 404
 - PixelForge Studio — HTTP 200
-- Metronome — HTTP 200
 - Sikkim Government Salary Calculator — HTTP 200
 - PixelCutout — HTTP 200
 
@@ -30,11 +28,8 @@ The failure is caused by the stale `leenusdarnal.vercel.app` target, not by the 
 
 Evidence: [18 November 2026 monitoring run](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/44284180923).
 
-### 2. Metronome preview needs a refresh — Medium
 
-The Metronome project card uses a source-repository screenshot. Its lower resolution and older visual presentation are less consistent with the other featured project previews. The current source attribution is honest and should be retained until a genuine replacement is available.
 
-Recommendation: capture a fresh, authentic screenshot from the live Metronome application at a consistent desktop aspect ratio, and verify a mobile crop before replacing the asset. Do not fabricate a UI screenshot.
 
 ### 3. Mobile navigation text is small — Low
 
@@ -108,7 +103,6 @@ Desktop and mobile full-page captures, plus a PixelForge case-study capture, wer
 ## Recommended action order
 
 1. Correct the stale uptime-monitor URL and rerun the workflow.
-2. Capture and verify a genuine, current Metronome screenshot.
 3. Improve mobile navigation text readability without reducing touch-target size.
 4. Standardise or remove section numbering.
 5. Clarify the hero topic pills' non-interactive or interactive nature.

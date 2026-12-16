@@ -53,7 +53,6 @@ The primary navigation uses `text-xs` at the narrow viewport while preserving 44
 
 The homepage explicitly says clean-profile network and storage checks across linked apps are pending. Case-study copy also describes local processing and model downloads with careful qualifications. This is appropriately transparent, but it leaves an important trust claim unverified.
 
-**Action:** run clean-profile network/storage audits on PixelForge, Metronome, Salary Calculator and PixelCutout. Record first-load vs repeat-load requests, external hosts, image/file upload requests, browser storage keys and persistence behavior. Distinguish app-owned storage from third-party telemetry and model/CDN downloads. Publish concise per-app findings and date them.
 
 ### P2 — Keep the “Recent improvements” section current
 
@@ -87,7 +86,6 @@ The current hero communicates the maker identity and practical-tools promise cle
 
 - Live homepage and metadata: https://leenusdarnal.github.io/
 - PixelForge case study: https://leenusdarnal.github.io/projects/pixelforge-studio/
-- Metronome case study: https://leenusdarnal.github.io/projects/metronome/
 - Salary Calculator case study: https://leenusdarnal.github.io/projects/sikkim-government-salary-calculator/
 - PixelCutout case study: https://leenusdarnal.github.io/projects/pixelcutout/
 - Lighthouse run: https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/44458380115
