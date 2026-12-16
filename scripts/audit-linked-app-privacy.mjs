@@ -74,7 +74,7 @@ export const DEFAULT_TARGETS = [
   },
   {
     name: 'Sikkim Government Salary Calculator',
-    repository: 'leenusdarnal/SIKKIM-GOVERNMENT-SALARY-CALCULATOR',
+    repository: 'leenusdarnal/sikkim-govt-salary-calculator-',
     path: 'audit-targets/salary-calculator'
   }
 ];
