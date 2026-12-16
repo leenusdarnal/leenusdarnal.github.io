@@ -30,10 +30,11 @@ jobs:
       contents: write
       actions: write
     steps:
-      - name: Check out the homepage repository
+      - name: Check out the homepage repository without persisting credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
@@ -62,6 +63,8 @@ jobs:
 
       - name: Commit updated preview images
         id: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add static/images/project-previews/ static/images/metronome-preview.png
           if git diff --cached --quiet; then
@@ -72,6 +75,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Capture live project preview screenshots"
+          gh auth setup-git
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
