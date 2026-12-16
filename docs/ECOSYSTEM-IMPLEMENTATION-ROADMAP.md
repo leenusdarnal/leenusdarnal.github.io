@@ -45,7 +45,7 @@ This is the master implementation register for the personal website and connecte
 - [x] Enable weekly Dependabot checks for npm and GitHub Actions across the five maintained npm repositories.
 - [x] Stagger the update windows Monday–Friday at 03:00 Asia/Kolkata, group npm routine and major updates separately, group GitHub Actions updates, and limit concurrent Dependabot PRs to two npm plus one Actions PR per repository.
 - [ ] Review and triage actual dependency update PRs and audit findings; successful CI does not replace the review.
-- [ ] Check that secrets are not exposed to untrusted pull-request code.
+- [~] Homepage repository workflow review: the preview-optimization pull-request job previously ran pull-request-controlled build code with a persisted write-capable Git credential. The job now uses read-only contents permission, disables checkout credential persistence and uploads generated previews as an artifact instead of pushing back to the pull-request branch. Linked-application repository workflows remain outside this repository's write scope and are not certified by this review.
 - [~] Record Node.js and package-manager versions in development guides; the active app repositories now document supported Node/npm requirements where their current README provides them. Verify all remaining developer environments separately.
 
 **Acceptance:** Clean CI installs from the committed lockfile, runs all project checks and builds the production output. Dependency updates are reviewable and high-severity findings are resolved or explicitly documented.
