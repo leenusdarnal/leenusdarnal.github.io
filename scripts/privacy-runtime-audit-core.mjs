@@ -16,11 +16,53 @@ export const RUNTIME_AUDIT_TARGETS = [
   }
 ];
 
+const SENSITIVE_PATH_SEGMENT_PATTERNS = [
+  /^(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})$/i,
+  /^glpat-[A-Za-z0-9_-]{20,}$/i,
+  /^xox[baprs]-[A-Za-z0-9-]{10,}$/i,
+  /^npm_[A-Za-z0-9]{20,}$/i,
+  /^AKIA[0-9A-Z]{16}$/i,
+  /^sk-[A-Za-z0-9_-]{20,}$/i,
+  /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/,
+  /^(?:bearer|basic)\s+\S+$/i,
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+];
+
+function decodePathSegment(segment) {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+}
+
+function hasHighEntropy(segment) {
+  if (segment.length < 32 || !/^[A-Za-z0-9_-]+$/.test(segment)) return false;
+  const frequencies = new Map();
+  for (const character of segment) {
+    frequencies.set(character, (frequencies.get(character) ?? 0) + 1);
+  }
+  const entropy = [...frequencies.values()].reduce((sum, count) => {
+    const probability = count / segment.length;
+    return sum - probability * Math.log2(probability);
+  }, 0);
+  return entropy >= 3.5;
+}
+
+function isSensitivePathSegment(segment) {
+  return SENSITIVE_PATH_SEGMENT_PATTERNS.some((pattern) => pattern.test(segment))
+    || hasHighEntropy(segment);
+}
+
 export function sanitizeRequestUrl(value) {
   const url = new URL(value);
+  const pathname = url.pathname
+    .split('/')
+    .map((segment) => isSensitivePathSegment(decodePathSegment(segment)) ? '[redacted]' : segment)
+    .join('/');
   return {
     origin: url.origin,
-    pathname: url.pathname,
+    pathname,
     queryKeys: [...new Set(url.searchParams.keys())].sort()
   };
 }
@@ -46,7 +88,7 @@ export function buildRuntimeAuditReport(results, generatedAt = new Date().toISOS
       'This run records initial page-load requests for all applications, PixelForge local recovery plus PNG and editable-project exports, PixelCutout manual colour removal and AI model download/inference, and a synthetic arithmetic/reset workflow for the Salary Calculator.',
       'All images, documents and salary amounts are generated test content. The PixelCutout AI workflow records approved Hugging Face model and ONNX Runtime CDN origins plus request counts; it does not record model or image payloads.',
       'Request bodies, cookie values, authorization headers, local-storage values and page text are never recorded.',
-      'URL query values and fragments are discarded; only query parameter names are retained.',
+      'URL query values and fragments are discarded; only query parameter names are retained. Token-like, UUID and high-entropy path segments are replaced with [redacted].',
       'Third-party model, font, analytics and application requests are listed as observed destinations, not automatically classified as data exfiltration.',
       'This is a bounded runtime observation, not a complete privacy certification or a substitute for testing interactive workflows.'
     ],
