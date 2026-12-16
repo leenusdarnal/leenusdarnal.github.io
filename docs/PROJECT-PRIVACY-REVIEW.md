@@ -231,3 +231,14 @@ PixelCutout AI mode produced a decoded 64×64 result from the synthetic 64×64 P
 PixelForge local recovery, PNG export and editable `.pfs` export passed again; both export steps generated zero network requests. The Salary Calculator synthetic arithmetic/reset passed with zero interaction requests. All three apps returned HTTP 200 with zero page errors and zero console errors.
 
 The report artifact is `linked-app-clean-profile-runtime-audit` (ID `16887219067`). This is bounded evidence for the synthetic test path, not a segmentation-quality benchmark or a complete privacy certification.
+
+
+### Runtime audit report sanitization and preview credential verification — 16 December 2026
+
+The homepage runtime audit now redacts recognized GitHub/GitLab/Slack/npm/AWS-style token formats, JWTs, UUIDs and high-entropy opaque path segments before writing request destinations into evidence reports. Query values and fragments remain discarded; query parameter names, origins and ordinary route/file segments remain available. The sanitizer change merged in [PR #181](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/181) at commit `0bc4849d18fe0537133e090a9a4e0c84386e1384`; its verification [#49693100919](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49693100919) passed. This reduces accidental disclosure risk in audit artifacts but does not guarantee detection of every secret format. Treat reports as potentially sensitive.
+
+The scheduled preview-capture workflow was exercised after its credential-scope fix: [run #49693075774](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49693075774) completed live screenshot capture, responsive image regeneration, the trusted preview commit and GitHub Pages deployment. Checkout credentials were not persisted. This verifies the restricted write token remained available to the trusted publishing step.
+
+The merged runtime-audit sanitizer also triggered a fresh clean-profile run, [#49693358573](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49693358573). Its unit-test and setup steps passed; the live interaction capture was still running when this record was prepared. Do not treat that runtime run as complete until its final conclusion and uploaded report are reviewed.
+
+**Remaining privacy limits:** the runtime audit is a bounded synthetic workflow observation, not exhaustive source/dependency analysis or a privacy certification. Manual review of report artifacts, broader app workflows, retention/deletion behaviour and unexpected request destinations remains necessary.
