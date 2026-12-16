@@ -44,6 +44,14 @@ test('request URL summaries redact secret-like and opaque path segments but pres
     sanitizeRequestUrl('https://api.example.test/users/12345/assets/app-2026.12.16.js').pathname,
     '/users/12345/assets/app-2026.12.16.js'
   );
+  assert.equal(
+    sanitizeRequestUrl(`https://api.example.test/%67%68%70%5F${'B'.repeat(36)}/files`).pathname,
+    '/[redacted]/files'
+  );
+  assert.equal(
+    sanitizeRequestUrl(`https://api.example.test/xoxb-${'C'.repeat(24)}/files`).pathname,
+    '/[redacted]/files'
+  );
 });
 
 test('storage inventory is deterministic and records names only', () => {
