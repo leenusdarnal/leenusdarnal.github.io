@@ -104,6 +104,29 @@ test('source excerpts redact common token and credential forms', () => {
   assert.match(excerpt, /redacted/);
 });
 
+test('source excerpts redact common provider tokens, JWTs and unquoted credentials', () => {
+  const slackToken = ['xoxb', '123456789012', '123456789012', 'abcdefghijklmnop'].join('-');
+  const jwt = ['eyJhbGciOiJIUzI1NiJ9', 'eyJzdWIiOiIxMjM0NTY3ODkwIn0', 'signaturevalue123456789'].join('.');
+  const secrets = [
+    'github_pat_abcdefghijklmnopqrstuvwxyz0123456789',
+    slackToken,
+    'npm_abcdefghijklmnopqrstuvwxyz0123456789',
+    'AKIA1234567890ABCDEF',
+    jwt,
+    'plain-secret-value',
+    'dXNlcjpwYXNzd29yZA=='
+  ];
+  const excerpt = redactExcerpt([
+    secrets[0], secrets[1], secrets[2], secrets[3], secrets[4],
+    'client_secret = plain-secret-value',
+    'Authorization: Basic dXNlcjpwYXNzd29yZA=='
+  ].join(' '));
+  for (const secret of secrets) {
+    assert.equal(excerpt.includes(secret), false, `credential leaked in excerpt: ${secret.slice(0, 8)}`);
+  }
+  assert.match(excerpt, /redacted/);
+});
+
 test('source audit report identifies its limits and required runtime follow-up', async () => {
   const root = await mkdtemp(join(tmpdir(), 'privacy-audit-report-'));
   try {

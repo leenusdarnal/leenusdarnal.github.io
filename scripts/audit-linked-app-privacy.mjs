@@ -81,10 +81,13 @@ export const DEFAULT_TARGETS = [
 
 export function redactExcerpt(value) {
   return String(value)
-    .replace(/\bBearer\s+[A-Za-z0-9._~+/-]+=*/gi, 'Bearer [redacted]')
-    .replace(/([?&](?:access_token|token|api[_-]?key|key|secret|password)=)[^&\s"'\x60]*/gi, '$1[redacted]')
-    .replace(/((?:api[_-]?key|access[_-]?token|secret|password)\s*[:=]\s*["'\x60])[^"'\x60]+(["'\x60])/gi, '$1[redacted]$2')
-    .replace(/\b(?:gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,})\b/g, '[redacted-token]')
+    .replace(/\b(Bearer|Basic)\s+[A-Za-z0-9._~+/-]+=*/gi, '$1 [redacted]')
+    .replace(/([?&](?:access[_-]?token|refresh[_-]?token|id[_-]?token|token|api[_-]?key|client[_-]?secret|secret|password|passwd|credential|authorization)=)[^&\s"'\x60)]*/gi, '$1[redacted]')
+    .replace(/((?:api[_-]?key|access[_-]?token|refresh[_-]?token|id[_-]?token|client[_-]?secret|secret|password|passwd|credential|authorization)\s*[:=]\s*["'\x60])[^"'\x60]+(["'\x60])/gi, '$1[redacted]$2')
+    .replace(/((?:api[_-]?key|access[_-]?token|refresh[_-]?token|id[_-]?token|client[_-]?secret|secret|password|passwd|credential|authorization)\s*[:=]\s*)(?!["'\x60])([^\s,;)}\]]+)/gi, '$1[redacted]')
+    .replace(/\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|glpat-[A-Za-z0-9_-]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|npm_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,})\b/g, '[redacted-token]')
+    .replace(/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g, '[redacted-jwt]')
+    .replace(/-----BEGIN [A-Z ]*PRIVATE KEY-----/g, '[redacted-private-key]')
     .slice(0, 240);
 }
 
