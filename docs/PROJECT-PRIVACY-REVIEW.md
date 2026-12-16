@@ -231,3 +231,12 @@ PixelCutout AI mode produced a decoded 64×64 result from the synthetic 64×64 P
 PixelForge local recovery, PNG export and editable `.pfs` export passed again; both export steps generated zero network requests. The Salary Calculator synthetic arithmetic/reset passed with zero interaction requests. All three apps returned HTTP 200 with zero page errors and zero console errors.
 
 The report artifact is `linked-app-clean-profile-runtime-audit` (ID `16887219067`). This is bounded evidence for the synthetic test path, not a segmentation-quality benchmark or a complete privacy certification.
+
+
+### Runtime audit report sanitization hardening — 16 December 2026
+
+The homepage runtime audit now redacts recognized credential formats, JWTs, UUIDs and high-entropy opaque path segments before writing request destinations into evidence reports. URL query values and fragments remain discarded; query parameter names, origins and ordinary route/file segments remain available for analysis. Regression tests cover credential-like, JWT, opaque and ordinary route segments. This reduces accidental disclosure risk in audit artifacts; it does not guarantee detection of every secret format, and the report should still be treated as potentially sensitive. The implementation and tests are included in [PR #181](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/181), pending merge and its verification gate.
+
+The separate scheduled preview-capture workflow was also exercised after the credential-scope fix: [run #49693075774](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49693075774) completed live screenshot capture, image regeneration, commit and GitHub Pages deployment successfully. This verifies that the restricted write credential remains available to the trusted publishing step without persisting it through checkout.
+
+**Remaining privacy limits:** the runtime audit is a bounded synthetic workflow observation, not exhaustive source/dependency analysis or a privacy certification. Manual review of artifacts, broader app workflows, retention/deletion behaviour and any unexpected request destinations remains necessary.
