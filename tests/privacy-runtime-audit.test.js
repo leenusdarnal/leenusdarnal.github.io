@@ -28,6 +28,24 @@ test('request URL summaries discard query values and fragments', () => {
   );
 });
 
+test('request URL summaries redact secret-like and opaque path segments but preserve useful routes', () => {
+  const token = 'ghp_' + 'A'.repeat(36);
+  const jwt = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyIn0.signatureValue';
+  const opaque = 'a8F3kP9xQ2mN7vB4cD6eR1tY5uW0zLhS';
+  assert.deepEqual(
+    sanitizeRequestUrl(`https://api.example.test/v1/${token}/${jwt}/${opaque}/files/report.pdf?key=hidden`),
+    {
+      origin: 'https://api.example.test',
+      pathname: '/v1/[redacted]/[redacted]/[redacted]/files/report.pdf',
+      queryKeys: ['key']
+    }
+  );
+  assert.equal(
+    sanitizeRequestUrl('https://api.example.test/users/12345/assets/app-2026.12.16.js').pathname,
+    '/users/12345/assets/app-2026.12.16.js'
+  );
+});
+
 test('storage inventory is deterministic and records names only', () => {
   assert.deepEqual(summarizeStorageSnapshot({
     localStorageKeys: ['z', 'a', 'a'],
