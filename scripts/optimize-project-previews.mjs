@@ -18,7 +18,6 @@ const WIDTHS = [480, 768, 1200, 1440];
 
 export const PREVIEW_INPUTS = [
   { slug: 'pixelforge-studio', path: 'static/images/project-previews/pixelforge.jpg' },
-  { slug: 'metronome', path: 'static/images/metronome-preview.png' },
   { slug: 'sikkim-government-salary-calculator', path: 'static/images/project-previews/salary-calculator.jpg' },
   { slug: 'pixelcutout', path: 'static/images/project-previews/pixelcutout.jpg' },
   { slug: 'meshspace', path: 'static/images/project-previews/meshspace.jpg' },

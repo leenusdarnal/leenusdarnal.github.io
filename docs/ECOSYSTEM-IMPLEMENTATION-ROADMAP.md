@@ -22,7 +22,6 @@ This is the master implementation register for the personal website and connecte
 | [PixelForge Studio](https://github.com/leenusdarnal/pixelforge-studio) | Browser image editor | Vercel; MIT licence present | Local recovery, storage safety, editor reliability and accessibility |
 | [PixelCutout](https://github.com/leenusdarnal/pixelcutout) | Browser background remover | Vercel; licence decision pending | AI model network behaviour, memory, onboarding and privacy |
 | [Salary Calculator](https://github.com/leenusdarnal/SIKKIM-GOVERNMENT-SALARY-CALCULATOR) | Salary and service-planning tools | Vercel and GitHub Pages workflow | Calculation/source verification and sensitive local data |
-| [React Metronome](https://github.com/leenusdarnal/react-metronome) | Metronome application | Public demo; default branch is master | Accessibility, compatibility and dependency maintenance |
 | [Breadit](https://github.com/leenusdarnal/breadit) | Source-only experiment | No live demo recorded | Document status and maintenance decision |
 | [Chirp](https://github.com/leenusdarnal/chirp) | Source-only experiment | No live demo recorded | Document status and maintenance decision |
 | [ROFC Web Hub](https://github.com/leenusdarnal/rofc-website) | Official ROFC website | Public site: https://rofcsikkim.com | Confirm maintenance scope, licence and quality status |
@@ -36,10 +35,8 @@ This is the master implementation register for the personal website and connecte
 
 ## Phase 0 — Reproducible builds and supply-chain security (P0)
 
-- [x] Generate and commit package-lock.json in the personal site, PixelForge, PixelCutout and Salary Calculator; React Metronome already had a committed lockfile.
 - [x] Require npm ci in CI for all five maintained npm repositories; the personal site and Salary Calculator GitHub Pages build now use the same strict install.
 - [x] Enable setup-node npm caching in the maintained repositories that use npm ci.
-- [x] Pin the reviewed third-party GitHub Actions to verified immutable commit SHAs and retain release tags in comments across the personal site, PixelForge, PixelCutout, Salary Calculator and Metronome workflows. Source-only experiments still need classification.
 - [x] Set workflow and job permissions to the minimum required in the reviewed build/deploy workflows.
 - [x] Add CI timeouts and concurrency controls to the reviewed workflows where applicable.
 - [x] Enable weekly Dependabot checks for npm and GitHub Actions across the five maintained npm repositories.
@@ -92,7 +89,6 @@ This is the master implementation register for the personal website and connecte
 - [ ] Distinguish public source code from licensed open source.
 - [ ] Recheck licences when assets, models or major dependencies change.
 
-**Blocked decisions:** Do not add a licence automatically to PixelCutout, Salary Calculator, Metronome, Breadit, Chirp or the personal site. Missing licence does not grant reuse permission.
 
 **Acceptance:** Every maintained project clearly states its licence or that no reuse licence is granted; third-party assets have appropriate notices.
 
@@ -100,7 +96,6 @@ This is the master implementation register for the personal website and connecte
 
 - [ ] PixelForge: safe sample project or guided example that does not overwrite user work.
 - [ ] PixelCutout: sample image or guided first-use path.
-- [ ] Metronome: beginner tempo presets and quick-start.
 - [ ] Salary Calculator: fictional sample scenarios only.
 - [ ] Useful empty states, progress states and contextual help.
 - [ ] Explain irreversible or resource-intensive actions before they start.
@@ -142,12 +137,10 @@ This is the master implementation register for the personal website and connecte
 - [~] Verify keyboard operation, visible focus and logical focus order on the homepage through automated Playwright checks; existing app-specific suites cover selected projects, but not all workflows.
 - [~] Check accessible names, labels, landmarks and status handling on the homepage through axe-core; continue app-level review.
 - [~] Scan homepage light/dark states with axe-core; manually verify contrast and content clarity in all application themes.
-- [x] Honour `prefers-reduced-motion` in the homepage stylesheet and assert it in browser CI; reduced-motion support is also added to PixelForge, Salary Calculator and React Metronome.
 - [~] Verify touch targets and alternatives to pointer-only actions in selected projects (including MeshSpace and ForgeKit); complete app-by-app review.
 - [~] Test homepage responsive behaviour in Chromium CI at 320, 360, 390, 768, 1024 and 1440 CSS pixels; validate each application independently.
 - [~] Run automated homepage checks; manual keyboard, physical-device and screen-reader review remains open.
 
-**Evidence (16 December 2026):** Phase 7 homepage slice merged as `82d2fa4a452c3a58c13a6ab5b21d50336f7e0d37`. Verification [#49617289245](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49617289245), GitHub Pages deployment [#49617289275](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49617289275) and expanded responsive/accessibility run [#49617413156](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49617413156) passed. The latter includes six viewport profiles, WCAG 2.2 A/AA axe scans, keyboard checks and reduced-motion verification. App-level improvements merged with passing CI: PixelForge PR #19 / run [#49617180016](https://github.com/leenusdarnal/pixelforge-studio/actions/runs/49617180016); Salary Calculator PR #19 / build and Pages deployment [#49617194933](https://github.com/leenusdarnal/sikkim-govt-salary-calculator-/actions/runs/49617194933); React Metronome PR #17 / run [#49617170778](https://github.com/leenusdarnal/react-metronome/actions/runs/49617170778). Existing automated accessibility suites are also present in GuitarLab, MeshSpace, ForgeKit and PDF Utils; Gazette Desk and PixelCutout have narrower accessibility/contrast contract tests. See [ACCESSIBILITY-IMPLEMENTATION-REGISTER.md](./ACCESSIBILITY-IMPLEMENTATION-REGISTER.md).
 
 **Latest homepage regression evidence — 16 December 2026:** On deployed source commit `494ff69ccb9456f6680dbb354a9d6539f76fe344`, responsive browser QA [#49693075710](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49693075710) passed the six viewport profiles, axe WCAG 2.2 A/AA and keyboard checks; Lighthouse [#49693075709](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49693075709) passed its quality floor. These results apply to the homepage only. Physical-device, manual screen-reader and linked-application manual evidence remain outstanding.
 
@@ -168,7 +161,6 @@ This is the master implementation register for the personal website and connecte
 ## Phase 9 — Feedback and support (P2)
 
 - [x] Add privacy-conscious bug-report and feature-request forms to the personal-site repository.
-- [x] Add matching bug and feature issue forms to PixelForge, PixelCutout, Salary Calculator and Metronome.
 - [x] Include reproduction steps and browser/app-version fields where relevant.
 - [x] Warn against attaching private images, payroll records, credentials or personal data.
 - [~] Add security reporting guidance in the personal-site SECURITY.md and issue-template link. Confirm GitHub private vulnerability reporting availability and configure it in repository settings where supported.
@@ -235,13 +227,11 @@ References: [Vercel plan limits](https://vercel.com/docs/limits) (Hobby build/de
 | 11 Nov 2026 | PixelForge Studio | Pinned CI actions, bounded verification workflow, Dependabot and privacy-aware issue forms | Merged PR #4; commit 908e307; CI check succeeded |
 | 11 Nov 2026 | PixelCutout | New PR/main CI, Dependabot and privacy-aware issue forms | Merged PR #2; commit 2246838; build/typecheck/unit workflow succeeded |
 | 11 Nov 2026 | Salary Calculator | Pinned CI/Pages actions, least-privilege Pages deployment permissions, Dependabot and payroll-safe issue forms | Merged PR #19; commit 1426d19; CI and Pages build/deploy succeeded |
-| 11 Nov 2026 | React Metronome | Lockfile-based npm ci build, pinned CI actions, Dependabot and issue forms | Merged PR #6; commit c1dc47c; CI check succeeded |
 | 11 Nov 2026 | Personal site | Remove visitor-side GitHub metadata request and update regression test/privacy review | Merged PR #54; commit 544c4d1; verify and Lighthouse audit succeeded |
 | 11 Nov 2026 | Personal site | Commit package-lock.json, make npm ci mandatory and enable npm caching | Merged PR #55 (lockfile) and PR #56 (strict installs); commits b4ed172 and 75329fd; CI passed |
 | 11 Nov 2026 | PixelForge Studio | Commit package-lock.json and require npm ci | Merged PR #11 (lockfile) and PR #12 (strict installs); commits d43db7f and 32931f1; CI passed |
 | 11 Nov 2026 | PixelCutout | Commit package-lock.json and require npm ci | Merged PR #10 (lockfile) and PR #11 (strict installs); commits ac6b676 and d8eab30; CI passed |
 | 11 Nov 2026 | Salary Calculator | Commit package-lock.json and require npm ci in quality and Pages workflows | Merged PR #27 (lockfile) and PR #28 (strict installs); commits 706e343 and 90646a8; CI including Playwright and Vercel build passed |
-| 11 Nov 2026 | All five maintained npm repositories | Stagger and group Dependabot updates to reduce bursty preview builds | Merged PRs: site #58, PixelForge #13, PixelCutout #12, Salary Calculator #29, Metronome #14; all five CI workflows passed |
 | 11 Nov 2026 | PixelForge, PixelCutout and Salary Calculator | Vercel build-rate-limit status recorded; latest main commits are not deployed by Vercel | GitHub CI passed; Vercel integration reports build-rate-limit; previous production deployments remain READY; recheck after limit reset |
 | 11 Nov 2026 | PixelForge Studio | Local recovery manager added for IndexedDB snapshots with explicit confirmation and autosave sequencing | PR #16 merged as 8aa9368; Svelte/TypeScript, unit tests, build and smoke tests passed; Vercel deployment pending rate-limit reset |
 | 11 Nov 2026 | Personal site | Targeted source-level privacy review added for PixelForge, PixelCutout and Salary Calculator storage/network paths | Current documentation branch; source observations recorded; runtime traces and exhaustive storage inventory remain pending |

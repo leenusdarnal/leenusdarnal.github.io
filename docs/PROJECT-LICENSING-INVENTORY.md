@@ -13,7 +13,6 @@ This is a preliminary repository metadata and root-file inventory. It is not a l
 | PixelForge Studio | GitHub metadata reports MIT; root LICENSE exists; package manifest says MIT | MIT | Preserve licence and review third-party assets separately |
 | PixelCutout | GitHub metadata reports no licence; reviewed tree had no root licence | No reuse licence identified | Owner decision required |
 | Salary Calculator | GitHub metadata reports no licence; README says no licence is provided | No reuse licence identified | Owner decision required |
-| React Metronome | GitHub metadata reports no licence; reviewed tree had no root licence | No reuse licence identified | Owner decision required |
 | Breadit | GitHub metadata reports no licence; reviewed tree had no root licence | No reuse licence identified | Owner decision required |
 | Chirp | GitHub metadata reports no licence; reviewed tree had no root licence | No reuse licence identified | Owner decision required |
 | [ROFC Web Hub](https://github.com/leenusdarnal/rofc-website) | GitHub repository confirmed; no root licence file was present in the reviewed tree | No reuse licence identified | Owner decision required; review website imagery and other assets |
@@ -26,7 +25,6 @@ This is a preliminary repository metadata and root-file inventory. It is not a l
 | PixelForge Studio | UI assets and npm dependencies | Review icon/font/image assets and package notices |
 | Personal website | Inter and Fira Code bundled through Fontsource; project logos/screenshots | Confirm included image/icon rights and package notices |
 | Salary Calculator | Government notifications/PDFs linked as source material; npm dependencies | Distinguish citations from copied materials and review dependency licences |
-| React Metronome | Existing screenshot and application assets | Trace original asset source and applicable terms |
 
 ## Rules for future changes
 
@@ -43,7 +41,6 @@ This is a preliminary repository metadata and root-file inventory. It is not a l
 - [ ] Select or explicitly decline a licence for the personal website repository.
 - [ ] Select or explicitly decline a licence for PixelCutout.
 - [ ] Select or explicitly decline a licence for Salary Calculator.
-- [ ] Select or explicitly decline a licence for React Metronome.
 - [ ] Decide whether Breadit and Chirp remain unlicensed experiments, receive a licence or are archived.
 - [ ] Select or explicitly decline a licence for ROFC Web Hub (`leenusdarnal/rofc-website`).
 

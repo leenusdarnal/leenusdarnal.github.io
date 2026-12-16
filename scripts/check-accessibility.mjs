@@ -8,7 +8,7 @@ const axePath = require.resolve('axe-core/axe.min.js');
 const site = (process.env.SITE_URL || 'https://leenusdarnal.github.io/').replace(/\/$/, '') + '/';
 const output = 'artifacts/responsive';
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const routes = ['pixelforge-studio', 'meshspace', 'metronome', 'sikkim-government-salary-calculator', 'pixelcutout', 'guitarlab', 'forgekit', 'pdf-utils', 'gazette-desk'];
+const routes = ['pixelforge-studio', 'meshspace', 'sikkim-government-salary-calculator', 'pixelcutout', 'guitarlab', 'forgekit', 'pdf-utils', 'gazette-desk'];
 const report = { site, testedAt: new Date().toISOString(), axeCoreVersion: '4.14.0', standards: tags, scans: [], keyboard: null, reducedMotion: null, failure: null };
 let browser;
 

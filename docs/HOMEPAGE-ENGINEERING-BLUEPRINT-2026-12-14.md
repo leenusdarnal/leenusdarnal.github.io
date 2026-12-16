@@ -5,7 +5,6 @@
 **Baseline branch:** `main`  
 **Baseline commit inspected:** `2c0df36d939c13fce87ceb73c396292abe2028e0`  
 **Production target:** GitHub Pages — https://leenusdarnal.github.io/  
-**Status (15 December 2026):** Phases 0–4 complete. Phase 5 automated responsive, accessibility, Lighthouse, source-privacy and bounded clean-profile runtime checks are green on the latest homepage commit; physical-device/screen-reader and domain-specific independent review gates remain open. Remaining evidence gates are physical-device/screen-reader review, second independent Salary Calculator pay-matrix/rule review and employee-applicability validation, representative PixelCutout image-quality checks, PDF Utils real-file fidelity/network review, and current Metronome/GuitarLab interaction verification. Phase 6 release maintenance and handover reconciliation is in progress; see `docs/HOMEPAGE-IMPLEMENTATION-HANDOFF.md` for the latest run IDs, production route checks and resume protocol.
 
 ## 1. Outcome
 
@@ -30,7 +29,6 @@ The homepage should continue serving tool users and technically curious visitors
 
 ### Out of scope
 
-- Implementing features in PixelForge, PixelCutout, Metronome, Salary Calculator, GuitarLab or any other linked repository.
 - Building a cross-project dashboard or a new backend, database, authentication system, analytics pipeline or content-management service.
 - Moving this site to Vercel or adding a second production host. GitHub Pages remains the only production target.
 - Replacing SvelteKit, Svelte 5, Tailwind CSS 4 or the current static-first architecture.
@@ -88,7 +86,6 @@ Do not move files into a new directory structure merely to match a proposed arch
 The baseline inspected on 13 December 2026 contained five project records (before the subsequent ForgeKit catalogue addition):
 
 - PixelForge Studio
-- Metronome
 - Sikkim Government Salary Calculator
 - PixelCutout
 - GuitarLab
@@ -400,4 +397,3 @@ The final deployed commit is `a2c0180ee5539a7921843c65ed77307b875b7f04`. Main ve
 
 The first monitor iterations exposed incorrect test assumptions about client-rendered 404 copy and a stale response-file reference; these were corrected in PRs [#171](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/171), [#172](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/172) and [#173](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/173). The final monitor run is green. The preview pipeline and README describe all nine authentic captures and 72 responsive AVIF/WebP variants. Operations and handoff docs now contain the verified release path, recovery steps and dated evidence.
 
-This closes Phase 6 maintenance, monitoring and handoff. It does **not** close the remaining Phase 5 physical-device/screen-reader, independent Salary Calculator, PixelCutout quality, PDF Utils fidelity or broader Metronome/GuitarLab evidence gates.

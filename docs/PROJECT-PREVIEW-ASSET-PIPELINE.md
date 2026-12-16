@@ -11,7 +11,6 @@ Nine authentic source screenshots are processed:
 - PixelForge Studio
 - PixelCutout
 - Sikkim Government Salary Calculator
-- Metronome
 - MeshSpace
 - GuitarLab
 - ForgeKit
@@ -51,7 +50,6 @@ The normal verification suite checks the component and prerendered srcsets. The 
 
 ## First generated result — 23 November 2026
 
-The first report was produced by GitHub Actions run [#45132287829](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/45132287829); the clean final verification run is [#45132643426](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/45132643426). The four 1440px AVIF assets total 89,772 B versus 273,902 B for the four original JPG/PNG files, a combined reduction of 67.2%. At 1440px the per-image AVIF reductions are 68.1% (PixelForge), 76.1% (Metronome), 69.4% (Salary Calculator) and 61.3% (PixelCutout). Original files remain as fallbacks. The variants were visually inspected at full width and show no obvious interface-text degradation.
 
 The first run exposed two test/build integration issues: SvelteKit prerender correctly rejected missing responsive source-set assets before they were generated, and an older CI test disallowed any `npm install` string. The final pipeline now generates the variants before the ordinary PR build, runs a specialized branch-only generation/commit job, and explicitly permits only the pinned no-save Sharp install. Both workflow jobs and the strict 32-asset static-build test passed in run #45132643426.
 
@@ -68,14 +66,12 @@ The live capture script waits for “Keep the subject.” on the current PixelCu
 
 ## Latest live screenshot refresh and production checks — 23 November 2026
 
-The corrected live capture workflow passed in [run #45134276090](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/45134276090). It captured PixelForge Studio, PixelCutout, the Salary Calculator and Metronome, regenerated all 32 responsive variants, and committed the original screenshots plus derivatives as `5134ca2d8694bd5c884ec5560cb008971e73713f`. The follow-up GitHub Pages deployment succeeded in [run #45134474049](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/45134474049).
 
 The latest refresh report measured:
 
 | Project | Original screenshot | 1440px AVIF | Reduction |
 | --- | ---: | ---: | ---: |
 | PixelForge Studio | 103,501 B | 33,017 B | 68.1% |
-| Metronome | 19,704 B | 4,706 B | 76.1% |
 | Salary Calculator | 78,113 B | 23,927 B | 69.4% |
 | PixelCutout | 52,138 B | 17,419 B | 66.6% |
 | **Combined** | **253,456 B** | **79,069 B** | **68.8%** |
@@ -85,9 +81,7 @@ The live Lighthouse report from [run #45134276087](https://github.com/leenusdarn
 Responsive browser QA passed in [run #45134276100](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/45134276100): all five viewport profiles passed; eight axe-core WCAG A/AA scans reported zero violations; keyboard navigation and command-palette focus checks passed. The final screenshot-refresh deployment #45134474049 also passed build, dependency audit, Svelte checks, generated links and static-site smoke tests.
 
 
-## Metronome preview composition refinement — 15 December 2026
 
-The live Metronome application is a deliberately compact single-purpose interface. Its previous 1440×900 viewport capture placed the heading and controls in the upper third, leaving most of the image as empty page background. The capture target now uses a project-specific 1440×400 viewport while the other application targets retain the 1440×900 default. This preserves an unaltered screenshot of the real application, avoids synthetic cropping or mock UI, and lets the homepage's `object-contain` preview show the controls at a more useful scale. The catalogue's intrinsic preview dimensions are updated to match. The capture and catalogue configuration are regression-tested; the main-branch capture workflow regenerates the PNG and its responsive AVIF/WebP derivatives after an approved merge.
 
 
 ## Nine-project capture and maintenance checkpoint — 15 December 2026

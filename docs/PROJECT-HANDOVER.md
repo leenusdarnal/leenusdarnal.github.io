@@ -66,7 +66,6 @@ Keep this handoff concise and evidence-linked. Do not copy entire workflow logs 
 
 ### Completed implementation
 
-- [PR #123](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/123) adds a 3.6:1 Metronome preview assertion to responsive QA and checks the generated PNG is exactly 1440×400.
 - Accessibility coverage now includes all nine published project case studies, with a generated-site regression test to prevent route coverage drifting.
 - The existing [Responsive browser QA workflow](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/workflows/responsive-browser-qa.yml) remains the single post-deploy and scheduled browser QA pipeline; duplicate workflow work was consolidated in [PR #127](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/127).
 
@@ -74,7 +73,6 @@ Keep this handoff concise and evidence-linked. Do not copy entire workflow logs 
 
 - [Verify SvelteKit site — run #453](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49535638599): passed.
 - [GitHub Pages deploy — run #170](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49535638797): passed.
-- [Responsive browser QA — run #70](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49535743446): passed at 360, 390, 768, 1024 and 1440 CSS-pixel widths; PixelForge mobile and the same-origin Metronome preview checks passed. Thirteen axe scans reported zero WCAG 2.2 A/AA violations, and keyboard/command-palette focus checks passed.
 - [Lighthouse quality audit — run #106](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49535242123): passed its quality floors — Performance 95, Accessibility 100, Best Practices 100, SEO 100. These are lab scores, not field Core Web Vitals.
 - [Linked-app privacy source audit — run #4](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49477887172): completed successfully. It is a source-pattern scan that identifies candidate review locations; it is not a runtime network trace, dependency security audit or privacy certification.
 

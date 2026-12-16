@@ -275,12 +275,7 @@
         {#each projects.slice(1) as project}
           <article data-project-card data-category={project.categories.join(' ')} aria-labelledby="project-{project.visual}-title" aria-describedby="project-{project.visual}-description" class="home-project-card home-project-card--standard project-card group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--panel)] transition duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--accent)_55%,var(--line))]">
             <div aria-hidden="true" class="relative flex min-h-[210px] items-center justify-center overflow-hidden bg-[var(--panel-soft)] p-5 sm:min-h-[270px] sm:p-6">
-              {#if project.visual === 'metro'}
-                <div class="w-full max-w-[560px] overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--panel)] shadow-xl">
-                  <ProjectPreviewImage slug={project.slug} src={project.caseStudy.previewImage} alt="" width={project.caseStudy.previewWidth ?? 1440} height={project.caseStudy.previewHeight ?? 900} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 48vw, 560px" className="block h-auto w-full object-contain" />
-                </div>
-                <p class="absolute bottom-4 right-5 rounded-full bg-[var(--panel)]/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">Live application preview</p>
-              {:else if project.visual === 'forgekit'}
+              {#if project.visual === 'forgekit'}
                 <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[220px]">
                   <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--accent)]">OUTCOME → EVIDENCE</span>
                   <span class="mt-3 text-5xl font-semibold tracking-[-0.08em]">ForgeKit<span class="text-[var(--accent)]">.</span></span>
