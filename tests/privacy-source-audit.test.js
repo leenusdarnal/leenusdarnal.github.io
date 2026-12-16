@@ -1,10 +1,26 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import test from 'node:test';
 
-import { redactExcerpt, scanRepository } from '../scripts/audit-linked-app-privacy.mjs';
+import { DEFAULT_TARGETS, redactExcerpt, scanRepository } from '../scripts/audit-linked-app-privacy.mjs';
+
+test('privacy audit target names and workflow checkouts identify the same repositories', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/privacy-source-audit.yml', import.meta.url), 'utf8');
+  const expected = [
+    ['leenusdarnal/pixelforge-studio', 'audit-targets/pixelforge-studio'],
+    ['leenusdarnal/pixelcutout', 'audit-targets/pixelcutout'],
+    ['leenusdarnal/sikkim-govt-salary-calculator-', 'audit-targets/salary-calculator']
+  ];
+  assert.deepEqual(DEFAULT_TARGETS.map(({ repository, path }) => [repository, path]), expected);
+  for (const [repository, path] of expected) {
+    assert.ok(
+      workflow.includes(`repository: ${repository}\n          ref: main\n          path: ${path}`),
+      `workflow checkout must match source-audit target ${repository}`
+    );
+  }
+});
 
 test('privacy source scan finds network, storage, file-transfer and local-processing patterns', async () => {
   const root = await mkdtemp(join(tmpdir(), 'privacy-audit-'));
