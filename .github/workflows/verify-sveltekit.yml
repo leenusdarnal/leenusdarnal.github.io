@@ -84,7 +84,7 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Install pinned build-time image optimizer
-        run: npm install --no-save --package-lock=false --ignore-scripts sharp@0.35.5
+        run: npm install --no-save --package-lock=false sharp@0.35.5
 
       - name: Generate responsive AVIF and WebP previews
         run: |
