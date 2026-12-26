@@ -135,6 +135,29 @@ test('ForgeKit homepage action points to its deployed documentation website', as
   assert.match(actions, /project\.slug === 'forgekit' \? 'Read Guide/);
 });
 
+test('ForgeKit exposes its existing root AGENTS.md as an external reference', () => {
+  assert.match(projectActions, /https:\/\/github\.com\/leenusdarnal\/ForgeKit\/blob\/main\/AGENTS\.md/);
+  assert.match(projectActions, /aria-label="Read ForgeKit AGENTS\.md agent instructions"/);
+  assert.match(projectActions, /project\.slug === 'forgekit'/);
+});
+
+test('primary navigation makes all major homepage sections directly discoverable', () => {
+  for (const [label, href] of [
+    ['Projects', '#work'],
+    ['Updates', '#updates'],
+    ['Experiments', '#experiments'],
+    ['Space', '#space'],
+    ['FAQ', '#faq'],
+    ['About', '#about'],
+    ['Contact', '#contact']
+  ]) {
+    assert.ok(personalSpaceConfigSource.includes(`{ label: '${label}', href: '${href}'`), 'Missing navigation item: ' + label);
+  }
+  assert.match(source, /personalSpaceConfig\.navigation\.filter/);
+  assert.match(source, /<details class="mobile-navigation">/);
+  assert.match(css, /@media \(min-width: 1200px\)/);
+});
+
 test('daily uptime monitoring checks linked project demos independently from homepage availability', () => {
   for (const url of [
     'https://pixelforge-studio-pied.vercel.app/',
