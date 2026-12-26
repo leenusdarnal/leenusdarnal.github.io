@@ -49,6 +49,7 @@
   {/if}
 </svelte:head>
 <div class="mx-auto min-h-screen w-full max-w-5xl px-4 py-6 sm:px-8 sm:py-10 lg:px-10">
+  <a href="#project-main" class="sr-only fixed left-4 top-4 z-50 rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-contrast)] shadow-lg focus:not-sr-only focus:outline-2 focus:outline-offset-4 focus:outline-[var(--ink)]" style="color: var(--accent-contrast)">Skip to project content</a>
   <header class="detail-header -mx-4 flex items-center justify-between border-b border-[var(--line)] px-4 pb-5 pt-2 sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
     <a href="/" class="flex items-center gap-3 text-sm font-semibold no-underline">
       <span aria-hidden="true" class="grid size-9 place-items-center rounded-full bg-[var(--accent)] font-black text-[var(--accent-contrast)]" style="color: var(--accent-contrast)">{personalSpaceConfig.identity.monogram}</span>
@@ -58,7 +59,7 @@
   </header>
 
   {#if project}
-    <main class="py-14 sm:py-20">
+    <main id="project-main" class="py-14 sm:py-20">
       <a href="/#work" class="text-sm font-medium text-[var(--muted)] transition hover:text-[var(--accent)]">← Back to projects</a>
       <p class="mt-12 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">{project.number} / {project.caseStudy.category}</p>
       <h1 class="mt-4 max-w-4xl text-[clamp(2.7rem,9vw,5.8rem)] font-semibold leading-[0.96] tracking-[-0.075em]">{project.name}<span class="text-[var(--accent)]">.</span></h1>
@@ -215,7 +216,7 @@
       {/if}
     </main>
   {:else}
-    <main class="grid min-h-[60vh] content-center py-16">
+    <main id="project-main" class="grid min-h-[60vh] content-center py-16">
       <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">404 / NOT FOUND</p>
       <h1 class="mt-4 text-4xl font-semibold tracking-[-0.06em]">Project not found.</h1>
       <p class="mt-4 max-w-lg leading-7 text-[var(--muted)]">This project page may have moved. Return to the homepage to browse the projects and experiments.</p>
