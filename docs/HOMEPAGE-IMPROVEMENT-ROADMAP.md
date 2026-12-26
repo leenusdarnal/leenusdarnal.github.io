@@ -235,3 +235,20 @@ The traceability-enabled clean-profile runtime audit [#51915537071](https://gith
 The source HEADs are recorded with observation times in the runtime artifact, but they do not attest the exact revisions deployed at the live URLs. The audit recorded no request bodies in the tested interactions. PixelCutout AI mode loaded 10 Hugging Face model/CDN and two jsDelivr ONNX Runtime assets after the user started removal; this expected asset traffic must not be misrepresented as no external requests.
 
 **Remaining work:** broader route/tool and error-path traces, storage deletion/retention and backup/restore review, deployment-to-source attestation, Salary Calculator's second reviewer/effective-date/applicability checks, and PixelCutout representative visual-quality review. Physical Android/iOS and manual screen-reader testing is explicitly deferred to a future phase at the project owner's request and remains Not tested.
+
+
+## PixelForge recovery deletion and final capture close-out — 26 December 2026
+
+- [x] Extend the clean-profile runtime audit to exercise PixelForge's explicit **Clear saved recovery** confirmation using a synthetic 64×64 document (PR #204).
+- [x] Verify the app's post-delete inventory reports no autosave and zero retained recovery copies; keep the current canvas open and compare Cache Storage names before/after.
+- [x] Verify PNG and editable `.pfs` exports still work after the deletion scenario.
+- [x] Pass the post-merge runtime audit [#51917610036](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917610036), artifact ID 17900605188. It observed one latest autosave and two recovery copies before clearing, then zero autosaves/copies, the preserved canvas/cache and zero deletion requests.
+- [x] Pass main verification [#51917610022](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917610022) and GitHub Pages deployment [#51917609997](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917609997).
+- [x] Pass six-profile responsive and 12-scan axe QA with zero WCAG A/AA violations; keyboard and reduced-motion checks passed ([#51917691394](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917691394)).
+- [x] Pass Lighthouse on the deployed app-code commit: Performance 95, Accessibility 100, Best Practices 100, SEO 100 ([#51917691405](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917691405)).
+- [x] Pass homepage and linked-app monitor [#51917691436](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917691436).
+- [x] Refresh authentic screenshots and responsive image variants [#51917691427](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917691427), then deploy capture commit `3db9ae9` via [#51917921426](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917921426).
+
+**Evidence boundary:** the successful PixelForge clear scenario proves only the exercised live workflow; it does not certify every storage/retention/deletion surface or other device. Source HEAD values remain context, not proof of the actual deployed app build. Salary Calculator second review, PixelCutout image-quality review and PDF Utils/Gazette Desk product-specific work remain open.
+
+**Future-phase deferral:** physical Android/iOS and manual screen-reader testing is deferred at the project owner's request and remains Not tested. Continue non-device implementation and validation without reopening that testing scope in this phase.
