@@ -141,6 +141,25 @@ test('project preview micro-interactions are subtle, desktop-only and reduced-mo
   assert.match(redesignStyles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.project-list > \.project-row:hover > div:first-child > div[\s\S]*?transform: none/);
 });
 
+test('the featured ForgeKit panel uses its authentic responsive guide capture', () => {
+  const forgekitStart = projects.indexOf("slug: 'forgekit'");
+  const forgekitEnd = projects.indexOf("\n  },", forgekitStart);
+  const forgekitRecord = projects.slice(forgekitStart, forgekitEnd);
+  assert.match(forgekitRecord, /previewImage: '\/images\/project-previews\/forgekit\.jpg'/);
+  assert.match(forgekitRecord, /previewWidth: 1440/);
+  assert.match(forgekitRecord, /previewHeight: 900/);
+  assert.match(homepage, /projects\[0\]\.lifecycle === 'guide' \? 'Guide preview' : 'Live application preview'/);
+});
+
+test('coarse-pointer project feedback is tactile without adding motion or hover emulation', () => {
+  const touchBlock = styles.match(/\/\* Touch feedback is state-only[\s\S]*?@media \(hover: none\) and \(pointer: coarse\) \{([\s\S]*?)\n\}/);
+  assert.ok(touchBlock, 'Missing coarse-pointer feedback rules');
+  assert.match(touchBlock[1], /\.home-project-card:active/);
+  assert.match(touchBlock[1], /border-color: var\(--accent-border\)/);
+  assert.match(touchBlock[1], /opacity: \.76/);
+  assert.doesNotMatch(touchBlock[1], /transform:|filter:|animation:/);
+});
+
 test('the redesign does not add a runtime or animation dependency', () => {
   const manifest = JSON.parse(packageJson);
   const dependencies = { ...manifest.dependencies, ...manifest.devDependencies };

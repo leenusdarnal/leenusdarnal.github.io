@@ -306,6 +306,9 @@ const projectRecords: readonly ProjectRecord[] = [
     caseStudy: {
       category: 'Engineering methodology · AI-assisted development',
       summary: 'A language-agnostic project-starting guide that helps people and AI agents move from an idea to a scoped, documented, tested and maintainable software project.',
+      previewImage: '/images/project-previews/forgekit.jpg',
+      previewWidth: 1440,
+      previewHeight: 900,
       description: 'ForgeKit is intentionally guide-first. It provides a reusable project lifecycle, agent operating instructions, quality standards, skills and copy-ready templates. It is not an application scaffold, framework starter or prescribed technology stack. The canonical guidance lives in the repository; its optional documentation website is a presentation layer.',
       role: 'Independent open-source project',
       highlights: ['Repeatable discovery-to-maintenance workflow', 'Five skills for research, spec-driven development, debugging, production review and threat modelling', 'Copy-ready briefs, agent instructions, specifications, decisions, verification and handover templates', 'Evidence-led quality gates and cross-agent portability guidance'],

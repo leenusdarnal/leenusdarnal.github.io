@@ -1965,6 +1965,20 @@ button:active,
   }
 }
 
+/* Touch feedback is state-only: no hover emulation or layout movement. */
+@media (hover: none) and (pointer: coarse) {
+  .home-project-card:active {
+    border-color: var(--accent-border);
+    background-color: color-mix(in srgb, var(--accent) 2%, var(--panel));
+  }
+
+  .home-project-card .project-actions a:active,
+  .home-project-card .project-actions button:active {
+    color: var(--accent);
+    opacity: .76;
+  }
+}
+
 .lab-controls-placement {
   margin-top: 2.5rem;
   padding-top: 1.25rem;
