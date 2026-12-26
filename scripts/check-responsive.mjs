@@ -83,7 +83,19 @@ async function checkViewport(browser, viewport) {
     assert.ok(response, viewport.name + ': homepage did not return a response');
     assert.ok(response.status() < 400, viewport.name + ': homepage returned HTTP ' + response.status());
     await page.locator('#work').waitFor({ state: 'attached', timeout: 20_000 });
+
+    // Secondary sections are intentionally collapsed on first load. Open only
+    // the disclosures needed for content checks, then restore the quiet default
+    // state before capturing screenshots or testing navigation.
+    const faqDisclosure = page.locator('#faq details.quiet-disclosure > summary');
+    const updatesDisclosure = page.locator('#updates details.quiet-disclosure > summary');
+    const spaceDisclosure = page.locator('#space details.quiet-disclosure > summary');
+    await faqDisclosure.click();
     await page.getByRole('heading', { name: 'Before you get started.' }).waitFor({ state: 'visible' });
+    await updatesDisclosure.click();
+    await page.getByRole('heading', { name: 'Recent improvements.' }).waitFor({ state: 'visible' });
+    await spaceDisclosure.click();
+    await page.locator('.terminal-body pre code').waitFor({ state: 'visible' });
     await page.evaluate(() => document.fonts?.ready);
 
     const imageAudit = await page.evaluate(() => {
@@ -144,6 +156,10 @@ async function checkViewport(browser, viewport) {
       false,
       viewport.name + ': horizontal overflow detected: ' + JSON.stringify(initialLayout)
     );
+
+    await spaceDisclosure.click();
+    await updatesDisclosure.click();
+    await faqDisclosure.click();
 
     const navigation = page.getByRole('navigation', { name: 'Main navigation' });
     const mobileNavigation = navigation.locator('details.mobile-navigation');
