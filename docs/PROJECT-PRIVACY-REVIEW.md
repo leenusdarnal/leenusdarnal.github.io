@@ -328,3 +328,12 @@ The same run again passed the PixelCutout manual/AI synthetic paths and Salary C
 - Fresh project-preview capture/optimization: [#51917691427](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917691427) — success; capture asset commit `3db9ae9a201f0561ef6bae5b6e37dda32e722456` subsequently deployed in [#51917921426](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917921426).
 
 Physical Android/iOS and manual screen-reader testing remains **deferred to a future phase** at the project owner's request and remains Not tested. Other open product-validation work is unchanged: broader linked-app routes/error paths and storage retention, independent Salary Calculator matrix/rule review, PixelCutout representative visual-quality review, PDF Utils real-file/network review and Gazette Desk archive/security review.
+
+
+## Expanded clean-profile inventory — 26 December 2026
+
+The homepage-owned runtime audit has been extended from three sensitive applications to all eight featured applications. Every target now gets a fresh browser context, an initial-page request/response inventory, page/console error counters and a names-only browser-storage inventory. The extension also follows seven observed public GuitarLab routes (`/learn`, `/practice`, `/tools`, `/skills`, `/repertoire`, `/onboarding`, `/settings/data`) and three publicly linked PDF Utils routes (`/advanced`, `/protect-pdf`, `/unlock-pdf`).
+
+The deeper synthetic workflows remain unchanged and limited to PixelForge recovery/restore, explicit saved-recovery deletion and exports; PixelCutout manual and AI processing; and Salary Calculator arithmetic/reset. MeshSpace, GuitarLab, ForgeKit, PDF Utils and Gazette Desk receive route/load/storage observation only in this iteration. A successful route response does not establish a route's complete functional correctness, uploaded-file handling, PDF fidelity, archive completeness, educational accuracy, or privacy for every interaction.
+
+This change is homepage-owned only. All linked application repositories remain read-only. The expanded audit will run from the homepage main-branch push workflow; inspect its retained report before treating any new observations as evidence. No deployment-to-source attestation is implied by separately observed repository HEADs.
