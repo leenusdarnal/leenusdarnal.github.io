@@ -72,3 +72,20 @@ test('viewer-first refresh restores the featured authentic preview and a respons
   assert.ok(homepage.includes('ArchitectureExperiments'), 'Existing experiments section remains present');
   assert.ok(homepage.includes('id="updates"') && homepage.includes('id="faq"') && homepage.includes('id="contact"'));
 });
+
+
+test('project gallery uses authentic captures and meaningful lifecycle labels for every card', () => {
+  const cardStart = homepage.indexOf('<div class="mt-5 project-list">');
+  const cardEnd = homepage.indexOf('</div>\n\n      <div class="lab-controls-placement">', cardStart);
+  const gallery = homepage.slice(cardStart, cardEnd);
+  assert.ok(gallery.includes('ProjectPreviewImage'));
+  assert.ok(gallery.includes('project.caseStudy.previewImage ??'));
+  assert.ok(gallery.includes('/images/project-previews/'));
+  assert.ok(gallery.includes('project-preview-lifecycle'));
+  assert.ok(gallery.includes("'Guide'"));
+  assert.ok(gallery.includes("'Early access'"));
+  assert.ok(gallery.includes("'Research preview'"));
+  assert.ok(styles.includes('.project-preview-media'));
+  assert.ok(styles.includes('object-fit: cover'));
+  assert.ok(styles.includes('prefers-reduced-motion: reduce'));
+});
