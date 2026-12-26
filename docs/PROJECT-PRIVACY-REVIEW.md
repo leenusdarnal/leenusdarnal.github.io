@@ -370,3 +370,27 @@ Names-only browser storage inventories were observed: PixelForge and GuitarLab u
 **Route correction history:** the first expanded report (run [#51975556622](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51975556622), artifact ID 17923145460) incorrectly resolved PDF Utils secondary paths from the domain root and returned 404. PR [#244](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/244) corrected the harness to preserve `/pdf-utils/`, added regression coverage, and allowed GitHub's 64-character SHA-256 commit identifiers. This corrected run confirms all three PDF Utils routes returned 200 and records ForgeKit's 64-character source identifier as observed.
 
 **Limits:** these source HEADs are repository context at observation time, not exact live-deployment attestations. Only PixelForge, PixelCutout and Salary Calculator received deeper synthetic interactions. MeshSpace model import/export, PDF Utils real-file fidelity and operation-specific network behaviour, Gazette Desk archive completeness/provenance/backup/security, and GuitarLab curriculum/teaching accuracy remain unverified. Gazette Desk's single console error was counted but its message was not retained, so it remains an unresolved diagnostic item. A passing runtime workflow is not a privacy certification.
+
+
+## Expanded linked-app runtime evidence — 26 December 2026 (PDF Utils local text export)
+
+The homepage-owned clean-profile audit [#51984816729](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984816729) passed on homepage audit/code commit `e040568874bafd0e3f42a3aecec01f801ef39486`; artifact ID `17926049703`. A generated one-page PDF (not a real or user document) was used for one production PDF Utils text-export workflow.
+
+| Application | Observed repository HEAD | Home HTTP | Page errors | Console errors | Requests | Third-party requests |
+|---|---|---:|---:|---:|---:|---:|
+| PixelForge Studio | `d101ed705edfa0bd96d28011fac71c61b82d1707` | 200 | 0 | 0 | 55 | 0 |
+| MeshSpace | `9a3e86251e31f75f500b7b64f30e990c10fc72e9` | 200 | 0 | 0 | 58 | 0 |
+| Salary Calculator | `2bd719b711678d8a0f00ab51816888c74077bcb9` | 200 | 0 | 0 | 13 | 0 |
+| PixelCutout | `feaa7aa4558457498e1a9e3905a5fba697982dd6` | 200 | 0 | 0 | 51 | 12 expected AI assets |
+| GuitarLab | `c6d69797133ca49c9dad6ceb30376968e9668c00` | 200 | 0 | 0 | 266 | 0 |
+| ForgeKit | `beeefcb3349506c6de33624fb88b0365042e92c38bf9c0edbfc7a95c51963e89` | 200 | 0 | 0 | 16 | 0 |
+| PDF Utils | `7e0c3c1e5b8f6a0721d011d1cc612387bb7aa61c` | 200 | 0 | 0 | 97 | 0 |
+| Gazette Desk | `a2bb87f6f8e9bf74acb7d55c4a2db3f3caf0aede` | 200 | 0 | 1 | 15 | 0 |
+
+The PDF Utils scenario passed the generated fixture, extracted-text preview and downloaded TXT checks. Its interaction used 9 requests, all same-origin, with zero requests carrying bodies. The three sampled secondary routes `/pdf-utils/advanced`, `/pdf-utils/protect-pdf` and `/pdf-utils/unlock-pdf` each returned HTTP 200 with zero third-party requests and zero requests carrying bodies. This is a single representative workflow, not coverage of every PDF tool or real-world file-fidelity acceptance.
+
+The same run re-passed PixelForge local autosave/reload/restore, explicit recovery deletion and PNG/editable-project exports; PixelCutout manual colour removal and AI inference; and Salary Calculator arithmetic/reset. PixelCutout's 12 third-party requests were limited to Hugging Face model assets and jsDelivr ONNX Runtime assets; no unexpected third-party origin and no request body was observed. All eight home pages returned HTTP 200 with zero uncaught page errors. Repository HEADs are traceability context only and are not attestations of exact deployed app revisions.
+
+**Gazette Desk remains an open CSP finding:** one console error reports that the root inline script is blocked by `script-src`; the page still returned HTTP 200 with zero uncaught page errors. Source review identified its early theme bootstrap in `src/app.html`. The app owner should move it to an early same-origin external script or authorize its exact stable hash/nonce. Broad `unsafe-inline` is not recommended. No linked application repository was edited.
+
+**Limits / remaining evidence:** PDF Utils real-world files, broader operation-specific uploads/exports and independent desktop-reader results remain unverified. Gazette Desk archive completeness, provenance, backup/security and CSP remediation remain open. MeshSpace model import/export, GuitarLab curriculum accuracy, PixelCutout representative image quality, Salary Calculator independent formula/effective-date/applicability, and exact deployed-app revision attestation remain open. Physical Android/iOS and manual screen-reader checks remain deferred and **Not tested**. Request metadata and names-only storage inventories are bounded observations, not a complete privacy certification.

@@ -4,6 +4,8 @@
 **Repository:** https://github.com/leenusdarnal/leenusdarnal.github.io  
 **Default branch at checkpoint:** `main`  
 **Production code/assets checkpoint at start of this continuation:** `f11750a7a725e009fc5a77eedac57accb9894495`  
+**Latest homepage audit/code commit:** `e040568874bafd0e3f42a3aecec01f801ef39486`  
+**Latest deployed preview/assets commit:** `15e36997977d5161b172915a103c7e1e61ab51b9`  
 **Historical baseline (11 November):** `8ce2c9813018d4ac141f82edf40c71bf8315dec5`  
 **Production URL:** https://leenusdarnal.github.io/  
 **Purpose:** Resume implementation later without repeating discovery or treating unverified work as complete.  
@@ -11,7 +13,7 @@
 
 ## Executive status
 
-The homepage is in a release-verified state on GitHub Pages. The latest application/documentation release `f09f67be0a0ad9d299c1aa3ae6d254f794e4ac20` passed main verification and GitHub Pages deployment ([#51982769379](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982769379), [#51982769396](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982769396)). Post-deploy responsive browser QA, Lighthouse and live-site monitoring passed ([#51982863705](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982863705), [#51982863768](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982863768), [#51982863809](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982863809)). The authentic preview job then refreshed 8/8 live screenshots, regenerated responsive AVIF/WebP variants while preserving source captures, and deployed screenshot-only commit `f11750a7a725e009fc5a77eedac57accb9894495` successfully ([capture #51982863704](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982863704), [deployment #51983223285](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51983223285)).
+The homepage is release-verified and deployed on GitHub Pages. The latest homepage audit/code change is `e040568874bafd0e3f42a3aecec01f801ef39486`; its main verification [#51984816728](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984816728) and Pages deployment [#51984816726](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984816726) passed. Responsive browser QA [#51984894334](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984894334), Lighthouse [#51984894278](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984894278), live-site monitoring [#51984894296](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984894296), and the expanded clean-profile runtime audit [#51984816729](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984816729) all passed. The preview job recaptured all eight application screens and rebuilt responsive variants while preserving source masters ([capture #51984894405](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984894405)); screenshot/assets commit `15e36997977d5161b172915a103c7e1e61ab51b9` was deployed successfully by [#51985203582](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51985203582)).
 
 This is **not certified as 100% complete**. Automated homepage implementation is current; the remaining work is evidence that cannot be inferred from a homepage build: physical-device and manual assistive-technology review, clean-profile runtime privacy traces for linked applications, independent domain/product correctness reviews and ongoing maintenance.
 
@@ -810,3 +812,30 @@ The corrected linked-app runtime audit [#51981420114](https://github.com/leenusd
 ### Remaining gates
 
 PDF Utils real-file fidelity and operation-specific network review; Gazette Desk archive completeness/provenance/backup/security and CSP remediation; MeshSpace model import/export; GuitarLab curriculum correctness; PixelCutout representative image-quality review; Salary Calculator independent formula/effective-date/applicability review; exact deployed-app revision attestation. Physical Android/iOS and manual screen-reader testing remain deferred at the owner's request and **Not tested**. Homepage automation and the bounded linked-app audit do not close these product-specific gates.
+
+
+## Continuation update — 26 December 2026 (PDF Utils runtime probe and preview refresh)
+
+**Latest homepage audit/code commit:** `e040568874bafd0e3f42a3aecec01f801ef39486`. **Latest deployed preview/assets commit:** `15e36997977d5161b172915a103c7e1e61ab51b9`. All implementation and documentation changes in this continuation are confined to this homepage repository; linked app repositories remain read-only.
+
+### Expanded clean-profile runtime evidence
+
+- [x] Homepage-owned synthetic PDF probe merged in [PR #251](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/251). It creates a generated one-page PDF, opens PDF Utils' text-export tool, uploads only that synthetic fixture into the browser, verifies the extracted preview and verifies the downloaded TXT contents. Its fixture header and cross-reference offsets are covered by unit tests.
+- [x] Exact-head PR verification passed: [#51984578644](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984578644). Main verification [#51984816728](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984816728) and GitHub Pages deployment [#51984816726](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984816726) passed for code/audit commit `e040568874bafd0e3f42a3aecec01f801ef39486`.
+- [x] Eight-app clean-profile runtime audit [#51984816729](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984816729), artifact ID `17926049703`, passed. All eight app home pages returned HTTP 200 with zero uncaught page errors. All sampled GuitarLab routes (7/7) and PDF Utils base-path routes (3/3) returned HTTP 200.
+- [x] PDF Utils source HEAD observed for traceability: `7e0c3c1e5b8f6a0721d011d1cc612387bb7aa61c`. Its root page had zero console/page errors in this run. The synthetic local text extraction and TXT download passed; the interaction observed 9 requests, zero third-party requests, zero request bodies, and a 54-byte downloaded TXT file containing the expected marker. The `/pdf-utils/advanced`, `/pdf-utils/protect-pdf`, and `/pdf-utils/unlock-pdf` routes each returned HTTP 200 with zero third-party requests and zero request bodies.
+- [x] The same bounded audit re-passed PixelForge autosave/restore, explicit recovery deletion, PNG/editable-project export; PixelCutout manual colour removal and AI inference; and Salary Calculator synthetic arithmetic/reset. PixelCutout's 12 third-party AI asset/runtime requests were limited to Hugging Face model hosts and jsDelivr ONNX Runtime assets; zero unexpected third-party origin and zero request bodies were observed.
+- [x] The run again found the Gazette Desk CSP issue: home page HTTP 200, zero uncaught page errors, and one console error for a blocked inline script at root document line 6. The linked source inspection and safe app-owner remediation are recorded above. No linked application source was changed.
+
+**Scope boundary:** this proves one generated text-export workflow, not real-world PDF fidelity, all 16 app tools, upload privacy for all formats or universal PDF reader compatibility. PDF Utils still requires representative real-file testing and broader operation-specific network review; its separately documented desktop-reader acceptance and broad corpus work remain open. The observed repository HEAD is not proof of the exact deployed code revision.
+
+### Latest authentic screenshot refresh and stale ImgBot proposals
+
+- [x] Capture workflow [#51984894405](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984894405) refreshed all 8/8 live project screenshots (all returned HTTP 200), then regenerated responsive AVIF/WebP variants. The optimizer reported `originalsPreserved: true`; source JPEG masters remain distinct from responsive derivatives.
+- [x] Screenshot/assets commit `15e36997977d5161b172915a103c7e1e61ab51b9` was deployed by [#51985203582](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51985203582) successfully.
+- [x] Closed stale [ImgBot PR #252](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/252) without merging. It was based on the earlier `e040568...` snapshot and replaced all eight newly captured source JPEGs with different blobs. The older [PR #246](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/246) was also closed unmerged for the same source-master preservation reason.
+- [x] Responsive QA [#51984894334](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984894334), Lighthouse [#51984894278](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984894278), and live-site monitor [#51984894296](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984894296) passed for the code/audit release.
+
+### Remaining gates
+
+PDF Utils representative real-file fidelity, broader tool/operation network review and manual desktop-reader interoperability; Gazette Desk archive completeness/provenance/backup/security plus the app-owner CSP fix; MeshSpace model import/export; GuitarLab curriculum correctness; PixelCutout representative image-quality review; Salary Calculator independent formula/effective-date/applicability review; exact deployed-app revision attestation. Physical Android/iOS and manual screen-reader testing remain deferred and **Not tested**. Homepage runtime automation remains bounded and is not a product-wide privacy certification.
