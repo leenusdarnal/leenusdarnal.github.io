@@ -143,6 +143,23 @@ export function sanitizeRequestUrl(value) {
   };
 }
 
+export function sanitizeDiagnosticText(value) {
+  return String(value ?? '')
+    .replace(/https?:\\/\\/[^\\s"'<>]+/gi, (raw) => {
+      try {
+        const url = new URL(raw.replace(/[),.;]+$/, ''));
+        return sanitizeRequestUrl(url.href).origin + sanitizeRequestUrl(url.href).pathname;
+      } catch {
+        return '[url-redacted]';
+      }
+    })
+    .replace(/\\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|glpat-[A-Za-z0-9_-]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|npm_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,})\\b/gi, '[secret-redacted]')
+    .replace(/\\bBearer\\s+\\S+/gi, 'Bearer [redacted]')
+    .replace(/([?&](?:token|key|secret|signature|auth|code)=)[^&\\s]+/gi, '$1[redacted]')
+    .replace(/eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+/g, '[jwt-redacted]')
+    .slice(0, 500);
+}
+
 export function summarizeStorageSnapshot(snapshot = {}) {
   const sort = (values) => [...new Set(values ?? [])].sort();
   return {
@@ -173,7 +190,7 @@ export function buildRuntimeAuditReport(results, generatedAt = new Date().toISOS
     results: results.map((result) => ({
       ...result,
       storage: summarizeStorageSnapshot(result.storage),
-      requests: result.requests.slice(0, 300),
+      consoleErrors: (result.consoleErrors ?? []).slice(0, 10),\n      pageErrors: (result.pageErrors ?? []).slice(0, 10),\n      requests: result.requests.slice(0, 300),
       responses: result.responses.slice(0, 300),
       interactionScenarios: result.interactionScenarios ?? []
     }))
