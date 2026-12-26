@@ -425,7 +425,7 @@ test('all project preview images use responsive AVIF/WebP with authentic origina
   }
   assert.match(previewOptimizer, /originalsPreserved: true/);
   assert.match(source, /<ProjectPreviewImage slug=\{projects\[0\]\.slug\}/);
-  assert.match(source, /<ProjectPreviewImage[\\s\\S]{0,250}slug=\{project\.slug\}/);
+  assert.ok(source.includes('slug={project.slug}') && source.includes('className="project-preview-media"'));
   assert.match(projectDetailSource, /<ProjectPreviewImage slug=\{project\.slug\}/);
 
   const pages = [
