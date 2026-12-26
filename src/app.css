@@ -2346,3 +2346,103 @@ footer { margin-top: 2.5rem; padding-block: 1.5rem; }
 .hero-tool-footnote {
   font-size: .75rem;
 }
+
+
+/* Authentic preview gallery — every catalogue tile uses an existing project capture. */
+.project-list > .project-row > div > div:first-child {
+  position: relative;
+  height: auto;
+  min-height: 0 !important;
+  max-height: none;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  overflow: hidden;
+  background: var(--panel-soft);
+}
+.project-list > .project-row > div > div:first-child > .project-preview-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0 !important;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--panel-soft);
+  box-shadow: none;
+  transform: none;
+  filter: none;
+  transition: none;
+}
+.project-preview-media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 360ms cubic-bezier(.2,.8,.2,1);
+}
+.project-preview-shade {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(180deg, transparent 0%, rgb(3 10 7 / 18%) 48%, rgb(3 10 7 / 78%) 100%);
+  pointer-events: none;
+}
+.project-preview-meta {
+  position: absolute;
+  right: .85rem;
+  bottom: .8rem;
+  left: .85rem;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: .75rem;
+  color: #f4fbf6;
+  pointer-events: none;
+}
+.project-preview-name {
+  min-width: 0;
+  font-size: .9rem;
+  font-weight: 650;
+  letter-spacing: -.025em;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 40%);
+}
+.project-preview-lifecycle {
+  flex: 0 0 auto;
+  max-width: 60%;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 999px;
+  padding: .3rem .55rem;
+  background: rgb(4 13 9 / 72%);
+  color: #e8f7ed;
+  font-size: .66rem;
+  line-height: 1.25;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-list > .project-row:hover .project-preview-media,
+  .project-list > .project-row:focus-within .project-preview-media {
+    transform: scale(1.035);
+  }
+}
+@media (max-width: 560px) {
+  .project-list > .project-row > div > div:first-child {
+    height: auto;
+    min-height: 0 !important;
+    max-height: none;
+    aspect-ratio: 16 / 10;
+  }
+  .project-preview-meta { right: .7rem; bottom: .7rem; left: .7rem; }
+  .project-preview-name { font-size: .85rem; }
+  .project-preview-lifecycle { font-size: .64rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-preview-media { transition: none; }
+  .project-list > .project-row:hover .project-preview-media,
+  .project-list > .project-row:focus-within .project-preview-media { transform: none; }
+}
