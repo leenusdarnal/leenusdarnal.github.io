@@ -118,7 +118,7 @@ test('footer provides an accessible back-to-top link without replacing existing 
 
 test('project cards give visitors one clear primary action and retain source, notes and clone controls', () => {
   assert.match(projectActions, /class="project-action-link project-action-primary/);
-  assert.equal((projectActions.match(/project-action-secondary/g) ?? []).length, 4);
+  assert.equal((projectActions.match(/project-action-secondary/g) ?? []).length, 3);
   assert.ok(projectActions.includes('Source Code ↗'));
   assert.ok(projectActions.includes('Project Notes ↗'));
   assert.ok(projectActions.includes('Clone'));

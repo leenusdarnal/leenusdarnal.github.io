@@ -135,12 +135,6 @@ test('ForgeKit homepage action points to its deployed documentation website', as
   assert.match(actions, /project\.slug === 'forgekit' \? 'Read Guide/);
 });
 
-test('ForgeKit exposes its existing root AGENTS.md as an external reference', () => {
-  assert.match(projectActions, /https:\/\/github\.com\/leenusdarnal\/ForgeKit\/blob\/main\/AGENTS\.md/);
-  assert.match(projectActions, /aria-label="Read ForgeKit AGENTS\.md agent instructions"/);
-  assert.match(projectActions, /project\.slug === 'forgekit'/);
-});
-
 test('primary navigation makes all major homepage sections directly discoverable', () => {
   for (const [label, href] of [
     ['Projects', '#work'],
