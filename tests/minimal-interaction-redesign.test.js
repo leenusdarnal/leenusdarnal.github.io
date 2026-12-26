@@ -171,7 +171,7 @@ test('micro-interactions are restrained, pointer-enhanced and reduced-motion awa
 });
 
 test('project cards keep one primary action and disclose secondary actions on demand', () => {
-  assert.match(projectActions, /class="project-action-primary[^"]*"/);
+  assert.match(projectActions, /class="[^"]*project-action-primary[^"]*"/);
   assert.match(projectActions, /<details class="project-secondary-actions">/);
   assert.match(projectActions, /<summary>More options/);
   assert.match(projectActions, /Source Code/);
