@@ -220,9 +220,7 @@
         <p class="w-full max-w-xs text-sm leading-6 text-[var(--muted)] sm:w-auto">A growing collection of useful tools, side projects and experiments.</p>
       </div>
 
-      <LabControls projects={[...projects]} onToggleTheme={toggleTheme} />
-
-      <article data-project-card data-category={projects[0].categories.join(' ')} aria-labelledby="project-featured-title" aria-describedby="project-featured-description" class="home-project-card home-project-card--featured project-card group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--panel)] transition duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--accent)_55%,var(--line))]">
+            <article data-project-card data-category={projects[0].categories.join(' ')} aria-labelledby="project-featured-title" aria-describedby="project-featured-description" class="home-project-card home-project-card--featured project-card group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--panel)] transition duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--accent)_55%,var(--line))]">
         <div class="grid lg:grid-cols-[1.12fr_0.88fr]">
           <div aria-hidden="true" class="relative flex min-h-[220px] items-center justify-center overflow-hidden bg-[var(--panel-soft)] p-5 sm:min-h-[300px] lg:min-h-[370px]">
             {#if projects[0].caseStudy.previewImage}
@@ -372,6 +370,10 @@
             </div>
           </article>
         {/each}
+      </div>
+
+      <div class="lab-controls-placement">
+        <LabControls projects={[...projects]} onToggleTheme={toggleTheme} />
       </div>
     </section>
     {/if}
