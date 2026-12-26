@@ -108,7 +108,7 @@ test('PDF Utils is listed as an early-access local PDF workspace with explicit l
   assert.match(projectsSource, /Secure redaction is not implemented/);
   assert.match(projectsSource, /operation-level network traces during actual file processing remain pending/);
   assert.match(projectActions, /project\.slug === 'pdf-utils' \? 'Open Workspace/);
-  assert.match(source, /project\.visual === 'pdfutils'/);
+  assert.ok(projectsSource.includes("previewImage: '/images/project-previews/pdf-utils.jpg'"));
   assert.match(projectDetailSource, /project\.slug === 'pdf-utils' \? 'Early-access workspace'/);
   assert.ok(html.includes('PDF Utils'));
   assert.ok(html.includes('https://leenusdarnal.github.io/pdf-utils/'));
@@ -122,7 +122,7 @@ test('Gazette Desk is an owner-approved public research preview with source and 
   assert.match(projectsSource, /not proof of historical completeness/);
   assert.match(projectsSource, /not an official Government of Sikkim website/i);
   assert.ok(projectActions.includes("project.slug === 'gazette-desk' ? 'Search Gazettes"));
-  assert.ok(source.includes("project.visual === 'gazette'"));
+  assert.ok(projectsSource.includes("previewImage: '/images/project-previews/gazette-desk.jpg'"));
   assert.ok(html.includes('Gazette Desk'));
   assert.ok(html.includes('https://gazette-desk.vercel.app/'));
 });
@@ -1217,7 +1217,7 @@ test('new project entries reflect their source repository scope and maturity', a
   assert.ok(projectsSource.includes('152 lesson records'));
   assert.ok(projectsSource.includes('human musical review'));
   assert.ok(projectsSource.includes('cloud learner-data synchronisation is not enabled'));
-  assert.ok(source.includes("project.visual === 'guitar'"));
+  assert.ok(projectsSource.includes("previewImage: '/images/project-previews/guitarlab.jpg'"));
 
   const architectureExperiments = await readFile(new URL('../src/lib/ArchitectureExperiments.svelte', import.meta.url), 'utf8');
   assert.ok(architectureExperiments.includes("name: 'Bible Study'"));
@@ -1236,7 +1236,7 @@ test('ForgeKit is listed as a guide-first engineering project, not a hosted appl
   assert.match(projectsSource, /language-agnostic, guide-first project-starting methodology/);
   assert.match(projectsSource, /Five reusable agent skills/);
   assert.match(projectsSource, /not a runnable application or code generator/);
-  assert.match(source, /project\.visual === 'forgekit'/);
+  assert.ok(projectsSource.includes("previewImage: '/images/project-previews/forgekit.jpg'"));
   assert.match(projectActions, /project\.slug === 'forgekit' \? 'Read Guide/);
   assert.match(projectDetailSource, /project\.slug === 'forgekit' \? 'TechArticle'/);
 });
@@ -1248,7 +1248,7 @@ test('MeshSpace is a featured live 3D workspace with documented format and stora
   assert.match(projectsSource, /GLB\/GLTF, OBJ and STL model import with an 80 MB per-file limit/);
   assert.match(projectsSource, /does not generate closed section caps/);
   assert.match(projectsSource, /not an independent clean-profile network or storage certification/);
-  assert.match(source, /project\.visual === 'meshspace'/);
+  assert.ok(projectsSource.includes("previewImage: '/images/project-previews/meshspace.jpg'"));
   assert.match(projectActions, /project\.slug === 'meshspace' \? 'Open Viewer/);
 });
 
