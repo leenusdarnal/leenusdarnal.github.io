@@ -211,7 +211,7 @@ test('PixelForge runtime audit verifies explicit recovery deletion and its data 
   assert.match(scenario, /offlineCachePreserved/);
   assert.match(scenario, /cacheNamesBefore/);
   assert.match(scenario, /cacheNamesAfter/);
-  assert.match(scenario, /Number\\(values\\[1\\]\\.textContent/);
+  assert.ok(scenario.includes('Number(values[1].textContent?.trim()) > 0'));
   const pixelForgeFlowStart = script.indexOf("if (target.name === 'PixelForge Studio'");
   const pixelForgeFlowEnd = script.indexOf("if (target.name === 'PixelCutout'", pixelForgeFlowStart);
   const pixelForgeFlow = script.slice(pixelForgeFlowStart, pixelForgeFlowEnd);
