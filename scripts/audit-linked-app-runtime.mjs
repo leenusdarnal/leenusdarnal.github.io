@@ -740,6 +740,18 @@ async function main() {
       }
       lines.push('');
     }
+    if (result.consoleErrors?.length || result.pageErrors?.length) {
+      lines.push('**Sanitized browser diagnostics (message capped at 500 characters; source query values removed):**', '');
+      for (const diagnostic of result.consoleErrors ?? []) {
+        lines.push('- Console error: ' + diagnostic.message +
+          (diagnostic.source ? ' (' + diagnostic.source.origin + diagnostic.source.pathname +
+            (diagnostic.lineNumber !== null ? ':' + diagnostic.lineNumber : '') + ')' : ''));
+      }
+      for (const diagnostic of result.pageErrors ?? []) {
+        lines.push('- Uncaught page error: ' + diagnostic);
+      }
+      lines.push('');
+    }
     lines.push('| Method | Origin | Path | Query keys | Type | Body present | Body bytes |');
     lines.push('| --- | --- | --- | --- | --- | --- | ---: |');
     for (const request of result.requests) {
