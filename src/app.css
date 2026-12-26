@@ -2616,3 +2616,49 @@ footer { margin-top: 2.5rem; padding-block: 1.5rem; }
 main > :is(#work, #updates, #experiments, #space, #faq, #about, #contact) {
   scroll-margin-top: 5rem;
 }
+
+
+/* Progressive disclosure keeps the first screen focused while retaining every secondary section. */
+.quiet-disclosure-section {
+  margin-block: 1.25rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.quiet-disclosure {
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: var(--panel);
+}
+.quiet-disclosure > summary {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+  padding: .8rem 1rem;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.quiet-disclosure > summary::-webkit-details-marker { display: none; }
+.quiet-disclosure > summary span {
+  color: var(--accent);
+  font-size: 1.1rem;
+  transition: transform 160ms ease;
+}
+.quiet-disclosure[open] > summary { border-bottom: 1px solid var(--line); }
+.quiet-disclosure[open] > summary span { transform: rotate(45deg); }
+.quiet-disclosure > summary:hover { color: var(--accent); }
+.quiet-disclosure > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: .75rem;
+}
+.quiet-disclosure-content { padding: clamp(1rem, 3vw, 1.75rem); }
+.quiet-disclosure-content > section:first-child { padding-top: 0; }
+.quiet-disclosure-content > section:last-child { padding-bottom: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .quiet-disclosure > summary span { transition: none; }
+}
