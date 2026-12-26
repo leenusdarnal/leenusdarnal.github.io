@@ -59,6 +59,50 @@ export const RUNTIME_AUDIT_TARGETS = [
   }
 ];
 
+export function createSyntheticTriangleGlbFixture(generator = 'Homepage clean-profile runtime audit') {
+  const binary = Buffer.alloc(44);
+  binary.writeUInt16LE(0, 0);
+  binary.writeUInt16LE(1, 2);
+  binary.writeUInt16LE(2, 4);
+  const positions = [0, 0, 0, 1, 0, 0, 0, 1, 0];
+  positions.forEach((value, index) => binary.writeFloatLE(value, 8 + index * 4));
+
+  const document = {
+    asset: { version: '2.0', generator },
+    buffers: [{ byteLength: binary.length }],
+    bufferViews: [
+      { buffer: 0, byteOffset: 0, byteLength: 6, target: 34963 },
+      { buffer: 0, byteOffset: 8, byteLength: 36, target: 34962 }
+    ],
+    accessors: [
+      { bufferView: 0, componentType: 5123, count: 3, type: 'SCALAR', min: [0], max: [2] },
+      { bufferView: 1, componentType: 5126, count: 3, type: 'VEC3', min: [0, 0, 0], max: [1, 1, 0] }
+    ],
+    meshes: [{ primitives: [{ attributes: { POSITION: 1 }, indices: 0 }] }],
+    nodes: [{ mesh: 0 }],
+    scenes: [{ nodes: [0] }],
+    scene: 0
+  };
+  const json = Buffer.from(JSON.stringify(document));
+  const jsonLength = Math.ceil(json.length / 4) * 4;
+  const jsonChunk = Buffer.alloc(jsonLength, 0x20);
+  json.copy(jsonChunk);
+
+  const totalLength = 12 + 8 + jsonChunk.length + 8 + binary.length;
+  const glb = Buffer.alloc(totalLength);
+  glb.writeUInt32LE(0x46546c67, 0);
+  glb.writeUInt32LE(2, 4);
+  glb.writeUInt32LE(totalLength, 8);
+  glb.writeUInt32LE(jsonChunk.length, 12);
+  glb.writeUInt32LE(0x4e4f534a, 16);
+  jsonChunk.copy(glb, 20);
+  const binaryHeader = 20 + jsonChunk.length;
+  glb.writeUInt32LE(binary.length, binaryHeader);
+  glb.writeUInt32LE(0x004e4942, binaryHeader + 4);
+  binary.copy(glb, binaryHeader + 8);
+  return glb;
+}
+
 export function createSyntheticTextPdfFixture() {
   const fixtureText = 'PDF Utils local runtime audit fixture';
   const contentStream = 'BT /F1 18 Tf 72 720 Td (' + fixtureText + ') Tj ET';
@@ -206,7 +250,7 @@ export function buildRuntimeAuditReport(results, generatedAt = new Date().toISOS
       'Each application was opened in a new browser context with an empty cookie jar and fresh browser storage.',
       'For each linked application, the latest public default-branch commit SHA is captured as source context. This is not proof of the exact code revision currently deployed at the live URL.',
       'This run records initial page-load requests and storage inventories for all eight featured applications; it also follows seven public GuitarLab routes and three public PDF Utils routes when configured.',
-      'Deep synthetic interactions cover PixelForge local recovery/restore, explicit recovery deletion and PNG/editable-project exports; PixelCutout manual colour removal and AI model download/inference; Salary Calculator arithmetic/reset; and one PDF Utils text-extraction/download workflow using a generated single-page PDF. These are representative probes, not full product certification.',
+      'Deep synthetic interactions cover PixelForge local recovery/restore, explicit recovery deletion and PNG/editable-project exports; MeshSpace private GLB import, local-library reopen and removal; PixelCutout manual colour removal and AI model download/inference; Salary Calculator arithmetic/reset; and one PDF Utils text-extraction/download workflow using a generated single-page PDF. These are representative probes, not full product certification.',
       'All images, documents and salary amounts are generated test content. The PixelCutout AI workflow records approved Hugging Face model and ONNX Runtime CDN origins plus request counts; it does not record model or image payloads.',
       'Request bodies, cookie values, authorization headers, local-storage values and page text are never recorded.',
       'URL query values and fragments are discarded; only query parameter names are retained. Token-like, UUID and high-entropy path segments are replaced with [redacted].',
