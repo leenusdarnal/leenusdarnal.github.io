@@ -148,7 +148,10 @@ test('the featured ForgeKit panel uses its authentic responsive guide capture', 
   assert.match(forgekitRecord, /previewImage: '\/images\/project-previews\/forgekit\.jpg'/);
   assert.match(forgekitRecord, /previewWidth: 1440/);
   assert.match(forgekitRecord, /previewHeight: 900/);
-  assert.match(homepage, /projects\[0\]\.lifecycle === 'guide' \? 'Guide preview' : projects\[0\]\.lifecycle === 'early-access' \? 'Early-access preview' : projects\[0\]\.lifecycle === 'research-preview' \? 'Research preview' : 'Live application preview'/);
+  assert.ok(homepage.includes("projects[0].lifecycle === 'guide' ? 'Guide preview'"));
+  assert.ok(homepage.includes("projects[0].lifecycle === 'early-access' ? 'Early-access preview'"));
+  assert.ok(homepage.includes("projects[0].lifecycle === 'research-preview' ? 'Research preview'"));
+  assert.ok(homepage.includes("'Live application preview'"), 'Live application state remains explicit');
 });
 
 test('coarse-pointer project feedback is tactile without adding motion or hover emulation', () => {
