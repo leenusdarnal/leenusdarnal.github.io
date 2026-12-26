@@ -21,7 +21,7 @@ A personal homepage and maker's notebook built with SvelteKit, Svelte 5 and Tail
 
 ## Agent guidance
 
-Repository-specific contribution and automation constraints are documented in [AGENTS.md](./AGENTS.md). These instructions apply only to this homepage repository; linked project repositories remain read-only.
+Homepage agent instructions are adapted from ForgeKit's [agent-instructions template](https://github.com/leenusdarnal/ForgeKit/blob/main/templates/agent-instructions.md) and [First Project Workflow](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/FIRST-PROJECT-WORKFLOW.md), then tailored to this repository's visitor experience and strict project read-only boundary. See [AGENTS.md](./AGENTS.md). The ForgeKit repository itself remains read-only.
 
 ## Development
 
