@@ -51,3 +51,15 @@ test('major homepage sections use one continuous numbering sequence', () => {
   assert.match(config, /eyebrow: '04 \/ A LITTLE ABOUT ME'/);
   assert.match(config, /eyebrow: '05 \/ SAY HELLO'/);
 });
+
+
+test('project repository activity snapshots are dated and checked against their source commit', () => {
+  const snapshots = [...projects.matchAll(/lastCommitAt: '([^']+)',\\s*lastCommitCheckedAt: '([^']+)',[\\s\\S]*?slug: '([^']+)'/g)]
+    .map(([, commitAt, checkedAt, slug]) => ({ commitAt, checkedAt, slug }));
+  assert.equal(snapshots.length, 8, 'All eight curated projects have a repository activity snapshot');
+  for (const item of snapshots) {
+    assert.ok(Number.isFinite(Date.parse(item.commitAt)), item.slug + ' has a valid latest commit timestamp');
+    assert.ok(item.checkedAt >= item.commitAt.slice(0, 10), item.slug + ' snapshot date is not earlier than the latest commit');
+  }
+  assert.match(projects, /\\.sort\\(\\(a, b\\) => Number\\(b\\.slug === 'forgekit'\\) - Number\\(a\\.slug === 'forgekit'\\) \\|\\| Date\\.parse\\(b\\.lastCommitAt\\) - Date\\.parse\\(a\\.lastCommitAt\\)\\)/);
+});
