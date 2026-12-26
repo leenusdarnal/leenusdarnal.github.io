@@ -394,3 +394,28 @@ The same run re-passed PixelForge local autosave/reload/restore, explicit recove
 **Gazette Desk remains an open CSP finding:** one console error reports that the root inline script is blocked by `script-src`; the page still returned HTTP 200 with zero uncaught page errors. Source review identified its early theme bootstrap in `src/app.html`. The app owner should move it to an early same-origin external script or authorize its exact stable hash/nonce. Broad `unsafe-inline` is not recommended. No linked application repository was edited.
 
 **Limits / remaining evidence:** PDF Utils real-world files, broader operation-specific uploads/exports and independent desktop-reader results remain unverified. Gazette Desk archive completeness, provenance, backup/security and CSP remediation remain open. MeshSpace model import/export, GuitarLab curriculum accuracy, PixelCutout representative image quality, Salary Calculator independent formula/effective-date/applicability, and exact deployed-app revision attestation remain open. Physical Android/iOS and manual screen-reader checks remain deferred and **Not tested**. Request metadata and names-only storage inventories are bounded observations, not a complete privacy certification.
+
+
+## MeshSpace synthetic personal-library and viewport-export runtime evidence — 26 December 2026
+
+The homepage-owned clean-profile runtime audit [#51987272513](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987272513) passed on homepage code/audit SHA `cb634de51549fc5b2b1f0bc0e6fc5cdaf9cf0ee5`; artifact ID `17927806084`.
+
+| Observation | Result |
+|---|---|
+| MeshSpace home page | HTTP 200; zero page errors; zero console errors |
+| Initial-load requests | 58; zero third-party requests |
+| Synthetic private GLB import | Passed; generated three-vertex GLB 2.0 fixture only |
+| Device-local IndexedDB save and reopen | Passed |
+| Offline reopen of saved model | Passed with browser network disabled |
+| Viewport image export | Passed; 15,816-byte PNG with valid signature and app success notice |
+| Explicit local-library removal | Passed; no saved model remained in the visible library |
+| Requests during full synthetic interaction | 0 total; 0 third-party; 0 with bodies; 0 POST/PUT/PATCH mutations |
+| Storage inventory | IndexedDB database name `meshspace-library`; keys/values are not recorded |
+
+The observed source HEAD was `9a3e86251e31f75f500b7b64f30e990c10fc72e9` for traceability only; it is not an attestation of the exact deployed application revision. The test verifies a single generated GLB workflow and one rendered viewport PNG. It does not prove compatibility with every real GLB/GLTF/OBJ/STL file, large-model resource safety, or 3D mesh-file export. The UI's Export image action is a viewport PNG snapshot, not an exported model.
+
+### GuitarLab source-consistency observation (read-only)
+
+At GuitarLab source HEAD `c6d69797133ca49c9dad6ceb30376968e9668c00`, the active manifest `content/curriculum/release.json` and `docs/CURRICULUM_DOCUMENTATION_INDEX.md` both name `curriculum-v1.0.19`; `docs/CURRICULUM.md` still names `curriculum-v1.0.13` in its opening paragraph. This is a documentation discrepancy for the linked repository owner to reconcile. No GuitarLab source was changed. Its tracker describes 152 authored lessons, 608 exercises, 393 mappings and 35 skills, while qualified musical/pedagogical/playability/ergonomic/accessibility review and mapping/prerequisite/assessment-profile decisions remain open. Structural validation does not establish musical correctness.
+
+**Scope:** this is bounded synthetic runtime evidence, not complete privacy certification, multi-format model acceptance or physical-device testing. Physical Android/iOS and manual screen-reader testing remain deferred / **Not tested**.

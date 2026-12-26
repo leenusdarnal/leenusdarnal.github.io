@@ -4,8 +4,8 @@
 **Repository:** https://github.com/leenusdarnal/leenusdarnal.github.io  
 **Default branch at checkpoint:** `main`  
 **Production code/assets checkpoint at start of this continuation:** `f11750a7a725e009fc5a77eedac57accb9894495`  
-**Latest homepage audit/code commit:** `e040568874bafd0e3f42a3aecec01f801ef39486`  
-**Latest deployed preview/assets commit:** `15e36997977d5161b172915a103c7e1e61ab51b9`  
+**Latest homepage audit/code commit:** `cb634de51549fc5b2b1f0bc0e6fc5cdaf9cf0ee5`  
+**Latest deployed preview/assets commit:** `ddd1f6568965fffdd2a22a6f4b624758d1d5a880`  
 **Historical baseline (11 November):** `8ce2c9813018d4ac141f82edf40c71bf8315dec5`  
 **Production URL:** https://leenusdarnal.github.io/  
 **Purpose:** Resume implementation later without repeating discovery or treating unverified work as complete.  
@@ -13,7 +13,7 @@
 
 ## Executive status
 
-The homepage is release-verified and deployed on GitHub Pages. The latest homepage audit/code change is `e040568874bafd0e3f42a3aecec01f801ef39486`; its main verification [#51984816728](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984816728) and Pages deployment [#51984816726](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984816726) passed. Responsive browser QA [#51984894334](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984894334), Lighthouse [#51984894278](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984894278), live-site monitoring [#51984894296](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984894296), and the expanded clean-profile runtime audit [#51984816729](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984816729) all passed. The preview job recaptured all eight application screens and rebuilt responsive variants while preserving source masters ([capture #51984894405](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51984894405)); screenshot/assets commit `15e36997977d5161b172915a103c7e1e61ab51b9` was deployed successfully by [#51985203582](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51985203582)).
+The homepage is release-verified and deployed on GitHub Pages. The latest homepage audit/code change is `cb634de51549fc5b2b1f0bc0e6fc5cdaf9cf0ee5`; main verification [#51987272503](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987272503), Pages deployment [#51987272495](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987272495), and expanded clean-profile runtime audit [#51987272513](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987272513) passed. Responsive browser QA [#51987391993](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987391993), live-site monitoring [#51987392007](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987392007), and Lighthouse [#51987392029](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987392029) also passed. The authentic preview job [#51987392048](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987392048) recaptured all eight project screens (HTTP 200) and rebuilt responsive variants while preserving source masters; screenshot/assets commit `ddd1f6568965fffdd2a22a6f4b624758d1d5a880` was deployed successfully by [#51987742754](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987742754).
 
 This is **not certified as 100% complete**. Automated homepage implementation is current; the remaining work is evidence that cannot be inferred from a homepage build: physical-device and manual assistive-technology review, clean-profile runtime privacy traces for linked applications, independent domain/product correctness reviews and ongoing maintenance.
 
@@ -839,3 +839,39 @@ PDF Utils real-file fidelity and operation-specific network review; Gazette Desk
 ### Remaining gates
 
 PDF Utils representative real-file fidelity, broader tool/operation network review and manual desktop-reader interoperability; Gazette Desk archive completeness/provenance/backup/security plus the app-owner CSP fix; MeshSpace model import/export; GuitarLab curriculum correctness; PixelCutout representative image-quality review; Salary Calculator independent formula/effective-date/applicability review; exact deployed-app revision attestation. Physical Android/iOS and manual screen-reader testing remain deferred and **Not tested**. Homepage runtime automation remains bounded and is not a product-wide privacy certification.
+
+## Continuation update — 26 December 2026 (MeshSpace offline library / PNG export and GuitarLab source consistency)
+
+**Latest homepage audit/code commit:** `cb634de51549fc5b2b1f0bc0e6fc5cdaf9cf0ee5`. **Latest deployed preview/assets commit:** `ddd1f6568965fffdd2a22a6f4b624758d1d5a880`. Work in this update is limited to `leenusdarnal/leenusdarnal.github.io`; linked application repositories were inspected read-only.
+
+### MeshSpace local-library and viewport export evidence
+
+- [x] Homepage-owned generated GLB scenario merged through [PR #255](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/255), then expanded through [PR #256](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/256). Main verification [#51987272503](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987272503) and GitHub Pages deployment [#51987272495](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987272495) passed.
+- [x] Clean-profile runtime audit [#51987272513](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987272513), artifact ID `17927806084`, passed on the merged code. MeshSpace root returned HTTP 200 with zero page errors, zero console errors and zero third-party requests during initial load.
+- [x] In a fresh browser profile the audit generated a minimal three-vertex GLB 2.0 fixture, imported it, verified the device-local save confirmation, reopened it from the local library, disabled network and reopened it offline, then removed it.
+- [x] The visible **Export image** action produced a PNG file with a valid PNG signature and size of 15,816 bytes. The app showed its PNG-save confirmation. This is a rendered viewport snapshot, **not** a 3D mesh/model-file export.
+- [x] The entire interaction recorded zero network requests, zero third-party requests, zero request bodies and zero POST/PUT/PATCH mutations. The storage inventory recorded the `meshspace-library` IndexedDB database name; after removal, no personal model remained in the library. Storage inventory records names only, not stored values.
+- [x] The source HEAD observed for traceability was `9a3e86251e31f75f500b7b64f30e990c10fc72e9`. This is not proof that the exact same revision was deployed at the public URL.
+
+**Scope boundary:** one generated GLB import/local-library round-trip, one offline reopen and one viewport PNG download passed. This does not verify all model formats, real-world complex-model fidelity, performance/resource limits, or 3D model-file export; no such export was found in the inspected MeshSpace UI/source. Any future claim about model export must wait for a separate implementation and test. Physical-device acceptance remains separately deferred.
+
+### GuitarLab read-only source consistency finding
+
+Read-only inspection of `leenusdarnal/guitarlab` at source HEAD `c6d69797133ca49c9dad6ceb30376968e9668c00` found a documentation version mismatch:
+
+- `content/curriculum/release.json` declares active immutable release `curriculum-v1.0.19` (published 11 December 2026).
+- `docs/CURRICULUM_DOCUMENTATION_INDEX.md` also names v1.0.19 as active and identifies the manifest and lesson JSON files as authoritative sources.
+- `docs/CURRICULUM.md` still says in its opening status paragraph that the active machine-readable release is `curriculum-v1.0.13`. That overview is stale relative to the manifest and source-of-truth index; the GuitarLab owner should reconcile it to v1.0.19 or point readers directly to the authoritative manifest.
+- The curriculum audit tracker reports 152 lessons, 608 exercises, 393 lesson-to-skill associations and 35 stable skills. These are structural source counts, not qualified teaching approval. Qualified musical/pedagogical/playability/ergonomic/accessibility review, mapping dispositions, prerequisite decisions and draft assessment-profile review remain open; Year 4 remains proposal-only.
+
+No GuitarLab file was changed. Do not independently certify music correctness from schema validation, lesson counts or CI.
+
+### Latest homepage QA and preview refresh
+
+- [x] Responsive browser QA [#51987391993](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987391993), live-site monitoring [#51987392007](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987392007), and Lighthouse [#51987392029](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987392029) passed for code commit `cb634de...`.
+- [x] Authentic preview workflow [#51987392048](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987392048) captured all eight live app previews with HTTP 200, generated responsive AVIF/WebP variants and recorded `originalsPreserved: true`. The resulting screenshot-only commit `ddd1f6568965fffdd2a22a6f4b624758d1d5a880` deployed successfully via [#51987742754](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51987742754).
+- [x] All open PRs were cleared at this checkpoint. Stale ImgBot PRs #246, #252 and #254 were closed without merging because each would replace the newly captured JPEG source masters with older compressed blobs; responsive derivatives remain generated separately.
+
+### Remaining gates
+
+PDF Utils representative real-file fidelity, broader tool/operation network review and manual desktop-reader interoperability; Gazette Desk archive completeness/provenance/backup/security and app-owner CSP remediation; MeshSpace multi-format real-file import/fidelity and any future 3D model-file export (not implemented/verified); GuitarLab app-owner correction of the stale v1.0.13 overview and qualified musical/pedagogical review; PixelCutout representative image-quality review; Salary Calculator independent formula/effective-date/applicability review; and exact deployed-app revision attestation. Physical Android/iOS and manual screen-reader testing remain deferred and **Not tested**. Homepage automation is bounded and is not a product-wide privacy certification.
