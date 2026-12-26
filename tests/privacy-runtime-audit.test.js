@@ -36,7 +36,12 @@ test('runtime audit covers all eight featured linked applications', () => {
   assert.deepEqual(guitarLab.additionalRoutes, [
     '/learn', '/practice', '/tools', '/skills', '/repertoire', '/onboarding', '/settings/data'
   ]);
-  assert.deepEqual(pdfUtils.additionalRoutes, ['/advanced', '/protect-pdf', '/unlock-pdf']);
+  assert.deepEqual(pdfUtils.additionalRoutes, ['advanced', 'protect-pdf', 'unlock-pdf']);
+  assert.deepEqual(pdfUtils.additionalRoutes.map((path) => new URL(path, pdfUtils.url).pathname), [
+    '/pdf-utils/advanced',
+    '/pdf-utils/protect-pdf',
+    '/pdf-utils/unlock-pdf'
+  ]);
 });
 
 test('source HEAD lookup records the latest public default-branch SHA without retaining response data', async () => {
@@ -58,6 +63,20 @@ test('source HEAD lookup records the latest public default-branch SHA without re
   assert.deepEqual(result, {
     status: 'observed',
     sha: 'a'.repeat(40),
+    observedAt: '2026-12-26T00:00:00.000Z'
+  });
+});
+
+test('source HEAD lookup accepts GitHub SHA-256 object identifiers', async () => {
+  const sha = 'c'.repeat(64);
+  const result = await lookupRepositoryHead(
+    'leenusdarnal/ForgeKit',
+    async () => ({ ok: true, status: 200, json: async () => [{ sha }] }),
+    () => '2026-12-26T00:00:00.000Z'
+  );
+  assert.deepEqual(result, {
+    status: 'observed',
+    sha,
     observedAt: '2026-12-26T00:00:00.000Z'
   });
 });

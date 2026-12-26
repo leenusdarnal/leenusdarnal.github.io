@@ -49,7 +49,7 @@ export const RUNTIME_AUDIT_TARGETS = [
     repository: 'leenusdarnal/pdf-utils',
     url: 'https://leenusdarnal.github.io/pdf-utils/',
     expectedOrigin: 'https://leenusdarnal.github.io',
-    additionalRoutes: ['/advanced', '/protect-pdf', '/unlock-pdf']
+    additionalRoutes: ['advanced', 'protect-pdf', 'unlock-pdf']
   },
   {
     name: 'Gazette Desk',
@@ -82,7 +82,7 @@ export async function lookupRepositoryHead(repository, fetcher = globalThis.fetc
 
     const commits = await response.json();
     const sha = commits?.[0]?.sha;
-    if (typeof sha !== 'string' || !/^[a-f0-9]{40}$/i.test(sha)) {
+    if (typeof sha !== 'string' || !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i.test(sha)) {
       return { status: 'invalid_response', sha: null, observedAt };
     }
 
