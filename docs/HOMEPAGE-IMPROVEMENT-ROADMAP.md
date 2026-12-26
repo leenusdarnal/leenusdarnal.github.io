@@ -252,3 +252,14 @@ The source HEADs are recorded with observation times in the runtime artifact, bu
 **Evidence boundary:** the successful PixelForge clear scenario proves only the exercised live workflow; it does not certify every storage/retention/deletion surface or other device. Source HEAD values remain context, not proof of the actual deployed app build. Salary Calculator second review, PixelCutout image-quality review and PDF Utils/Gazette Desk product-specific work remain open.
 
 **Future-phase deferral:** physical Android/iOS and manual screen-reader testing is deferred at the project owner's request and remains Not tested. Continue non-device implementation and validation without reopening that testing scope in this phase.
+
+
+## Release and preview refresh — 26 December 2026 (current checkpoint)
+
+- [x] PR #240 validates persisted theme values strictly as `light` or `dark`; invalid values fall back to system preference. Merged application-code commit: `69adec1a338a3409396f0d782a245665e52b45ca`.
+- [x] Verification [#51970172157](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51970172157) and GitHub Pages deployment [#51970172106](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51970172106) passed.
+- [x] Responsive browser QA [#51970262779](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51970262779), Lighthouse [#51970262645](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51970262645), live-site monitor [#51970262646](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51970262646), and authentic preview capture/optimization [#51970262621](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51970262621) passed.
+- [x] Preview workflow refreshed Meshspace original screenshot and six responsive AVIF/WebP variants in commit `c48534333951c8d605391bbc4150d99c777972fd`.
+- [x] Follow-up GitHub Pages build/deploy [#51970613900](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51970613900) passed. Current main/production SHA: `c48534333951c8d605391bbc4150d99c777972fd`.
+
+**Remaining evidence gates are unchanged:** independent Salary Calculator formula/effective-date review; PixelCutout image-quality review; PDF Utils file-fidelity/network review; Gazette Desk archive/security review; broader linked-app runtime route, storage, retention and deployment-attestation review. Physical Android/iOS and manual screen-reader checks remain deferred and **Not tested**. Green homepage CI does not close these product-specific gates.
