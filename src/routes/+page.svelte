@@ -227,8 +227,10 @@
             {#if projects[0].caseStudy.previewImage}
               <ProjectPreviewImage slug={projects[0].slug} src={projects[0].caseStudy.previewImage} alt="" width={projects[0].caseStudy.previewWidth ?? 1440} height={projects[0].caseStudy.previewHeight ?? 900} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 48vw, 640px" className="absolute inset-0 size-full object-cover object-top" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/15"></div>
-              <div class="absolute left-4 top-4 rounded-xl border border-white/20 bg-black/65 px-3 py-2 text-xs font-medium text-white backdrop-blur sm:left-5 sm:top-5">{projects[0].name}</div>
-              <p class="absolute bottom-4 right-5 rounded-full border border-white/20 bg-black/65 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white backdrop-blur">{projects[0].lifecycle === 'guide' ? 'Guide preview' : 'Live application preview'}</p>
+              <div class="project-preview-meta">
+                <span class="project-preview-name">{projects[0].name}</span>
+                <span class="project-preview-lifecycle">{projects[0].lifecycle === 'guide' ? 'Guide preview' : projects[0].lifecycle === 'early-access' ? 'Early-access preview' : projects[0].lifecycle === 'research-preview' ? 'Research preview' : 'Live application preview'}</span>
+              </div>
             {:else if projects[0].visual === 'meshspace'}
               <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[280px]">
                 <svg viewBox="0 0 240 180" class="h-40 w-56 max-w-full text-[var(--accent)]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -502,9 +504,12 @@
     {/if}
   </main>
 
-  <footer class="flex flex-col justify-between gap-3 py-7 text-xs text-[var(--muted)] sm:flex-row sm:items-center sm:gap-4">
+  <footer class="site-footer flex flex-col justify-between gap-3 py-7 text-xs text-[var(--muted)] sm:flex-row sm:items-center sm:gap-4">
     <span>© {new Date().getFullYear()} {personalSpaceConfig.identity.name}</span>
     <span class="flex items-center gap-2">{personalSpaceConfig.site.builtWith} <span class="text-[var(--accent)]">✳</span></span>
-    <a href={personalSpaceConfig.site.repositoryUrl} target="_blank" rel="noopener noreferrer" class="transition hover:text-[var(--ink)]">View source ↗</a>
+    <div class="flex flex-wrap items-center gap-4">
+      <a href={personalSpaceConfig.site.repositoryUrl} target="_blank" rel="noopener noreferrer" class="footer-link">View source ↗</a>
+      <a href="#top" class="footer-back-to-top" aria-label="Back to top of page">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
   </footer>
 </div>

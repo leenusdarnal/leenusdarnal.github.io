@@ -92,3 +92,24 @@ test('project gallery reuses existing PixelForge, PixelCutout and GuitarLab bran
   assert.ok(styles.includes('.project-preview-wordmark'));
   assert.ok(!homepage.includes('data:image/svg+xml'), 'Do not invent replacement project artwork');
 });
+
+
+test('featured ForgeKit preview uses the same high-contrast name and lifecycle labels as the gallery', () => {
+  const featuredStart = homepage.indexOf('home-project-card--featured');
+  const featuredEnd = homepage.indexOf('home-project-card--standard', featuredStart);
+  const featured = homepage.slice(featuredStart, featuredEnd);
+  assert.ok(featured.includes('class="project-preview-meta"'));
+  assert.ok(featured.includes('class="project-preview-name">{projects[0].name}'));
+  assert.ok(featured.includes('class="project-preview-lifecycle"'));
+  assert.ok(featured.includes("projects[0].lifecycle === 'guide' ? 'Guide preview'"));
+  assert.match(styles, /\.home-project-card--featured \.project-preview-name,[\s\S]*?\.home-project-card--featured \.project-preview-lifecycle/);
+});
+
+test('footer provides an accessible back-to-top link without replacing existing footer information', () => {
+  assert.match(homepage, /<footer class="site-footer/);
+  assert.match(homepage, /href="#top" class="footer-back-to-top" aria-label="Back to top of page"/);
+  assert.ok(homepage.includes('personalSpaceConfig.site.repositoryUrl'));
+  assert.ok(homepage.includes('personalSpaceConfig.site.builtWith'));
+  assert.match(styles, /\.site-footer\s*\{[^}]*border-top:\s*1px solid var\(--line\)/s);
+  assert.match(styles, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.footer-back-to-top/);
+});
