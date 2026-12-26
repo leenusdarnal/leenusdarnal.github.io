@@ -2686,7 +2686,7 @@ main > :is(#work, #updates, #experiments, #space, #faq, #about, #contact) {
   border-radius: 999px;
   background: var(--panel-soft);
   color: var(--muted);
-  font-size: .68rem;
+  font-size: .75rem;
   font-variant-numeric: tabular-nums;
 }
 .project-filter-button:hover,
