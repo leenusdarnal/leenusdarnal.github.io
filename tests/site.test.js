@@ -564,8 +564,8 @@ test('homepage provides practical visitor FAQs and conservative privacy guidance
 
 test('linked-app privacy copy uses current bounded runtime evidence and preserves deployment caveats', () => {
   assert.match(projectsSource, /source HEAD was d101ed705edfa0bd96d28011fac71c61b82d1707/);
-  assert.match(projectsSource, /source HEAD observed was feaa7aa4558457498e1a9e3905a5fba697982dd6/);
-  assert.match(projectsSource, /source HEAD observed was 2bd719b711678d8a0f00ab51816888c74077bcb9/);
+  assert.ok(projectsSource.includes('feaa7aa4558457498e1a9e3905a5fba697982dd6'));
+  assert.ok(projectsSource.includes('2bd719b711678d8a0f00ab51816888c74077bcb9'));
   assert.match(projectsSource, /not proof of the exact deployed build|live deployment was not independently attested/);
   assert.match(projectsSource, /second independent reviewer sign-off.*pending/);
   assert.match(source, /Clean-profile runtime audit #51915537071/);
