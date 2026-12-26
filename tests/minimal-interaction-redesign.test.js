@@ -15,6 +15,14 @@ const [homepage, styles, projects, experiments, config, packageJson, quickStart,
   readFile(new URL('../scripts/check-accessibility.mjs', import.meta.url), 'utf8')
 ]);
 
+test('the section menu targets all major sections and keeps Experiments on a stable anchor', () => {
+  for (const href of ['#work', '#updates', '#experiments', '#space', '#faq', '#about', '#contact']) {
+    assert.ok(config.includes(href), 'Missing section navigation target: ' + href);
+  }
+  assert.ok(experiments.includes('<section id="experiments"'));
+  assert.match(styles, /@media \(min-width: 1200px\)/);
+});
+
 test('the compact catalogue preserves the exact current records and keeps ForgeKit first', () => {
   const expectedSlugs = [
     'pixelforge-studio',
@@ -70,20 +78,21 @@ test('all six source experiments and their architecture disclosures remain in th
   assert.match(experiments, /Source experiment/);
 });
 
-test('six dated updates show the current homepage release while preserving the earlier history', () => {
+test('seven dated updates show the current homepage release while preserving the earlier history', () => {
   assert.match(homepage, /class="updates-list"/);
   assert.match(homepage, /WHAT'S NEW · 26 DEC 2026/);
   for (const heading of [
     'Explore projects through authentic previews',
     'A consistent identity from tab to footer',
+    'Typography and project status are easier to read',
     'Find ForgeKit in the project catalogue',
     'Salary Calculator destination corrected',
     'Preview captures fail independently',
     'Homepage health is reported separately'
   ]) assert.ok(homepage.includes(heading), 'Missing dated update: ' + heading);
-  assert.equal((homepage.match(/class="update-row"/g) ?? []).length, 6);
+  assert.equal((homepage.match(/class="update-row"/g) ?? []).length, 7);
   assert.equal((homepage.match(/datetime="2026-12-15"/g) ?? []).length, 4);
-  assert.equal((homepage.match(/datetime="2026-12-26"/g) ?? []).length, 2);
+  assert.equal((homepage.match(/datetime="2026-12-26"/g) ?? []).length, 3);
   assert.equal((homepage.match(/class="faq-item"/g) ?? []).length, 4);
   for (const question of [
     'Are the tools free to use?',
