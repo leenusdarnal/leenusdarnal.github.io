@@ -5,7 +5,7 @@
  * object rather than duplicating editable copy, links or theme preferences.
  */
 export type ThemePreference = 'system' | 'light' | 'dark';
-export type NavigationSection = 'projects' | 'about' | 'contact';
+export type NavigationSection = 'projects' | 'updates' | 'sourceExperiments' | 'personalSpace' | 'faq' | 'about' | 'contact';
 
 export interface PersonalSpaceConfig {
   identity: {
@@ -38,8 +38,10 @@ export interface PersonalSpaceConfig {
   };
   sections: {
     projects: boolean;
+    updates: boolean;
     sourceExperiments: boolean;
     personalSpace: boolean;
+    faq: boolean;
     about: boolean;
     contact: boolean;
   };
@@ -120,13 +122,19 @@ export const personalSpaceConfig = {
   },
   sections: {
     projects: true,
+    updates: true,
     sourceExperiments: true,
     personalSpace: true,
+    faq: true,
     about: true,
     contact: true
   },
   navigation: [
     { label: 'Projects', href: '#work', section: 'projects' },
+    { label: 'Updates', href: '#updates', section: 'updates' },
+    { label: 'Experiments', href: '#experiments', section: 'sourceExperiments' },
+    { label: 'Space', href: '#space', section: 'personalSpace' },
+    { label: 'FAQ', href: '#faq', section: 'faq' },
     { label: 'About', href: '#about', section: 'about' },
     { label: 'Contact', href: '#contact', section: 'contact' }
   ],
