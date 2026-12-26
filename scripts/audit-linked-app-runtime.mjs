@@ -8,7 +8,8 @@ import {
   sanitizeRequestUrl,
   sanitizeDiagnosticText,
   lookupRepositoryHead,
-  createSyntheticTextPdfFixture
+  createSyntheticTextPdfFixture,
+  createSyntheticTriangleGlbFixture
 } from './privacy-runtime-audit-core.mjs';
 
 const outputDirectory = resolve(process.env.PRIVACY_RUNTIME_AUDIT_DIR ?? 'artifacts/privacy-runtime-audit');
@@ -365,6 +366,54 @@ async function runPixelForgeExportScenario(page) {
   }
 }
 
+async function runMeshSpacePersonalModelScenario(page) {
+  let stage = 'open-personal-model-library';
+  try {
+    await page.getByRole('button', { name: 'Import a model' }).click({ timeout: 15_000 });
+    await page.getByRole('button', { name: 'My models', exact: true }).click({ timeout: 15_000 });
+
+    stage = 'import-generated-private-glb';
+    const fileName = 'homepage-runtime-audit-triangle.glb';
+    await page.locator('input[type="file"]').setInputFiles({
+      name: fileName,
+      mimeType: 'model/gltf-binary',
+      buffer: createSyntheticTriangleGlbFixture()
+    });
+    await page.getByText('Saved to this device. Your model is not uploaded.', { exact: true })
+      .waitFor({ state: 'visible', timeout: 30_000 });
+    await page.getByTestId('active-model-name').waitFor({ state: 'visible', timeout: 15_000 });
+
+    stage = 'reopen-from-device-local-library';
+    const savedModel = page.getByRole('button', { name: 'Open ' + fileName, exact: true });
+    await savedModel.waitFor({ state: 'visible', timeout: 15_000 });
+    await savedModel.click();
+    await page.getByText('Opened from your device-local library.', { exact: true })
+      .waitFor({ state: 'visible', timeout: 15_000 });
+
+    stage = 'remove-private-model';
+    await page.getByRole('button', { name: 'Remove ' + fileName + ' from library', exact: true }).click();
+    await page.getByText('Removed from this device.', { exact: true })
+      .waitFor({ state: 'visible', timeout: 15_000 });
+    await page.getByText('No saved models yet. Import a GLB, GLTF, OBJ or STL file to add one.', { exact: true })
+      .waitFor({ state: 'visible', timeout: 15_000 });
+
+    return {
+      name: 'MeshSpace generated private GLB import, local-library reopen and removal',
+      status: 'passed',
+      generatedGlbVerified: true,
+      savedToLocalLibrary: true,
+      reopenedFromLocalLibrary: true,
+      removedFromLocalLibrary: true
+    };
+  } catch {
+    return {
+      name: 'MeshSpace generated private GLB import, local-library reopen and removal',
+      status: 'failed',
+      failedStage: stage
+    };
+  }
+}
+
 async function runSalaryCalculatorScenario(page) {
   let stage = 'enter-synthetic-arithmetic-values';
   try {
@@ -633,6 +682,23 @@ async function inspectTarget(browser, target) {
         skipReason: 'The manual-mode fixture did not pass, so the AI scenario was not considered trustworthy.'
       });
     }
+  }
+
+  if (target.name === 'MeshSpace' && navigationStatus === 200) {
+    const scenarioStart = requests.length;
+    const scenario = await runMeshSpacePersonalModelScenario(page);
+    const scenarioRequests = requests.slice(scenarioStart);
+    const thirdPartyRequests = scenarioRequests.filter((request) => request.origin !== target.expectedOrigin);
+    const mutatingRequests = scenarioRequests.filter((request) => ['POST', 'PUT', 'PATCH'].includes(request.method));
+    scenario.requestCount = scenarioRequests.length;
+    scenario.thirdPartyRequestCount = thirdPartyRequests.length;
+    scenario.thirdPartyOrigins = [...new Set(thirdPartyRequests.map((request) => request.origin))].sort();
+    scenario.requestsWithBodies = scenarioRequests.filter((request) => request.hasBody).length;
+    scenario.mutatingRequestCount = mutatingRequests.length;
+    scenario.privacySignalsClear = scenario.thirdPartyRequestCount === 0 &&
+      scenario.requestsWithBodies === 0 &&
+      scenario.mutatingRequestCount === 0;
+    interactionScenarios.push(scenario);
   }
 
   if (target.name === 'PDF Utils' && navigationStatus === 200) {
