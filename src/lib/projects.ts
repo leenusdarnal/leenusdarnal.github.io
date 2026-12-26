@@ -115,6 +115,10 @@ const projectRecords: readonly ProjectRecord[] = [
     source: 'https://github.com/leenusdarnal/MeshSpace',
     visual: 'meshspace',
     caseStudy: {
+      previewImage: '/images/project-previews/meshspace.jpg',
+      previewAlt: 'MeshSpace 3D model viewer with sample model, camera controls and preset catalog.',
+      previewWidth: 1440,
+      previewHeight: 900,
       category: '3D model viewer · Browser workspace',
       summary: 'A mobile-first browser workspace for viewing, measuring and inspecting 3D models with public presets and device-local storage.',
       description: 'MeshSpace provides a Three.js viewer for exploring public presets and inspecting personal 3D models. Its documented workflow includes orbit and zoom controls, camera presets, distance and angle measurements, clipping, model inspection and PNG viewport export.',
@@ -252,6 +256,10 @@ const projectRecords: readonly ProjectRecord[] = [
     source: 'https://github.com/leenusdarnal/guitarlab',
     visual: 'guitar',
     caseStudy: {
+      previewImage: '/images/project-previews/guitarlab.jpg',
+      previewAlt: 'GuitarLab learning dashboard with daily lesson and practice recommendations.',
+      previewWidth: 1440,
+      previewHeight: 900,
       category: 'Education · Guitar learning and practice',
       summary: 'A local-first guitar-learning workspace combining a structured curriculum, guided lessons, practice planning and interactive music tools.',
       description: 'GuitarLab brings a structured guitar curriculum and day-to-day practice into one mobile-friendly workspace. Learners can work through lessons, resume checkpoints, record practice sessions, review progress and use a fretboard explorer, chord tools, tuner and ear training. Learner profiles and practice history are designed to stay in browser-local storage rather than being synced to a cloud learner-data store.',
@@ -338,6 +346,10 @@ const projectRecords: readonly ProjectRecord[] = [
     source: 'https://github.com/leenusdarnal/pdf-utils',
     visual: 'pdfutils',
     caseStudy: {
+      previewImage: '/images/project-previews/pdf-utils.jpg',
+      previewAlt: 'PDF Utils landing page with the local document upload workspace.',
+      previewWidth: 1440,
+      previewHeight: 900,
       category: 'PDF workspace · Early access',
       summary: 'A browser-based PDF workspace with a viewer and local document workflows for organizing, converting, comparing and protecting files. The viewer is still labelled an MVP in progress, and final release verification remains open.',
       description: 'PDF Utils brings a range of document workflows into a browser workspace. The deployed interface exposes a PDF viewer, page organization, merge and split, image/PDF conversion, compression, text extraction, English searchable OCR, comparison, conservative repair, password protection and authorized unlocking. Tool workspaces begin in an empty state and require the relevant local file or files before processing controls activate.',
@@ -395,6 +407,10 @@ const projectRecords: readonly ProjectRecord[] = [
     source: 'https://github.com/leenusdarnal/sikkim-gazette-research-desk',
     visual: 'gazette',
     caseStudy: {
+      previewImage: '/images/project-previews/gazette-desk.jpg',
+      previewAlt: 'Gazette Desk search page with Gazette archive and official source options.',
+      previewWidth: 1440,
+      previewHeight: 900,
       category: 'Public research preview · Government records',
       summary: 'An independent research interface for discovering Sikkim Government Gazette records, browsing indexed metadata and following each record to its original official PDF.',
       description: 'Gazette Desk combines live search against the official Gazette portal with a separately indexed metadata archive. Archive records provide stable detail pages, provenance information and links to the original Government PDF. It is a research aid, not an official government service or a substitute for reading the complete Gazette.',

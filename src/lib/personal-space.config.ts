@@ -114,8 +114,8 @@ export const personalSpaceConfig = {
     defaultTheme: 'system',
     themeStorageKey: 'site-theme',
     themeColors: {
-      light: '#f8fafc',
-      dark: '#0b0f19'
+      light: '#f5f7f6',
+      dark: '#080e0c'
     }
   },
   sections: {
