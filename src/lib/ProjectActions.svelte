@@ -40,26 +40,33 @@
   }
 </script>
 
-<div class="project-actions mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm">
-  {#if project.live}<a href={project.live} target="_blank" rel="noopener noreferrer" class="project-action-link project-action-primary inline-flex min-h-11 items-center font-semibold text-[var(--accent)] hover:underline">{project.slug === 'forgekit' ? 'Read Guide ↗' : project.slug === 'meshspace' ? 'Open Viewer ↗' : project.slug === 'pdf-utils' ? 'Open Workspace ↗' : project.slug === 'gazette-desk' ? 'Search Gazettes ↗' : 'Launch App ↗'}</a>{/if}
-  <a href={project.source} target="_blank" rel="noopener noreferrer" class="project-action-link project-action-secondary inline-flex min-h-11 items-center font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Source Code ↗</a>
-  <a href={"/projects/" + project.slug + "/"} class="project-action-link project-action-secondary inline-flex min-h-11 items-center font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Project Notes ↗</a>
-  <button type="button" class="clone-button project-action-secondary min-h-11" onclick={copyClone} aria-label="Copy git clone command" title="Copy git clone command">
-    {#if copied}
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="m4.5 10.2 3.4 3.3 7.6-7.4" /></svg>
-      <span>Copied!</span>
-    {:else}
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><rect x="7.25" y="3.25" width="9.5" height="11.5" rx="1.5" /><path d="M4.25 6.25v9.5a1.5 1.5 0 0 0 1.5 1.5h8" /></svg>
-      <span>Clone</span>
-    {/if}
-  </button>
-  <span class="sr-only" aria-live="polite" aria-atomic="true">{copyStatus}</span>
+<div class="project-actions mt-5 flex flex-wrap items-center gap-3 text-sm">
+  {#if project.live}
+    <a href={project.live} target="_blank" rel="noopener noreferrer" class="project-action-link project-action-primary inline-flex min-h-11 items-center font-semibold text-[var(--accent)] hover:underline">{project.slug === 'forgekit' ? 'Read Guide ↗' : project.slug === 'meshspace' ? 'Open Viewer ↗' : project.slug === 'pdf-utils' ? 'Open Workspace ↗' : project.slug === 'gazette-desk' ? 'Search Gazettes ↗' : 'Launch App ↗'}</a>
+  {/if}
+  <details class="project-secondary-actions">
+    <summary>More options <span aria-hidden="true">＋</span></summary>
+    <div class="project-secondary-panel">
+      <a href={project.source} target="_blank" rel="noopener noreferrer">Source Code <span aria-hidden="true">↗</span></a>
+      <a href={"/projects/" + project.slug + "/"}>Project Notes <span aria-hidden="true">↗</span></a>
+      <button type="button" class="clone-button" onclick={copyClone} aria-label="Copy git clone command" title="Copy git clone command">
+        {#if copied}
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="m4.5 10.2 3.4 3.3 7.6-7.4" /></svg>
+          <span>Copied!</span>
+        {:else}
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><rect x="7.25" y="3.25" width="9.5" height="11.5" rx="1.5" /><path d="M4.25 6.25v9.5a1.5 1.5 0 0 0 1.5 1.5h8" /></svg>
+          <span>Clone</span>
+        {/if}
+      </button>
+      <details class="architecture-drawer">
+        <summary aria-label={"Inspect Architecture for " + project.name}>Inspect Architecture <span class="architecture-toggle" aria-hidden="true">＋</span></summary>
+        <ul>
+          {#each architecture.get(project.slug) ?? ['Project implementation details have not yet been documented.'] as item}
+            <li>{item}</li>
+          {/each}
+        </ul>
+      </details>
+      <span class="sr-only" aria-live="polite" aria-atomic="true">{copyStatus}</span>
+    </div>
+  </details>
 </div>
-<details class="architecture-drawer mt-4">
-  <summary aria-label={"Inspect Architecture for " + project.name}>Inspect Architecture <span class="architecture-toggle" aria-hidden="true">＋</span></summary>
-  <ul>
-    {#each architecture.get(project.slug) ?? ['Project implementation details have not yet been documented.'] as item}
-      <li>{item}</li>
-    {/each}
-  </ul>
-</details>
