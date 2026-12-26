@@ -677,8 +677,8 @@ All eight catalogue snapshots carry a 26 December 2026 checked date. Prior sourc
 
 ### Open work — do not mark complete without evidence
 
-1. **Physical devices and assistive technology:** test on actual Android/iOS hardware and with TalkBack/VoiceOver or equivalent screen readers; record models, OS, browsers and versions. Review any axe incomplete/manual-review findings.
-2. **Linked-app runtime privacy:** clean-profile DevTools network and storage traces for PixelForge Studio, PixelCutout and Salary Calculator, covering input, processing, AI/model downloads, autosave, restore, export and deletion. Distinguish asset/model downloads from outbound user payloads.
+1. **Physical devices and assistive technology (deferred):** physical Android/iOS and manual TalkBack/VoiceOver testing is postponed to a future phase at the project owner's request. Keep these combinations labelled Not tested; do not run or mark them passed in this continuation.
+2. **Linked-app runtime privacy (bounded flows now tested):** [runtime audit #51915537071](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51915537071) verified synthetic PixelForge autosave/recovery/export, PixelCutout manual/AI processing and Salary Calculator arithmetic/reset. Remaining work is broader routes/tools, deletion/retention, storage lifecycle and independent deployment-to-source attestation.
 3. **Salary Calculator correctness:** independent second review of all 794 matrix cells, official source mapping, effective dates, deduction rules and employee applicability.
 4. **PixelCutout quality:** representative human review of portraits, pets, products, fine edges and complex scenes, including AI and manual paths.
 5. **PDF Utils fidelity/privacy:** real-file output comparison against independent PDF readers, operation-level network traces and file-processing/error-path review. Secure redaction remains unavailable and must not be claimed.
@@ -689,3 +689,12 @@ All eight catalogue snapshots carry a 26 December 2026 checked date. Prior sourc
 ### Resume protocol
 
 Start from this exact production SHA, inspect new PRs and workflow runs, and continue with the first open evidence gate. Keep all code, documentation and commits in this homepage repository only. Never claim a linked application's behaviour was verified from its homepage case study. Keep GitHub Pages as the sole deployment target.
+
+
+## Linked-app runtime evidence refreshed — 26 December 2026
+
+The fresh clean-profile audit [#51915537071](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51915537071) and source-pattern scan [#51915537143](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51915537143) passed. The runtime artifact (ID 17899019760) records HTTP 200 for all three apps, zero page/console errors, and successful synthetic workflows: PixelForge autosave/recovery plus PNG/.pfs exports; PixelCutout manual and AI removal; and Salary Calculator arithmetic/reset.
+
+PixelCutout made 12 expected third-party model/runtime asset GETs only after AI removal began (10 Hugging Face model/CDN, two jsDelivr ONNX Runtime). No request bodies or unexpected third-party origins were observed. The audit captures names/metadata only, not payload values or storage contents. Source HEADs were recorded for traceability but are not proof of the exact deployed revisions.
+
+**Physical-device deferral:** physical Android/iOS and manual screen-reader testing is explicitly postponed to a future phase at the project owner's request. It remains Not tested. No physical-device or screen-reader work is included in this continuation.
