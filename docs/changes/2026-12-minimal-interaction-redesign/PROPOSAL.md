@@ -93,6 +93,7 @@ No project count will be hard-coded to reconcile the older “nine records” te
 - **Typography:** retain self-hosted Inter and Fira Code; limit mono text to useful metadata and technical labels. Do not reduce supporting text below the project's readable minimum.
 - **Imagery:** keep genuine preview assets, but reduce their visual dominance. Decorative preview framing must not compete with project name, purpose and action.
 - **Hierarchy:** clear title and primary action; concise project descriptions; technical detail and secondary metadata available on demand.
+- **Tool launcher semantics:** the hero's “Pick a tool” list includes only catalogue items with lifecycle `live-app`; guides, early-access and research-preview entries remain available in the catalogue with their own correct action/status. ForgeKit is featured separately as an engineering guide.
 - **Navigation:** keep adaptive Projects, About, Contact and GitHub destinations; preserve menu and theme controls.
 - **No hover-only function:** the same destinations and feedback remain available by keyboard and touch.
 
