@@ -21,7 +21,7 @@ export const RUNTIME_AUDIT_TARGETS = [
 
 export async function lookupRepositoryHead(repository, fetcher = globalThis.fetch, now = () => new Date().toISOString()) {
   const observedAt = now();
-  if (!/^[A-Za-z0-9_.-]+\\/[A-Za-z0-9_.-]+$/.test(repository)) {
+  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) {
     return { status: 'invalid_repository', sha: null, observedAt };
   }
 
