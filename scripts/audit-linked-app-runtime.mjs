@@ -222,6 +222,91 @@ async function runPixelForgeRecoveryScenario(page) {
   }
 }
 
+async function runPixelForgeRecoveryClearScenario(page) {
+  let stage = 'open-local-recovery-panel';
+  try {
+    const panel = page.locator('#local-data-panel');
+    if (!(await panel.isVisible().catch(() => false))) {
+      await page.locator('button[aria-controls="local-data-panel"]').click();
+      await panel.waitFor({ state: 'visible', timeout: 10_000 });
+    }
+
+    stage = 'verify-recovery-exists-before-clear';
+    await page.waitForFunction(() => {
+      const values = document.querySelectorAll('#local-data-panel dd');
+      return values.length >= 2 && (
+        values[0].textContent?.trim() !== 'None found' ||
+        Number(values[1].textContent?.trim()) > 0
+      );
+    }, undefined, { timeout: 10_000 });
+    const recoveryBefore = await panel.locator('dd').allTextContents();
+    const cacheNamesBefore = await page.evaluate(async () => (await caches.keys()).sort());
+
+    stage = 'confirm-clear-saved-recovery';
+    let confirmationSeen = false;
+    page.once('dialog', async (dialog) => {
+      confirmationSeen = true;
+      await dialog.accept();
+    });
+    await page.getByRole('button', { name: 'Clear saved recovery' }).click({ timeout: 10_000 });
+    if (!confirmationSeen) throw new Error('Clear recovery did not request explicit confirmation');
+
+    stage = 'verify-recovery-inventory-empty';
+    await page.getByText('Saved autosave and recovery copies were removed. The open canvas and offline app files were not changed.', { exact: true })
+      .waitFor({ state: 'visible', timeout: 15_000 });
+    await page.waitForFunction(() => {
+      const values = document.querySelectorAll('#local-data-panel dd');
+      return values.length >= 2 &&
+        values[0].textContent?.trim() === 'None found' &&
+        values[1].textContent?.trim() === '0';
+    }, undefined, { timeout: 10_000 });
+
+    stage = 'verify-open-canvas-preserved';
+    const openCanvas = await page.evaluate(() => ({
+      title: document.querySelector('#docTitle')?.textContent?.trim() ?? null,
+      dimensions: document.querySelector('#docDimensions')?.textContent?.trim() ?? null,
+      canvasWidth: document.querySelector('#displayCanvas')?.width ?? null,
+      canvasHeight: document.querySelector('#displayCanvas')?.height ?? null
+    }));
+    if (
+      openCanvas.title !== 'Privacy audit fixture' ||
+      openCanvas.dimensions !== '64 × 64 px' ||
+      openCanvas.canvasWidth !== 64 ||
+      openCanvas.canvasHeight !== 64
+    ) throw new Error('The current synthetic canvas did not remain open after recovery deletion');
+
+    stage = 'verify-offline-cache-preserved';
+    const cacheNamesAfter = await page.evaluate(async () => (await caches.keys()).sort());
+    if (JSON.stringify(cacheNamesAfter) !== JSON.stringify(cacheNamesBefore)) {
+      throw new Error('Offline app cache names changed during recovery deletion');
+    }
+
+    await panel.getByRole('button', { name: 'Close' }).click();
+    await panel.waitFor({ state: 'hidden', timeout: 5_000 });
+
+    return {
+      name: 'PixelForge explicit recovery deletion preserves the open canvas and offline cache',
+      status: 'passed',
+      explicitConfirmationObserved: confirmationSeen,
+      recoveryEntriesBefore: {
+        latestAutosavePresent: recoveryBefore[0]?.trim() !== 'None found',
+        recoveryCopyCount: Number(recoveryBefore[1]?.trim() ?? 0)
+      },
+      recoveryEntriesCleared: true,
+      openCanvasPreserved: true,
+      offlineCachePreserved: true,
+      cacheNamesBefore,
+      cacheNamesAfter
+    };
+  } catch {
+    return {
+      name: 'PixelForge explicit recovery deletion preserves the open canvas and offline cache',
+      status: 'failed',
+      failedStage: stage
+    };
+  }
+}
+
 async function runPixelForgeExportScenario(page) {
   let stage = 'export-synthetic-png';
   try {
@@ -398,6 +483,15 @@ async function inspectTarget(browser, target) {
     scenario.privacySignalsClear = scenario.thirdPartyRequestCount === 0 && scenario.requestsWithBodies === 0;
     interactionScenarios.push(scenario);
     if (scenario.status === 'passed') {
+      const clearStart = requests.length;
+      const clearScenario = await runPixelForgeRecoveryClearScenario(page);
+      const clearRequests = requests.slice(clearStart);
+      clearScenario.requestCount = clearRequests.length;
+      clearScenario.thirdPartyRequestCount = clearRequests.filter((request) => request.origin !== target.expectedOrigin).length;
+      clearScenario.requestsWithBodies = clearRequests.filter((request) => request.hasBody).length;
+      clearScenario.privacySignalsClear = clearScenario.thirdPartyRequestCount === 0 && clearScenario.requestsWithBodies === 0;
+      interactionScenarios.push(clearScenario);
+
       const exportStart = requests.length;
       const exportScenario = await runPixelForgeExportScenario(page);
       const exportRequests = requests.slice(exportStart);
@@ -411,6 +505,11 @@ async function inspectTarget(browser, target) {
         name: 'PixelForge PNG and editable-project export with synthetic document',
         status: 'skipped',
         skipReason: 'Local recovery did not pass, so the export fixture was not considered trustworthy.'
+      });
+      interactionScenarios.push({
+        name: 'PixelForge explicit recovery deletion preserves the open canvas and offline cache',
+        status: 'skipped',
+        skipReason: 'Local recovery did not pass, so a saved-recovery deletion fixture was not available.'
       });
     }
   }

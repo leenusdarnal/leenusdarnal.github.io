@@ -198,6 +198,28 @@ test('PixelForge runtime scenario creates, autosaves, reloads and restores a syn
   assert.match(script, /64 × 64 px/);
 });
 
+test('PixelForge runtime audit verifies explicit recovery deletion and its data boundary', async () => {
+  const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
+  const scenarioStart = script.indexOf('async function runPixelForgeRecoveryClearScenario(page) {');
+  const scenarioEnd = script.indexOf('async function runPixelForgeExportScenario(page) {', scenarioStart);
+  assert.ok(scenarioStart >= 0 && scenarioEnd > scenarioStart, 'The recovery-clear scenario should be independently testable');
+  const scenario = script.slice(scenarioStart, scenarioEnd);
+  assert.match(scenario, /Clear saved recovery/);
+  assert.match(scenario, /dialog\.accept\(\)/);
+  assert.match(scenario, /recoveryEntriesCleared/);
+  assert.match(scenario, /openCanvasPreserved/);
+  assert.match(scenario, /offlineCachePreserved/);
+  assert.match(scenario, /cacheNamesBefore/);
+  assert.match(scenario, /cacheNamesAfter/);
+  assert.ok(scenario.includes('Number(values[1].textContent?.trim()) > 0'));
+  const pixelForgeFlowStart = script.indexOf("if (target.name === 'PixelForge Studio'");
+  const pixelForgeFlowEnd = script.indexOf("if (target.name === 'PixelCutout'", pixelForgeFlowStart);
+  const pixelForgeFlow = script.slice(pixelForgeFlowStart, pixelForgeFlowEnd);
+  assert.ok(pixelForgeFlow.indexOf('runPixelForgeRecoveryScenario(page)') < pixelForgeFlow.indexOf('runPixelForgeRecoveryClearScenario(page)'));
+  assert.ok(pixelForgeFlow.indexOf('runPixelForgeRecoveryClearScenario(page)') < pixelForgeFlow.indexOf('runPixelForgeExportScenario(page)'));
+  assert.match(script, /PixelForge explicit recovery deletion preserves the open canvas and offline cache/);
+});
+
 test('Salary Calculator runtime scenario uses synthetic values and verifies reset', async () => {
   const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
   assert.match(script, /#basic-pay/);

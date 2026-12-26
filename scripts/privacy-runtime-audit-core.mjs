@@ -122,7 +122,7 @@ export function buildRuntimeAuditReport(results, generatedAt = new Date().toISOS
     scope: [
       'Each application was opened in a new browser context with an empty cookie jar and fresh browser storage.',
       'For each linked application, the latest public default-branch commit SHA is captured as source context. This is not proof of the exact code revision currently deployed at the live URL.',
-      'This run records initial page-load requests for all applications, PixelForge local recovery plus PNG and editable-project exports, PixelCutout manual colour removal and AI model download/inference, and a synthetic arithmetic/reset workflow for the Salary Calculator.',
+      'This run records initial page-load requests for all applications, PixelForge local recovery/restore plus explicit recovery deletion and PNG/editable-project exports, PixelCutout manual colour removal and AI model download/inference, and a synthetic arithmetic/reset workflow for the Salary Calculator.',
       'All images, documents and salary amounts are generated test content. The PixelCutout AI workflow records approved Hugging Face model and ONNX Runtime CDN origins plus request counts; it does not record model or image payloads.',
       'Request bodies, cookie values, authorization headers, local-storage values and page text are never recorded.',
       'URL query values and fragments are discarded; only query parameter names are retained. Token-like, UUID and high-entropy path segments are replaced with [redacted].',
