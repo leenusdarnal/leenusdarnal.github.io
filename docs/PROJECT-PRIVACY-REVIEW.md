@@ -262,4 +262,38 @@ All three live navigations returned HTTP 200, with zero page errors and zero con
 
 The runtime runner now records each linked application's public source repository and the latest default-branch commit SHA observed through the GitHub API at audit time. This gives each report a traceable source context. It **does not prove that the live deployment is built from that exact commit**; deployments must still be independently matched to their source revisions before making build-specific claims.
 
-The next clean-profile run is triggered by this homepage-repository change and will refresh the same synthetic workflows against the current live destinations. Its artifact and source HEAD observations must be reviewed before treating the 15 December observations as current.
+The clean-profile runtime workflow was triggered by the source-revision traceability change and has now completed on 26 December. Its artifact and source HEAD observations are recorded in the following section; the source SHAs are context only, not proof of the live deployments' exact build revisions.
+
+
+## Fresh clean-profile runtime audit — 26 December 2026
+
+The traceability-enabled [runtime audit #51915537071](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51915537071) completed successfully against the live destinations. Its retained artifact is [linked-app-clean-profile-runtime-audit, ID 17899019760](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51915537071/artifacts). The matching current source-pattern scan [#51915537143](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51915537143) also completed successfully and retained artifact ID 17899725346.
+
+### Source revisions observed (not deployment attestations)
+
+| Application | Public default-branch HEAD observed | Observation |
+|---|---|---|
+| PixelForge Studio | `d101ed705edfa0bd96d28011fac71c61b82d1707` | 26 Dec 2026 |
+| PixelCutout | `feaa7aa4558457498e1a9e3905a5fba697982dd6` | 26 Dec 2026 |
+| Sikkim Government Salary Calculator | `2bd719b711678d8a0f00ab51816888c74077bcb9` | 26 Dec 2026 |
+
+The audit runner fetches the latest public repository HEAD and records the SHA and timestamp. These SHA values provide source context only; the live deployment was not independently attested to those exact commits. Keep this distinction in any feature or privacy claim.
+
+### Observed live scenarios
+
+All three live navigations returned HTTP 200; the report recorded zero page errors and zero console errors.
+
+- **PixelForge Studio:** synthetic 64×64 document creation, local autosave, reload, recovery, PNG export and editable `.pfs` export all passed. The recovery flow used 17 requests, all same-origin; exports made zero requests. No third-party requests or request bodies were observed in these interactions. Storage inventory recorded names only: IndexedDB `pixelforge-studio-local`, Cache Storage `pixelforge-1797359874370` and a service-worker registration.
+- **PixelCutout:** synthetic 64×64 manual removal and AI inference both passed; the AI result decoded at 64×64. Manual mode used four same-origin requests. AI mode used 17 requests, including 12 third-party GETs: 10 Hugging Face model/CDN assets and two jsDelivr ONNX Runtime WASM assets. No request bodies or unexpected third-party origins were observed; no model-host requests occurred during initial page load. Storage inventory recorded Cache Storage names and a service-worker scope only.
+- **Salary Calculator:** synthetic values (₹56,000 basic + ₹12,000 allowances − ₹8,000 deductions) produced ₹60,000 net, then Clear reset the inputs. The interaction made zero requests, third-party requests or request bodies. No browser storage names or cookies were observed in this clean context.
+
+The report records request metadata and body presence/byte length only. It does not store request bodies, storage values, cookie values, authorization headers or page text. The 12 PixelCutout third-party requests were expected model/runtime asset retrievals in the tested AI path; they are not evidence of image upload. The audit does not prove that every route or deployment behaves identically, and it does not inspect storage retention after browser shutdown or every deletion workflow.
+
+### Remaining privacy and product-validation work
+
+- Expand coverage to secondary routes/tools, failure cases, explicit deletion/retention and restore behaviour, and a fuller dependency/runtime inventory.
+- Independently attest deployed revisions before attributing a live observation to an exact source SHA.
+- Complete the Salary Calculator's independent second review of all 794 matrix cells, official source mapping, effective dates and employee applicability.
+- Review PixelCutout segmentation quality with varied images; this runtime audit checks that a synthetic result is produced, not its visual quality.
+- Preserve the separate PDF Utils real-file/network and Gazette Desk archive/security reviews.
+- **Physical Android/iOS and manual screen-reader testing is deferred to a future phase at the project owner's request.** It remains Not tested and is not a current implementation gate.
