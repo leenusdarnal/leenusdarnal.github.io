@@ -2,7 +2,7 @@
 
 **Phase:** 7 — Accessibility and responsive design  
 **Target:** WCAG 2.2 Level AA for essential journeys  
-**Updated:** 16 December 2026
+**Updated:** 26 December 2026
 
 This register separates automated test coverage from actual application certification. A test file or green build is not proof that every user journey is accessible.
 
@@ -19,7 +19,7 @@ This register separates automated test coverage from actual application certific
 
 | Project | Existing automated coverage | Current implementation / gap |
 |---|---|---|
-| Personal website | Pass — six Chromium CI viewport profiles (320, 360, 390, 768, 1024, 1440); axe-core WCAG 2.2 A/AA and keyboard checks. Earlier 13-state run [#49617413156](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49617413156); latest deployed-source responsive/accessibility run [#49693075710](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49693075710) passed on `494ff69`. Lighthouse quality gate [#49693075709](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49693075709) passed. | Homepage automated evidence refreshed 16 Dec 2026. Physical devices, manual screen-reader/AT, app-level audits and manual theme/contrast checks remain pending. |
+| Personal website | Pass — six Chromium CI viewport profiles (320, 360, 390, 768, 1024, 1440); 12 axe WCAG 2.2 A/AA scans covering homepage light/dark, developer tools, command palette and all eight case studies, with zero violations; keyboard and reduced-motion checks passed. Latest deployed run [#51912511061](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511061) on da014d7. Lighthouse [#51912511032](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511032): 98 Performance, 100 Accessibility, 100 Best Practices and 100 SEO. | Automated homepage evidence refreshed 26 Dec 2026. Physical devices, manual screen-reader/AT, incomplete/manual contrast review and linked-app audits remain pending. |
 | PixelForge Studio | No dedicated axe/keyboard browser suite found in the inspected tree. | Reduced-motion support merged in [PR #19](https://github.com/leenusdarnal/pixelforge-studio/pull/19); CI [#49617180016](https://github.com/leenusdarnal/pixelforge-studio/actions/runs/49617180016) passed. Canvas keyboard alternatives and manual testing remain open. |
 | PixelCutout | Theme/contrast contract test exists and is included in the Node test suite; latest verification [#49541241740](https://github.com/leenusdarnal/pixelcutout/actions/runs/49541241740) passed. Page source includes focus styling, reduced-motion handling, labels and live status feedback. | No app-level axe/keyboard/touch audit confirmed. Verify model progress/errors, erase/restore controls and responsive editor workflows. |
 | Salary Calculator | No dedicated browser accessibility suite found in the inspected tree. | Theme-aware focus and reduced-motion styles merged in [PR #19](https://github.com/leenusdarnal/sikkim-govt-salary-calculator-/pull/19); build and GitHub Pages deployment [#49617194933](https://github.com/leenusdarnal/sikkim-govt-salary-calculator-/actions/runs/49617194933) passed. Forms, validation, tables, print/export and keyboard journey remain to audit. |
