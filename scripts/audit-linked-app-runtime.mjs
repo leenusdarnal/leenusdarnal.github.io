@@ -7,7 +7,8 @@ import {
   buildRuntimeAuditReport,
   sanitizeRequestUrl,
   sanitizeDiagnosticText,
-  lookupRepositoryHead
+  lookupRepositoryHead,
+  createSyntheticTextPdfFixture
 } from './privacy-runtime-audit-core.mjs';
 
 const outputDirectory = resolve(process.env.PRIVACY_RUNTIME_AUDIT_DIR ?? 'artifacts/privacy-runtime-audit');
@@ -403,6 +404,60 @@ async function runSalaryCalculatorScenario(page) {
   }
 }
 
+async function runPdfUtilsTextExportScenario(page) {
+  let stage = 'open-pdf-text-export-tool';
+  try {
+    await page.getByRole('button', { name: 'Open PDF text export tool — Open tool' }).click({ timeout: 15_000 });
+
+    stage = 'select-generated-synthetic-pdf';
+    await page.locator('#pdf-text-export-input').setInputFiles({
+      name: 'pdf-utils-runtime-audit.pdf',
+      mimeType: 'application/pdf',
+      buffer: createSyntheticTextPdfFixture()
+    });
+    await page.getByText('PDF selected. Extract all pages to create a text export.', { exact: true })
+      .waitFor({ state: 'visible', timeout: 15_000 });
+
+    stage = 'extract-text-locally';
+    await page.getByRole('button', { name: 'Extract text', exact: true }).click();
+    const preview = page.locator('pre');
+    await preview.waitFor({ state: 'visible', timeout: 30_000 });
+    const previewText = await preview.textContent();
+    if (!previewText?.includes('PDF Utils local runtime audit fixture')) {
+      throw new Error('The extracted text preview did not contain the synthetic fixture marker');
+    }
+
+    stage = 'verify-downloaded-text-export';
+    const downloadPromise = page.waitForEvent('download', { timeout: 15_000 });
+    await page.getByRole('button', { name: 'Download TXT', exact: true }).click();
+    const download = await downloadPromise;
+    const downloadPath = await download.path();
+    if (!downloadPath || !download.suggestedFilename().endsWith('.txt')) {
+      throw new Error('The TXT export did not produce the expected local download');
+    }
+    const exportedText = await readFile(downloadPath, 'utf8');
+    if (!exportedText.includes('PDF Utils local runtime audit fixture')) {
+      throw new Error('The downloaded TXT file did not contain the synthetic fixture marker');
+    }
+
+    return {
+      name: 'PDF Utils local text extraction and TXT export with a generated one-page PDF',
+      status: 'passed',
+      syntheticPdfVerified: true,
+      extractedTextVerified: true,
+      downloadedTextVerified: true,
+      downloadedExtension: '.txt',
+      downloadedBytes: Buffer.byteLength(exportedText, 'utf8')
+    };
+  } catch {
+    return {
+      name: 'PDF Utils local text extraction and TXT export with a generated one-page PDF',
+      status: 'failed',
+      failedStage: stage
+    };
+  }
+}
+
 async function inspectTarget(browser, target) {
   const context = await browser.newContext({
     viewport: { width: 1365, height: 900 },
@@ -578,6 +633,19 @@ async function inspectTarget(browser, target) {
         skipReason: 'The manual-mode fixture did not pass, so the AI scenario was not considered trustworthy.'
       });
     }
+  }
+
+  if (target.name === 'PDF Utils' && navigationStatus === 200) {
+    const scenarioStart = requests.length;
+    const scenario = await runPdfUtilsTextExportScenario(page);
+    const scenarioRequests = requests.slice(scenarioStart);
+    const thirdPartyRequests = scenarioRequests.filter((request) => request.origin !== target.expectedOrigin);
+    scenario.requestCount = scenarioRequests.length;
+    scenario.thirdPartyRequestCount = thirdPartyRequests.length;
+    scenario.thirdPartyOrigins = [...new Set(thirdPartyRequests.map((request) => request.origin))].sort();
+    scenario.requestsWithBodies = scenarioRequests.filter((request) => request.hasBody).length;
+    scenario.privacySignalsClear = scenario.thirdPartyRequestCount === 0 && scenario.requestsWithBodies === 0;
+    interactionScenarios.push(scenario);
   }
 
   if (target.name === 'Sikkim Government Salary Calculator' && navigationStatus === 200) {
