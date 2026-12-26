@@ -67,7 +67,7 @@ test('all project cards prioritize the authentic previews already stored in the 
     const file = await readFile(filePath);
     assert.ok(file.length > 1_000, 'Existing project screenshot is present: ' + filename);
   }
-  assert.ok(page.includes('Early-access preview'));
+  assert.ok(page.includes("? 'Early access' :"));
   assert.ok(page.includes('Research preview'));
 });
 
