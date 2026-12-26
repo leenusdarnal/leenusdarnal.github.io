@@ -211,6 +211,12 @@ test('PixelForge runtime audit verifies explicit recovery deletion and its data 
   assert.match(scenario, /offlineCachePreserved/);
   assert.match(scenario, /cacheNamesBefore/);
   assert.match(scenario, /cacheNamesAfter/);
+  assert.match(scenario, /Number\\(values\\[1\\]\\.textContent/);
+  const pixelForgeFlowStart = script.indexOf("if (target.name === 'PixelForge Studio'");
+  const pixelForgeFlowEnd = script.indexOf("if (target.name === 'PixelCutout'", pixelForgeFlowStart);
+  const pixelForgeFlow = script.slice(pixelForgeFlowStart, pixelForgeFlowEnd);
+  assert.ok(pixelForgeFlow.indexOf('runPixelForgeRecoveryScenario(page)') < pixelForgeFlow.indexOf('runPixelForgeRecoveryClearScenario(page)'));
+  assert.ok(pixelForgeFlow.indexOf('runPixelForgeRecoveryClearScenario(page)') < pixelForgeFlow.indexOf('runPixelForgeExportScenario(page)'));
   assert.match(script, /PixelForge explicit recovery deletion preserves the open canvas and offline cache/);
 });
 
