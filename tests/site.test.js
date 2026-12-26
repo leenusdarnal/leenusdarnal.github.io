@@ -632,13 +632,22 @@ test('homepage does not make visitor-side GitHub repository metadata requests', 
 });
 
 
-test('Inter and Fira Code are bundled locally instead of relying on remote font services', () => {
-  assert.match(css, /@import "@fontsource\/inter\/400\.css"/);
-  assert.match(css, /@import "@fontsource\/inter\/700\.css"/);
-  assert.match(css, /@import "@fontsource\/fira-code\/400\.css"/);
-  assert.match(css, /@import "@fontsource\/fira-code\/500\.css"/);
+test('Inter and Fira Code use locally bundled optional font faces to prevent late-swap layout shifts', () => {
+  for (const weight of [400, 500, 600, 700]) {
+    const face = css.match(new RegExp('@font-face \\{[^}]*font-family: "Inter";[^}]*font-weight: ' + weight + ';[^}]*\\}'));
+    assert.ok(face, 'Inter weight ' + weight + ' is locally bundled');
+    assert.match(face[0], /font-display: optional/);
+    assert.ok(face[0].includes(`inter-latin-${weight}-normal.woff2`));
+  }
+  for (const weight of [400, 500]) {
+    const face = css.match(new RegExp('@font-face \\{[^}]*font-family: "Fira Code";[^}]*font-weight: ' + weight + ';[^}]*\\}'));
+    assert.ok(face, 'Fira Code weight ' + weight + ' is locally bundled');
+    assert.match(face[0], /font-display: optional/);
+    assert.ok(face[0].includes(`fira-code-latin-${weight}-normal.woff2`));
+  }
   assert.match(css, /--font-sans: "Inter"/);
   assert.match(css, /--font-mono: "Fira Code"/);
+  assert.doesNotMatch(css, /@import "@fontsource\\/(?:inter|fira-code)\\//);
   assert.doesNotMatch(appHtmlSource, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
 });
 
