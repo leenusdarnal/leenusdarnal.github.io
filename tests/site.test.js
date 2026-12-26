@@ -310,7 +310,7 @@ test('each selected project has a prerendered case study page', async () => {
     assert.ok(page.includes('href="/#work"') || page.includes('href="/"'), 'Missing return navigation: ' + name);
     assert.ok(page.includes('Project lifecycle and verification'), 'Missing lifecycle metadata: ' + name);
     assert.ok(page.includes('Latest source update'), 'Missing source activity record: ' + name);
-    assert.ok(page.includes('snapshot checked 2026-12-15'), 'Missing commit snapshot date: ' + name);
+    assert.ok(page.includes('snapshot checked 2026-12-26'), 'Missing commit snapshot date: ' + name);
   }
 });
 
@@ -1236,6 +1236,14 @@ test('MeshSpace is a featured live 3D workspace with documented format and stora
 test('featured projects are ordered by latest verified repository commit', () => {
   const orderedNames = [
     'ForgeKit',
+    'PDF Utils',
+    'Gazette Desk',
+    'Sikkim Government Salary Calculator',
+    'PixelForge Studio',
+    'PixelCutout',
+    'MeshSpace',
+    'GuitarLab',
+    'ForgeKit',
     'PixelForge Studio',
     'PixelCutout',
     'MeshSpace',
@@ -1258,14 +1266,14 @@ test('featured projects are ordered by latest verified repository commit', () =>
 
 
 test('project catalogue records lifecycle, dated verification and latest source activity', () => {
-  const records = [...projectsSource.matchAll(/lifecycle: '(live-app|early-access|research-preview|guide)',\s+lastVerifiedAt: (null|'\d{4}-\d{2}-\d{2}'),\s+verificationNote: '([^']+)',\s+updates: \[\{ date: '(\d{4}-\d{2}-\d{2})', summary: '([^']+)', url: '(https:\/\/github\.com\/[^']+\/commit\/[a-f0-9]+)' \}\],\s+slug: '([^']+)'/g)];
+  const records = [...projectsSource.matchAll(/lifecycle: '(live-app|early-access|research-preview|guide)',\s+lastVerifiedAt: (null|'\d{4}-\d{2}-\d{2}'),\s+verificationNote: '([^']+)',\s+updates:\s*\[\s*\{ date: '(\d{4}-\d{2}-\d{2})', summary: '([^']+)', url: '(https:\/\/github\.com\/[^']+\/commit\/[a-f0-9]+)' \}(?:,\s*\{[^}]+\})*\s*\],\s+slug: '([^']+)'/g)];
   assert.equal(records.length, 8, 'Every curated project must have complete lifecycle metadata and a latest source event');
   const slugs = records.map(([, , , , , , , slug]) => slug);
   assert.equal(new Set(slugs).size, 8, 'Project slugs must remain unique');
   assert.ok(records.some(([, lifecycle]) => lifecycle === 'early-access'));
   assert.ok(records.some(([, lifecycle]) => lifecycle === 'research-preview'));
   assert.ok(records.some(([, lifecycle]) => lifecycle === 'guide'));
-  assert.match(projectsSource, /lastCommitCheckedAt: '2026-12-15'/);
+  assert.match(projectsSource, /lastCommitCheckedAt: '2026-12-26'/);
   assert.match(projectsSource, /export const projects:[\s\S]*?sort\(/);
 });
 
