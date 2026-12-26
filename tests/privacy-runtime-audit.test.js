@@ -7,6 +7,7 @@ import {
   RUNTIME_AUDIT_TARGETS,
   buildRuntimeAuditReport,
   lookupRepositoryHead,
+  createSyntheticTextPdfFixture,
   sanitizeRequestUrl,
   sanitizeDiagnosticText,
   summarizeStorageSnapshot
@@ -44,6 +45,22 @@ test('runtime audit covers all eight featured linked applications', () => {
     '/pdf-utils/protect-pdf',
     '/pdf-utils/unlock-pdf'
   ]);
+});
+
+test('synthetic PDF runtime fixture has a valid header, content marker and correct cross-reference offsets', () => {
+  const fixture = createSyntheticTextPdfFixture();
+  assert.ok(Buffer.isBuffer(fixture));
+  const document = fixture.toString('ascii');
+  assert.ok(document.startsWith('%PDF-1.4\\n'));
+  assert.ok(document.includes('PDF Utils local runtime audit fixture'));
+  const xrefMatch = document.match(/xref\\n0 6\\n0000000000 65535 f \\n((?:\\d{10} 00000 n \\n){5})/);
+  assert.ok(xrefMatch, 'The fixture must include a six-entry xref table');
+  const offsets = [...xrefMatch[1].matchAll(/(\\d{10}) 00000 n \\n/g)].map((match) => Number(match[1]));
+  assert.equal(offsets.length, 5);
+  offsets.forEach((offset, index) => assert.ok(document.slice(offset).startsWith((index + 1) + ' 0 obj\\n')));
+  const startXref = Number(document.match(/startxref\\n(\\d+)\\n%%EOF/)?.[1]);
+  assert.ok(Number.isInteger(startXref));
+  assert.equal(document.slice(startXref, startXref + 5), 'xref\\n');
 });
 
 test('source HEAD lookup records the latest public default-branch SHA without retaining response data', async () => {
@@ -192,7 +209,7 @@ test('runtime audit report documents its bounded initial-load scope', () => {
 
   assert.equal(report.generatedAt, '2026-12-15T00:00:00.000Z');
   assert.ok(report.scope.some((item) => item.includes('initial page-load requests and storage inventories for all eight featured applications')));
-  assert.ok(report.scope.some((item) => item.includes('Deep synthetic interactions remain scoped to PixelForge')));
+  assert.ok(report.scope.some((item) => item.includes('PDF Utils text-extraction/download workflow')));
   assert.ok(report.scope.some((item) => item.includes('Request bodies, cookie values')));
   assert.deepEqual(report.results[0].storage.localStorageKeys, ['draft']);
   const revisionReport = buildRuntimeAuditReport([{
@@ -282,6 +299,17 @@ test('PixelForge runtime audit verifies explicit recovery deletion and its data 
   assert.ok(pixelForgeFlow.indexOf('runPixelForgeRecoveryScenario(page)') < pixelForgeFlow.indexOf('runPixelForgeRecoveryClearScenario(page)'));
   assert.ok(pixelForgeFlow.indexOf('runPixelForgeRecoveryClearScenario(page)') < pixelForgeFlow.indexOf('runPixelForgeExportScenario(page)'));
   assert.match(script, /PixelForge explicit recovery deletion preserves the open canvas and offline cache/);
+});
+
+test('PDF Utils runtime scenario exercises one synthetic local text-extraction workflow', async () => {
+  const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
+  assert.match(script, /runPdfUtilsTextExportScenario/);
+  assert.match(script, /pdf-utils-runtime-audit\\.pdf/);
+  assert.match(script, /#pdf-text-export-input/);
+  assert.match(script, /PDF Utils local text extraction and TXT export/);
+  assert.match(script, /Download TXT/);
+  assert.match(script, /downloadedTextVerified/);
+  assert.match(script, /thirdPartyOrigins/);
 });
 
 test('Salary Calculator runtime scenario uses synthetic values and verifies reset', async () => {
