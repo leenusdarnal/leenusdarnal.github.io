@@ -2495,3 +2495,58 @@ footer { margin-top: 2.5rem; padding-block: 1.5rem; }
   object-position: left center;
   filter: drop-shadow(0 1px 3px rgb(0 0 0 / 35%));
 }
+
+
+/* Keep the featured project preview aligned with the standard gallery. */
+.home-project-card--featured .project-preview-meta {
+  z-index: 1;
+}
+.home-project-card--featured .project-preview-name,
+.home-project-card--featured .project-preview-lifecycle {
+  font-size: .75rem;
+}
+.home-project-card--featured .project-preview-name {
+  max-width: 70%;
+}
+.home-project-card--featured .project-preview-lifecycle {
+  max-width: 58%;
+}
+
+/* A small, predictable end-of-page route back to the start. */
+.site-footer {
+  border-top: 1px solid var(--line);
+}
+.footer-link,
+.footer-back-to-top {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .4rem;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+.footer-link:hover,
+.footer-back-to-top:hover {
+  color: var(--accent);
+}
+.footer-back-to-top {
+  padding-inline: .8rem;
+  border: 1px solid var(--line);
+}
+.footer-back-to-top:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+.footer-back-to-top:focus-visible,
+.footer-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-link,
+  .footer-back-to-top {
+    transition: none;
+  }
+}
