@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-const [homepage, styles, responsive] = await Promise.all([
+const [homepage, styles, responsive, projectActions] = await Promise.all([
   readFile(new URL('../src/routes/+page.svelte', import.meta.url), 'utf8'),
   readFile(new URL('../src/app.css', import.meta.url), 'utf8'),
-  readFile(new URL('../scripts/check-responsive.mjs', import.meta.url), 'utf8')
+  readFile(new URL('../scripts/check-responsive.mjs', import.meta.url), 'utf8'),
+  readFile(new URL('../src/lib/ProjectActions.svelte', import.meta.url), 'utf8')
 ]);
 
 test('the Refactoring UI system defines fixed HSL palette, spacing and elevation tokens', () => {
@@ -112,4 +113,16 @@ test('footer provides an accessible back-to-top link without replacing existing 
   assert.ok(homepage.includes('personalSpaceConfig.site.builtWith'));
   assert.match(styles, /\.site-footer\s*\{[^}]*border-top:\s*1px solid var\(--line\)/s);
   assert.match(styles, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.footer-back-to-top/);
+});
+
+
+test('project cards give visitors one clear primary action and retain source, notes and clone controls', () => {
+  assert.match(projectActions, /class="project-action-link project-action-primary/);
+  assert.equal((projectActions.match(/project-action-secondary/g) ?? []).length, 3);
+  assert.ok(projectActions.includes('Source Code ↗'));
+  assert.ok(projectActions.includes('Project Notes ↗'));
+  assert.ok(projectActions.includes('Clone'));
+  assert.match(styles, /\.project-actions > \.project-action-primary\s*\{[^}]*background:\s*var\(--accent\);[^}]*color:\s*var\(--accent-contrast\);/s);
+  assert.match(styles, /\.project-actions > \.project-action-secondary\s*\{[^}]*border:\s*1px solid var\(--line\);/s);
+  assert.match(styles, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.project-actions > \.project-action-primary/);
 });

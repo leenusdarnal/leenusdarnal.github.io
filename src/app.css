@@ -2550,3 +2550,63 @@ footer { margin-top: 2.5rem; padding-block: 1.5rem; }
     transition: none;
   }
 }
+
+
+/* Give visitors one clear next step without hiding source or project notes. */
+.project-actions {
+  align-items: center;
+  gap: .5rem;
+}
+.project-actions > .project-action-primary,
+.project-actions > .project-action-secondary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  border-radius: 999px;
+  padding: .6rem .95rem;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.project-actions > .project-action-primary {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 650;
+}
+.project-actions > .project-action-primary:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+  color: var(--accent-contrast);
+  transform: translateY(-1px);
+}
+.project-actions > .project-action-secondary {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-weight: 550;
+}
+.project-actions > .project-action-secondary:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.project-actions > .project-action-primary:focus-visible,
+.project-actions > .project-action-secondary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.project-actions > .project-action-primary:active {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-actions > .project-action-primary,
+  .project-actions > .project-action-secondary {
+    transition: none;
+  }
+  .project-actions > .project-action-primary:hover,
+  .project-actions > .project-action-primary:active {
+    transform: none;
+  }
+}
