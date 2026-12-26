@@ -339,9 +339,9 @@
         </section>
 
     {#if personalSpaceConfig.sections.sourceExperiments}
-      <div id="experiments" class="quiet-disclosure-section">
+      <div class="quiet-disclosure-section">
         <details class="quiet-disclosure">
-          <summary>Code experiments and architecture notes<span aria-hidden="true">＋</span></summary>
+          <summary id="experiments">Code experiments and architecture notes<span aria-hidden="true">＋</span></summary>
           <div class="quiet-disclosure-content"><ArchitectureExperiments /></div>
         </details>
       </div>
