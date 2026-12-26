@@ -164,7 +164,7 @@ test('PixelCutout case study matches its current one-image product scope', () =>
   assert.match(projectsSource, /manual colour removal works without downloading the AI model/i);
   assert.doesNotMatch(projectsSource, /Batch processing for up to 20 images|ZIP export and local erase\/restore tools|batch processor handles up to 20 images|crop presets/i);
   assert.match(projectsSource, /category: 'Image tool · AI & manual modes'/);
-  assert.match(projectsSource, /Clean-profile runtime audit #51915537071 \(2026-12-26\).*manual and AI/);
+  assert.match(projectsSource, /Clean-profile runtime audit #51915537071 \(2026-12-26\).*manual removal plus AI removal/);
   assert.doesNotMatch(projectsSource, /category: 'Image tool · Privacy-first'/);
   assert.match(projectActions, /\{#if project\.live\}/);
 });
@@ -559,7 +559,7 @@ test('homepage provides practical visitor FAQs and conservative privacy guidance
   assert.doesNotMatch(html, /without uploading your image/i);
   assert.doesNotMatch(projectsSource, /IMAGE TOOL · PRIVACY-FIRST/);
   assert.match(projectsSource, /Clean-profile runtime audit #51915537071/);
-  assert.match(projectsSource, /does not certify salary rules, current rates or an official pay determination/);
+  assert.match(projectsSource, /does not certify salary rules, current rates,.*official pay determination/);
 });
 
 test('linked-app privacy copy uses current bounded runtime evidence and preserves deployment caveats', () => {
