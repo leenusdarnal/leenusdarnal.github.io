@@ -35,13 +35,25 @@ test('mobile navigation uses readable 13px labels and maintains 44px navigation 
   assert.match(navigation, /size-11/);
 });
 
-test('hero topic pills are real, keyboard-accessible in-page links', () => {
-  assert.match(homepage, /const heroTagLinks = \{/);
-  assert.match(homepage, /href=\{heroTagLinks\[tag\] \?\? '#work'\}/);
-  assert.match(homepage, /focus-visible:outline-offset-2/);
+test('hero stays focused on identity and one primary route into the projects', () => {
+  assert.match(homepage, /class="hero-section minimal-hero relative py-14/);
+  assert.match(homepage, /class="hero-primary-action">Explore projects/);
+  assert.doesNotMatch(homepage, /hero-shortcuts|hero-tool-launcher|hero-watermark/);
   for (const id of ['work', 'updates', 'faq']) {
-    assert.ok(homepage.includes('id="' + id + '"'), 'Missing hero shortcut target #' + id);
+    assert.ok(homepage.includes('id="' + id + '"'), 'Missing navigable section #' + id);
   }
+});
+
+test('secondary homepage content is progressively disclosed instead of competing with projects', () => {
+  for (const summary of [
+    'Recent improvements and changelog',
+    'Code experiments and architecture notes',
+    'Personal space and configuration',
+    'Quick answers and privacy notes',
+    'About and background'
+  ]) assert.ok(homepage.includes(summary), 'Missing disclosure: ' + summary);
+  assert.ok((homepage.match(/class="quiet-disclosure"/g) ?? []).length >= 5);
+  assert.match(homepage, /<section id="contact"/);
 });
 
 test('major homepage sections use one continuous numbering sequence', () => {

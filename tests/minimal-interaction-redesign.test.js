@@ -19,7 +19,8 @@ test('the section menu targets all major sections and keeps Experiments on a sta
   for (const href of ['#work', '#updates', '#experiments', '#space', '#faq', '#about', '#contact']) {
     assert.ok(config.includes(href), 'Missing section navigation target: ' + href);
   }
-  assert.ok(experiments.includes('<section id="experiments"'));
+  assert.ok(homepage.includes('<section id="experiments"'), 'Homepage keeps a visible Experiments anchor');
+  assert.ok(experiments.includes('<section id="source-experiments"'), 'Experiment content retains its own section landmark');
   assert.match(styles, /@media \(min-width: 1200px\)/);
 });
 
@@ -52,10 +53,10 @@ test('the compact catalogue preserves the exact current records and keeps ForgeK
   assert.match(homepage, /Read Guide/);
 });
 
-test('the hero tool launcher contains real live apps, not the featured ForgeKit guide', () => {
-  assert.match(homepage, /const heroFeaturedProjects = projects\.filter\(\(project\) => project\.lifecycle === 'live-app'\)\.slice\(0, 3\)/);
-  assert.match(homepage, /Pick a tool/);
-  assert.match(homepage, /href=\{project\.live\}/);
+test('the minimal hero avoids duplicating the project gallery with a second tool launcher', () => {
+  assert.doesNotMatch(homepage, /heroFeaturedProjects|hero-tool-launcher|Pick a tool/);
+  assert.match(homepage, /class="hero-primary-action">Explore projects/);
+  assert.match(homepage, /projects\[0\]\.name/);
 });
 
 test('project rows keep all metadata and actions available through progressive disclosure', () => {

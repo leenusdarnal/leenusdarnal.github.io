@@ -80,7 +80,8 @@ test('homepage includes a concise About section and navigation link', () => {
 test('homepage is framed as a personal project space, not a job-search portfolio', () => {
   assert.match(html, />Projects<\/a>/);
   assert.match(html, /PROJECTS &amp; EXPERIMENTS/);
-  assert.match(html, /Explore this site/);
+  assert.match(html, /Explore projects/);
+  assert.doesNotMatch(html, /Explore this site|hero-tool-launcher/);
   assert.match(personalSpaceConfigSource, /A personal space for useful web tools/);
   assert.doesNotMatch(source, /resume|résumé|download cv|hire me|open to work|job seeking|personal developer portfolio/i);
 });
@@ -279,9 +280,13 @@ test('theme text and accent colours meet 4.5:1 contrast against site surfaces', 
 test('layout includes responsive gutters, type and hero sizing for phone through desktop', () => {
   assert.ok(html.includes('px-4 min-[480px]:px-5 sm:px-8 lg:px-10'));
   assert.ok(html.includes('hero-title'));
-  assert.ok(html.includes('hero-tool-launcher'));
   assert.ok(html.includes('hero-section'));
-  assert.ok(html.includes('lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]'));
+  assert.ok(html.includes('Explore projects'));
+  assert.ok(!html.includes('hero-tool-launcher'));
+  assert.ok(!html.includes('hero-watermark'));
+  assert.ok(html.includes('hero-section'));
+  assert.ok(!html.includes('lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]'));
+  assert.ok(html.includes('quiet-disclosure'));
   assert.ok(css.includes('min-height: 0;'));
   assert.ok(css.includes('@media (max-width: 479px)'));
 });
@@ -814,7 +819,8 @@ test('site identity, SEO, theme defaults, navigation and section visibility are 
     'personalSpaceConfig.appearance.themeColors',
     'personalSpaceConfig.sections.about',
     'personalSpaceConfig.sections.contact',
-    'personalSpaceConfig.content.hero.tags',
+    'personalSpaceConfig.content.hero.headline',
+    'personalSpaceConfig.content.hero.description',
     'personalSpaceConfig.content.about.paragraphs',
     'personalSpaceConfig.content.contact.description'
   ]) {

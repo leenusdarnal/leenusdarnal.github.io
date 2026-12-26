@@ -34,16 +34,6 @@
   }
 
   const navigation = personalSpaceConfig.navigation.filter((item) => personalSpaceConfig.sections[item.section]);
-  // The hero launcher is a tool chooser: exclude guides, research previews and early-access entries. ForgeKit remains the featured project below.
-  const heroFeaturedProjects = projects.filter((project) => project.lifecycle === 'live-app').slice(0, 3);
-  const heroTagLinks = {
-    'Try the tools': '#work',
-    'How they work': '#updates',
-    'Privacy notes': '#faq',
-    'Open-source projects': '#work'
-  };
-
-
   const structuredData = JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
@@ -168,47 +158,18 @@
   </header>
 
   <main id="main">
-    <section id="top" class="hero-section minimal-hero relative grid gap-8 py-14 sm:gap-12 sm:py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)] lg:items-center lg:gap-14 lg:py-24 xl:gap-20 xl:py-28">
+    <section id="top" class="hero-section minimal-hero relative py-14 sm:py-20 lg:py-24 xl:py-28">
       <div class="hero-copy relative z-10 max-w-3xl">
         <p class="hero-eyebrow"><span class="hero-eyebrow-mark" aria-hidden="true"></span>{personalSpaceConfig.identity.handle} <span>/</span> PERSONAL PROJECT SPACE</p>
         <h1 class="hero-title">{personalSpaceConfig.identity.firstName}<br /><span>{personalSpaceConfig.identity.lastName}.</span></h1>
         <p class="hero-headline">{personalSpaceConfig.content.hero.headline}<span>.</span></p>
         <p class="hero-description">{personalSpaceConfig.content.hero.description}</p>
-        <ul aria-label="Explore this site" class="hero-shortcuts">
-          {#each personalSpaceConfig.content.hero.tags as tag}
-            <li><a href={heroTagLinks[tag] ?? '#work'} class="transition-colors hover:text-[var(--accent)] focus-visible:outline-offset-2">{tag}<span aria-hidden="true">↗</span></a></li>
-          {/each}
-        </ul>
         <div class="hero-actions">
           {#if personalSpaceConfig.sections.projects}
             <a href="#work" class="hero-primary-action">Explore projects <span aria-hidden="true">↓</span></a>
           {/if}
-          <a href={personalSpaceConfig.site.githubUrl} target="_blank" rel="noopener noreferrer" class="hero-secondary-action">GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <aside class="hero-aside" aria-label="Featured tools and site introduction">
-        <div class="hero-aside-note">
-          <p class="hero-aside-kicker">A small note</p>
-          <p class="hero-aside-statement">{personalSpaceConfig.content.hero.asideLines[0]}<br />{personalSpaceConfig.content.hero.asideLines[1]}<br />{personalSpaceConfig.content.hero.asideLines[2]}</p>
-        </div>
-        <div class="hero-tool-launcher">
-          <div class="hero-tool-heading">
-            <div><p class="hero-aside-kicker">START HERE</p><h2>Pick a tool.</h2></div>
-            <a href="#work">All projects <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-tool-list">
-            {#each heroFeaturedProjects as project, index}
-              <a href={project.live} target="_blank" rel="noopener noreferrer" class="hero-tool-link">
-                <span class="hero-tool-index">0{index + 1}</span>
-                <span class="hero-tool-copy"><span class="hero-tool-name">{project.name}</span><span class="hero-tool-type">{project.type}</span></span>
-                <span class="hero-tool-arrow" aria-hidden="true">↗</span>
-              </a>
-            {/each}
-          </div>
-          <p class="hero-tool-footnote">Open a tool and get straight to the useful part.</p>
-        </div>
-      </aside>
-      <div class="hero-watermark" aria-hidden="true">L</div>
     </section>
 
     {#if personalSpaceConfig.sections.projects}
@@ -310,7 +271,11 @@
     </section>
     {/if}
 
-    <section id="updates" aria-labelledby="updates-heading" class="scroll-mt-12 border-t border-[var(--line)] py-14 sm:py-16">
+    <section id="updates" aria-labelledby="updates-summary" class="scroll-mt-12 border-t border-[var(--line)] py-14 sm:py-16">
+      <details class="quiet-disclosure">
+        <summary id="updates-summary">Recent improvements and changelog<span aria-hidden="true">＋</span></summary>
+        <div class="quiet-disclosure-content">
+
       <div class="mb-7 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">WHAT'S NEW · 26 DEC 2026</p>
@@ -368,12 +333,26 @@
           <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/pull/108" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Monitoring changes ↗</a>
         </article>
       </div>
-    </section>
 
-    {#if personalSpaceConfig.sections.sourceExperiments}<ArchitectureExperiments />{/if}
+        </div>
+      </details>
+        </section>
+
+    {#if personalSpaceConfig.sections.sourceExperiments}
+      <section id="experiments" class="quiet-disclosure-section">
+        <details class="quiet-disclosure">
+          <summary>Code experiments and architecture notes<span aria-hidden="true">＋</span></summary>
+          <div class="quiet-disclosure-content"><ArchitectureExperiments /></div>
+        </details>
+      </section>
+    {/if}
 
     {#if personalSpaceConfig.sections.personalSpace}
-    <section id="space" aria-labelledby="space-heading" class="space-config-section pb-4 pt-2">
+    <section id="space" aria-labelledby="space-summary" class="space-config-section pb-4 pt-2">
+      <details class="quiet-disclosure">
+        <summary id="space-summary">Personal space and configuration<span aria-hidden="true">＋</span></summary>
+        <div class="quiet-disclosure-content">
+
       <div class="space-config-intro">
         <div>
           <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">{personalSpaceConfig.content.personalSpace.eyebrow}</p>
@@ -447,10 +426,17 @@
           {/if}
         </div>
       </div>
-    </section>
+
+        </div>
+      </details>
+        </section>
     {/if}
 
-    <section id="faq" aria-labelledby="faq-heading" class="scroll-mt-12 border-t border-[var(--line)] py-16 sm:py-20">
+    <section id="faq" aria-labelledby="faq-summary" class="scroll-mt-12 border-t border-[var(--line)] py-16 sm:py-20">
+      <details class="quiet-disclosure">
+        <summary id="faq-summary">Quick answers and privacy notes<span aria-hidden="true">＋</span></summary>
+        <div class="quiet-disclosure-content">
+
       <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">QUICK ANSWERS</p>
       <h2 id="faq-heading" class="mt-3 text-[clamp(1.8rem,6vw,2.8rem)] font-semibold tracking-[-0.06em]">Before you get started<span class="text-[var(--accent)]">.</span></h2>
       <div class="faq-list mt-8">
@@ -473,10 +459,17 @@
         </details>
       </div>
       <p class="mt-6 text-sm leading-7 text-[var(--muted)]">Found an issue or have an idea? Use the source link on the relevant project page to review the code or open its GitHub repository.</p>
-    </section>
+
+        </div>
+      </details>
+        </section>
 
     {#if personalSpaceConfig.sections.about}
-    <section id="about" aria-labelledby="about-heading" class="scroll-mt-12 border-t border-[var(--line)] py-16 sm:py-20 lg:py-24">
+    <section id="about" aria-labelledby="about-summary" class="scroll-mt-12 border-t border-[var(--line)] py-16 sm:py-20 lg:py-24">
+      <details class="quiet-disclosure">
+        <summary id="about-summary">About and background<span aria-hidden="true">＋</span></summary>
+        <div class="quiet-disclosure-content">
+
       <div class="grid gap-8 md:grid-cols-[0.7fr_1.3fr] md:gap-16">
         <div>
           <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">{personalSpaceConfig.content.about.eyebrow}</p>
@@ -489,7 +482,10 @@
           <a href={personalSpaceConfig.site.githubUrl} target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--accent)] transition hover:gap-3">More on GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-    </section>
+
+        </div>
+      </details>
+        </section>
     {/if}
 
     {#if personalSpaceConfig.sections.contact}

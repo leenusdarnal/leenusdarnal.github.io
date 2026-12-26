@@ -22,19 +22,20 @@ test('the Refactoring UI system defines fixed HSL palette, spacing and elevation
   for (const level of [1, 2, 3, 4, 5]) assert.ok(styles.includes('--elevation-' + level + ':'));
 });
 
-test('the hero pairs the introduction with useful tools and avoids fixed viewport height', () => {
+test('the hero is minimal, avoids duplicate tool launchers and keeps one clear primary action', () => {
   const start = homepage.indexOf('<section id="top"');
   const end = homepage.indexOf('</section>', start);
   assert.ok(start >= 0 && end > start, 'Homepage hero exists');
   const hero = homepage.slice(start, end);
   assert.ok(hero.includes('hero-title'));
-  assert.ok(hero.includes('hero-tool-launcher'));
-  assert.ok(hero.includes('hero-aside-note'));
+  assert.ok(hero.includes('hero-primary-action'));
+  assert.ok(hero.includes('Explore projects'));
+  assert.ok(!hero.includes('hero-tool-launcher'));
+  assert.ok(!hero.includes('hero-aside-note'));
+  assert.ok(!hero.includes('hero-shortcuts'));
   assert.ok(!hero.includes('min-h-[540px]') && !hero.includes('min-h-[600px]') && !hero.includes('min-h-[650px]'));
   assert.ok(hero.includes('personalSpaceConfig.content.hero.headline'));
-  assert.ok(hero.includes("heroTagLinks[tag] ?? '#work'"));
-  assert.ok(hero.includes('focus-visible:outline-offset-2'));
-  assert.equal((hero.match(/href={project\.live}/g) ?? []).length, 1);
+  assert.equal((hero.match(/href={project\\.live}/g) ?? []).length, 0);
 });
 
 test('narrow screens use an accessible disclosure menu without obscuring the theme toggle', () => {
