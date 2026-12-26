@@ -234,10 +234,10 @@ async function runPixelForgeRecoveryClearScenario(page) {
     stage = 'verify-recovery-exists-before-clear';
     await page.waitForFunction(() => {
       const values = document.querySelectorAll('#local-data-panel dd');
-      return values.length >= 2 &&
-        Boolean(values[0].textContent?.trim()) &&
-        values[0].textContent?.trim() !== 'None found' &&
-        (values[0].textContent?.trim() !== 'None found' || Number(values[1].textContent?.trim()) > 0);
+      return values.length >= 2 && (
+        values[0].textContent?.trim() !== 'None found' ||
+        Number(values[1].textContent?.trim()) > 0
+      );
     }, undefined, { timeout: 10_000 });
     const recoveryBefore = await panel.locator('dd').allTextContents();
     const cacheNamesBefore = await page.evaluate(async () => (await caches.keys()).sort());
@@ -280,6 +280,9 @@ async function runPixelForgeRecoveryClearScenario(page) {
     if (JSON.stringify(cacheNamesAfter) !== JSON.stringify(cacheNamesBefore)) {
       throw new Error('Offline app cache names changed during recovery deletion');
     }
+
+    await panel.getByRole('button', { name: 'Close' }).click();
+    await panel.waitFor({ state: 'hidden', timeout: 5_000 });
 
     return {
       name: 'PixelForge explicit recovery deletion preserves the open canvas and offline cache',
@@ -480,15 +483,6 @@ async function inspectTarget(browser, target) {
     scenario.privacySignalsClear = scenario.thirdPartyRequestCount === 0 && scenario.requestsWithBodies === 0;
     interactionScenarios.push(scenario);
     if (scenario.status === 'passed') {
-      const exportStart = requests.length;
-      const exportScenario = await runPixelForgeExportScenario(page);
-      const exportRequests = requests.slice(exportStart);
-      exportScenario.requestCount = exportRequests.length;
-      exportScenario.thirdPartyRequestCount = exportRequests.filter((request) => request.origin !== target.expectedOrigin).length;
-      exportScenario.requestsWithBodies = exportRequests.filter((request) => request.hasBody).length;
-      exportScenario.privacySignalsClear = exportScenario.thirdPartyRequestCount === 0 && exportScenario.requestsWithBodies === 0;
-      interactionScenarios.push(exportScenario);
-
       const clearStart = requests.length;
       const clearScenario = await runPixelForgeRecoveryClearScenario(page);
       const clearRequests = requests.slice(clearStart);
@@ -497,6 +491,15 @@ async function inspectTarget(browser, target) {
       clearScenario.requestsWithBodies = clearRequests.filter((request) => request.hasBody).length;
       clearScenario.privacySignalsClear = clearScenario.thirdPartyRequestCount === 0 && clearScenario.requestsWithBodies === 0;
       interactionScenarios.push(clearScenario);
+
+      const exportStart = requests.length;
+      const exportScenario = await runPixelForgeExportScenario(page);
+      const exportRequests = requests.slice(exportStart);
+      exportScenario.requestCount = exportRequests.length;
+      exportScenario.thirdPartyRequestCount = exportRequests.filter((request) => request.origin !== target.expectedOrigin).length;
+      exportScenario.requestsWithBodies = exportRequests.filter((request) => request.hasBody).length;
+      exportScenario.privacySignalsClear = exportScenario.thirdPartyRequestCount === 0 && exportScenario.requestsWithBodies === 0;
+      interactionScenarios.push(exportScenario);
     } else {
       interactionScenarios.push({
         name: 'PixelForge PNG and editable-project export with synthetic document',
