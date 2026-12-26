@@ -51,16 +51,16 @@ test('synthetic PDF runtime fixture has a valid header, content marker and corre
   const fixture = createSyntheticTextPdfFixture();
   assert.ok(Buffer.isBuffer(fixture));
   const document = fixture.toString('ascii');
-  assert.ok(document.startsWith('%PDF-1.4\\n'));
+  assert.ok(document.startsWith('%PDF-1.4\n'));
   assert.ok(document.includes('PDF Utils local runtime audit fixture'));
-  const xrefMatch = document.match(/xref\\n0 6\\n0000000000 65535 f \\n((?:\\d{10} 00000 n \\n){5})/);
+  const xrefMatch = document.match(/xref\n0 6\n0000000000 65535 f \n((?:\d{10} 00000 n \n){5})/);
   assert.ok(xrefMatch, 'The fixture must include a six-entry xref table');
-  const offsets = [...xrefMatch[1].matchAll(/(\\d{10}) 00000 n \\n/g)].map((match) => Number(match[1]));
+  const offsets = [...xrefMatch[1].matchAll(/(\d{10}) 00000 n \n/g)].map((match) => Number(match[1]));
   assert.equal(offsets.length, 5);
-  offsets.forEach((offset, index) => assert.ok(document.slice(offset).startsWith((index + 1) + ' 0 obj\\n')));
-  const startXref = Number(document.match(/startxref\\n(\\d+)\\n%%EOF/)?.[1]);
+  offsets.forEach((offset, index) => assert.ok(document.slice(offset).startsWith((index + 1) + ' 0 obj\n')));
+  const startXref = Number(document.match(/startxref\n(\d+)\n%%EOF/)?.[1]);
   assert.ok(Number.isInteger(startXref));
-  assert.equal(document.slice(startXref, startXref + 5), 'xref\\n');
+  assert.equal(document.slice(startXref, startXref + 5), 'xref\n');
 });
 
 test('source HEAD lookup records the latest public default-branch SHA without retaining response data', async () => {
@@ -304,7 +304,7 @@ test('PixelForge runtime audit verifies explicit recovery deletion and its data 
 test('PDF Utils runtime scenario exercises one synthetic local text-extraction workflow', async () => {
   const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
   assert.match(script, /runPdfUtilsTextExportScenario/);
-  assert.match(script, /pdf-utils-runtime-audit\\.pdf/);
+  assert.match(script, /pdf-utils-runtime-audit\.pdf/);
   assert.match(script, /#pdf-text-export-input/);
   assert.match(script, /PDF Utils local text extraction and TXT export/);
   assert.match(script, /Download TXT/);
