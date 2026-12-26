@@ -390,7 +390,10 @@ test('all live project case studies use genuine, same-origin application preview
 });
 
 test('homepage uses live application screenshots and self-hosted brand assets', () => {
-  assert.match(html, /Live application preview/);
+  assert.ok(html.includes('Live app'));
+  assert.ok(html.includes('Early access'));
+  assert.ok(html.includes('Research preview'));
+  assert.ok(html.includes('Guide preview'));
   for (const path of [
     '/images/project-previews/pixelforge.jpg',
     '/images/project-previews/salary-calculator.jpg',
@@ -422,7 +425,7 @@ test('all project preview images use responsive AVIF/WebP with authentic origina
   }
   assert.match(previewOptimizer, /originalsPreserved: true/);
   assert.match(source, /<ProjectPreviewImage slug=\{projects\[0\]\.slug\}/);
-  assert.match(source, /<ProjectPreviewImage slug=\{project\.slug\}/);
+  assert.match(source, /<ProjectPreviewImage[\\s\\S]{0,250}slug=\{project\.slug\}/);
   assert.match(projectDetailSource, /<ProjectPreviewImage slug=\{project\.slug\}/);
 
   const pages = [
