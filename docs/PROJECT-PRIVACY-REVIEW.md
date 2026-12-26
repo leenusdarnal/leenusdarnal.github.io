@@ -241,3 +241,25 @@ The scheduled preview-capture workflow was exercised after its credential-scope 
 The merged runtime-audit sanitizer also triggered a fresh clean-profile run, [#49693358573](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49693358573). Its unit-test and setup steps passed; the live interaction capture was still running when this record was prepared. Do not treat that runtime run as complete until its final conclusion and uploaded report are reviewed.
 
 **Remaining privacy limits:** the runtime audit is a bounded synthetic workflow observation, not exhaustive source/dependency analysis or a privacy certification. Manual review of report artifacts, broader app workflows, retention/deletion behaviour and unexpected request destinations remains necessary.
+
+
+## Runtime audit report reviewed — 26 December 2026
+
+The existing [clean-profile runtime audit run #21](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49559253226) was reviewed from its retained artifact `linked-app-clean-profile-runtime-audit` (artifact ID `16887219067`). The generated report is dated 15 December 2026 and uses synthetic image/document/pay amounts in fresh browser contexts.
+
+Observed interactive results:
+
+- **PixelForge Studio:** local 64×64 synthetic document creation, autosave, reload and restore passed; the restored title and dimensions matched. PNG and editable `.pfs` exports passed format/dimension/layer checks. The report records 17 same-origin recovery requests and zero export requests; no third-party requests or request bodies were observed in those scenarios.
+- **PixelCutout manual mode:** synthetic 64×64 PNG removal passed with four requests, zero third-party requests and no request bodies.
+- **PixelCutout AI mode:** the synthetic 64×64 output decoded successfully. Twelve third-party GET requests were observed for approved Hugging Face model assets and ONNX Runtime WASM assets (10 model/CDN asset requests and two ONNX Runtime requests in the report). No request bodies were observed, and no model-host requests were observed during initial page load; the model/runtime was loaded after the AI action.
+- **Salary Calculator:** synthetic values (₹56,000 basic + ₹12,000 allowances − ₹8,000 deductions) produced ₹60,000 net; Clear reset the inputs. The interaction recorded zero requests, third-party requests or request bodies.
+
+All three live navigations returned HTTP 200, with zero page errors and zero console errors in that run. The storage inventory recorded names only: PixelForge had an IndexedDB database and Cache Storage/service-worker entries; PixelCutout had Cache Storage/service-worker entries; the Salary Calculator had no browser storage entries in the observed context. The audit did not capture values, request bodies, cookies, authorization headers or page text.
+
+**Interpretation:** this is useful bounded evidence for those synthetic paths, not an exhaustive privacy certification. The 12 AI-mode third-party requests are expected model/runtime asset downloads in the observed path, not evidence that user images were uploaded. The tool intentionally does not retain payload contents. The report did not independently verify data retention after browser shutdown or every secondary route.
+
+### Runtime audit source-revision traceability — 26 December 2026
+
+The runtime runner now records each linked application's public source repository and the latest default-branch commit SHA observed through the GitHub API at audit time. This gives each report a traceable source context. It **does not prove that the live deployment is built from that exact commit**; deployments must still be independently matched to their source revisions before making build-specific claims.
+
+The next clean-profile run is triggered by this homepage-repository change and will refresh the same synthetic workflows against the current live destinations. Its artifact and source HEAD observations must be reviewed before treating the 15 December observations as current.

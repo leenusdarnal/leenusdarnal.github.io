@@ -5,7 +5,8 @@ import { chromium } from 'playwright';
 import {
   RUNTIME_AUDIT_TARGETS,
   buildRuntimeAuditReport,
-  sanitizeRequestUrl
+  sanitizeRequestUrl,
+  lookupRepositoryHead
 } from './privacy-runtime-audit-core.mjs';
 
 const outputDirectory = resolve(process.env.PRIVACY_RUNTIME_AUDIT_DIR ?? 'artifacts/privacy-runtime-audit');
@@ -511,6 +512,10 @@ async function inspectTarget(browser, target) {
 
   return {
     name: target.name,
+    sourceRepository: target.repository,
+    sourceRevision: target.sourceRevision?.sha ?? null,
+    sourceRevisionLookupStatus: target.sourceRevision?.status ?? 'not_attempted',
+    sourceRevisionObservedAt: target.sourceRevision?.observedAt ?? null,
     requestedUrl: sanitizeRequestUrl(target.url),
     expectedOrigin: target.expectedOrigin,
     finalOrigin,
@@ -535,7 +540,8 @@ async function main() {
   let results = [];
   try {
     for (const target of RUNTIME_AUDIT_TARGETS) {
-      results.push(await inspectTarget(browser, target));
+      const sourceRevision = await lookupRepositoryHead(target.repository);
+      results.push(await inspectTarget(browser, { ...target, sourceRevision }));
     }
   } finally {
     await browser.close();
@@ -565,6 +571,13 @@ async function main() {
   lines.push('', '## Observed requests', '');
   for (const result of report.results) {
     lines.push('### ' + result.name, '');
+    if (result.sourceRepository) {
+      lines.push('Source repository: https://github.com/' + result.sourceRepository);
+      lines.push('Observed default-branch HEAD: ' + (result.sourceRevision ?? 'unavailable') +
+        ' (' + (result.sourceRevisionLookupStatus ?? 'not_attempted') + '; ' +
+        (result.sourceRevisionObservedAt ?? 'timestamp unavailable') + ')');
+      lines.push('This source SHA is context only; the live deployment revision is not independently attested.', '');
+    }
     if (result.interactionScenarios.length) {
       lines.push('**Interactive scenarios:**', '');
       for (const scenario of result.interactionScenarios) {

@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import {
   RUNTIME_AUDIT_TARGETS,
   buildRuntimeAuditReport,
+  lookupRepositoryHead,
   sanitizeRequestUrl,
   summarizeStorageSnapshot
 } from '../scripts/privacy-runtime-audit-core.mjs';
@@ -15,6 +16,52 @@ test('runtime audit covers the three privacy-sensitive linked applications', () 
     'PixelCutout',
     'Sikkim Government Salary Calculator'
   ]);
+  assert.deepEqual(RUNTIME_AUDIT_TARGETS.map((target) => target.repository), [
+    'leenusdarnal/pixelforge-studio',
+    'leenusdarnal/pixelcutout',
+    'leenusdarnal/sikkim-govt-salary-calculator-'
+  ]);
+});
+
+test('source HEAD lookup records the latest public default-branch SHA without retaining response data', async () => {
+  let requestedUrl = null;
+  let requestedOptions = null;
+  const result = await lookupRepositoryHead(
+    'leenusdarnal/pixelforge-studio',
+    async (url, options) => {
+      requestedUrl = url;
+      requestedOptions = options;
+      return { ok: true, status: 200, json: async () => [{ sha: 'a'.repeat(40), commit: { message: 'not retained' } }] };
+    },
+    () => '2026-12-26T00:00:00.000Z'
+  );
+
+  assert.equal(requestedUrl, 'https://api.github.com/repos/leenusdarnal/pixelforge-studio/commits?per_page=1');
+  assert.equal(requestedOptions.headers.accept, 'application/vnd.github+json');
+  assert.equal(requestedOptions.headers['x-github-api-version'], '2022-11-28');
+  assert.deepEqual(result, {
+    status: 'observed',
+    sha: 'a'.repeat(40),
+    observedAt: '2026-12-26T00:00:00.000Z'
+  });
+});
+
+test('source HEAD lookup fails closed when GitHub is unavailable or a repo is malformed', async () => {
+  const unavailable = await lookupRepositoryHead(
+    'leenusdarnal/pixelcutout',
+    async () => ({ ok: false, status: 403 }),
+    () => '2026-12-26T00:00:00.000Z'
+  );
+  assert.equal(unavailable.status, 'http_403');
+  assert.equal(unavailable.sha, null);
+
+  const malformed = await lookupRepositoryHead(
+    'not a repository',
+    async () => { throw new Error('The fetcher must not be called'); },
+    () => '2026-12-26T00:00:00.000Z'
+  );
+  assert.equal(malformed.status, 'invalid_repository');
+  assert.equal(malformed.sha, null);
 });
 
 test('request URL summaries discard query values and fragments', () => {
@@ -84,6 +131,16 @@ test('runtime audit report documents its bounded initial-load scope', () => {
   assert.ok(report.scope.some((item) => item.includes('initial page-load requests for all applications')));
   assert.ok(report.scope.some((item) => item.includes('Request bodies, cookie values')));
   assert.deepEqual(report.results[0].storage.localStorageKeys, ['draft']);
+  const revisionReport = buildRuntimeAuditReport([{
+    name: 'Fixture',
+    sourceRepository: 'leenusdarnal/example',
+    sourceRevision: 'b'.repeat(40),
+    sourceRevisionLookupStatus: 'observed',
+    sourceRevisionObservedAt: '2026-12-15T00:00:00.000Z',
+    requests: [], responses: [], storage: {}
+  }]);
+  assert.equal(revisionReport.results[0].sourceRevision, 'b'.repeat(40));
+  assert.ok(revisionReport.scope.some((item) => item.includes('not proof of the exact code revision currently deployed')));
 });
 
 test('runtime audit workflow is scheduled, reproducible and retains evidence', async () => {

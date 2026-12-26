@@ -1,20 +1,56 @@
 export const RUNTIME_AUDIT_TARGETS = [
   {
     name: 'PixelForge Studio',
+    repository: 'leenusdarnal/pixelforge-studio',
     url: 'https://pixelforge-studio-pied.vercel.app/',
     expectedOrigin: 'https://pixelforge-studio-pied.vercel.app'
   },
   {
     name: 'PixelCutout',
+    repository: 'leenusdarnal/pixelcutout',
     url: 'https://pixelcutout-three.vercel.app/',
     expectedOrigin: 'https://pixelcutout-three.vercel.app'
   },
   {
     name: 'Sikkim Government Salary Calculator',
+    repository: 'leenusdarnal/sikkim-govt-salary-calculator-',
     url: 'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     expectedOrigin: 'https://leenusdarnal.github.io'
   }
 ];
+
+export async function lookupRepositoryHead(repository, fetcher = globalThis.fetch, now = () => new Date().toISOString()) {
+  const observedAt = now();
+  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) {
+    return { status: 'invalid_repository', sha: null, observedAt };
+  }
+
+  try {
+    const response = await fetcher(
+      `https://api.github.com/repos/${repository}/commits?per_page=1`,
+      {
+        headers: {
+          accept: 'application/vnd.github+json',
+          'x-github-api-version': '2022-11-28'
+        },
+        signal: AbortSignal.timeout(8_000)
+      }
+    );
+    if (!response.ok) {
+      return { status: `http_${response.status}`, sha: null, observedAt };
+    }
+
+    const commits = await response.json();
+    const sha = commits?.[0]?.sha;
+    if (typeof sha !== 'string' || !/^[a-f0-9]{40}$/i.test(sha)) {
+      return { status: 'invalid_response', sha: null, observedAt };
+    }
+
+    return { status: 'observed', sha: sha.toLowerCase(), observedAt };
+  } catch {
+    return { status: 'unavailable', sha: null, observedAt };
+  }
+}
 
 const SENSITIVE_PATH_SEGMENT_PATTERNS = [
   /^(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})$/i,
@@ -85,6 +121,7 @@ export function buildRuntimeAuditReport(results, generatedAt = new Date().toISOS
     generatedAt,
     scope: [
       'Each application was opened in a new browser context with an empty cookie jar and fresh browser storage.',
+      'For each linked application, the latest public default-branch commit SHA is captured as source context. This is not proof of the exact code revision currently deployed at the live URL.',
       'This run records initial page-load requests for all applications, PixelForge local recovery plus PNG and editable-project exports, PixelCutout manual colour removal and AI model download/inference, and a synthetic arithmetic/reset workflow for the Salary Calculator.',
       'All images, documents and salary amounts are generated test content. The PixelCutout AI workflow records approved Hugging Face model and ONNX Runtime CDN origins plus request counts; it does not record model or image payloads.',
       'Request bodies, cookie values, authorization headers, local-storage values and page text are never recorded.',
