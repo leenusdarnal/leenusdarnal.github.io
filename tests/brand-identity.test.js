@@ -54,10 +54,13 @@ test('all project cards prioritize the authentic previews already stored in the 
     'pixelforge.jpg', 'pixelcutout.jpg', 'salary-calculator.jpg', 'meshspace.jpg',
     'guitarlab.jpg', 'forgekit.jpg', 'pdf-utils.jpg', 'gazette-desk.jpg'
   ];
-  const firstImageBranch = page.indexOf('{#if project.caseStudy.previewImage}');
-  const placeholderBranch = page.indexOf('{:else if project.visual ===');
-  assert.ok(firstImageBranch >= 0 && firstImageBranch < placeholderBranch,
-    'Existing authentic preview must be selected before fallback artwork');
+  assert.ok(page.includes('class="project-preview-frame"'));
+  assert.ok(page.includes('src={project.caseStudy.previewImage}'));
+  assert.ok(page.includes('className="project-preview-media"'));
+  assert.ok(!page.includes('{:else if project.visual ==='),
+    'The standard project gallery has no synthetic placeholder-art branches');
+  assert.ok(projects.includes('previewImage: string;'),
+    'Every project record must require a local authentic preview');
   for (const filename of paths) {
     assert.ok(projects.includes(`/images/project-previews/${filename}`), 'Missing catalogue preview reference: ' + filename);
     const filePath = new URL('../static/images/project-previews/' + filename, import.meta.url);
