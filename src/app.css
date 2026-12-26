@@ -2337,3 +2337,12 @@ footer { margin-top: 2.5rem; padding-block: 1.5rem; }
   .project-list > .project-row, #updates .update-row { transition: none; }
   .project-list > .project-row:hover { transform: none; }
 }
+
+
+/* Keep all visible hero utility labels at the site's 12px minimum. */
+.hero-eyebrow,
+.hero-tool-index,
+.hero-tool-type,
+.hero-tool-footnote {
+  font-size: .75rem;
+}
