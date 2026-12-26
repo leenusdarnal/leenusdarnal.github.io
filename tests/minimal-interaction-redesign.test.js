@@ -132,6 +132,15 @@ test('developer tools expose a hydrated-ready state before accepting keyboard ac
   assert.equal((accessibilityScript.match(/await waitForLabControlsHydration\(page\)/g) ?? []).length, 3);
 });
 
+
+test('project preview micro-interactions are subtle, desktop-only and reduced-motion safe', () => {
+  const redesignStyles = styles.slice(styles.lastIndexOf('/* LEENUS.LAB — quiet surfaces'));
+  assert.match(redesignStyles, /@media \(hover: hover\) and \(pointer: fine\)[\s\S]*?\.project-list > \.project-row:hover > div:first-child > div/);
+  assert.match(redesignStyles, /transform: scale\(1\.018\) rotate\(\.2deg\)/);
+  assert.match(redesignStyles, /\.project-list > \.project-row:focus-within > div:first-child > div/);
+  assert.match(redesignStyles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.project-list > \.project-row:hover > div:first-child > div[\s\S]*?transform: none/);
+});
+
 test('the redesign does not add a runtime or animation dependency', () => {
   const manifest = JSON.parse(packageJson);
   const dependencies = { ...manifest.dependencies, ...manifest.devDependencies };
