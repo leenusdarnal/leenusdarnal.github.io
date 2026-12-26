@@ -2618,6 +2618,69 @@ main > :is(#work, #updates, #experiments, #space, #faq, #about, #contact) {
 }
 
 
+/* Compact status filters keep the project catalogue scannable. */
+.project-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+  margin-top: 1.4rem;
+}
+.project-filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+.project-filter-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .55rem .85rem;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 600;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+.project-filter-button span {
+  display: inline-grid;
+  min-width: 1.35rem;
+  min-height: 1.35rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--panel-soft);
+  color: var(--muted);
+  font-size: .68rem;
+  font-variant-numeric: tabular-nums;
+}
+.project-filter-button:hover,
+.project-filter-button.active {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.project-filter-button.active span {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.project-filter-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.project-filter-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-filter-button { transition: none; }
+}
+
 /* Progressive disclosure keeps the first screen focused while retaining every secondary section. */
 .quiet-disclosure-section {
   margin-block: 1.25rem;

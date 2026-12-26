@@ -59,6 +59,27 @@ test('the minimal hero avoids duplicating the project gallery with a second tool
   assert.match(homepage, /projects\[0\]\.name/);
 });
 
+test('project gallery filters use truthful lifecycle groups and preserve ForgeKit as the featured project', () => {
+  assert.match(homepage, /let projectFilter = \$state\('all'\)/);
+  assert.match(homepage, /const catalogueProjects = projects\.slice\(1\)/);
+  assert.match(homepage, /label: 'All projects'/);
+  assert.match(homepage, /label: 'Live apps'/);
+  assert.match(homepage, /label: 'In progress'/);
+  assert.match(homepage, /project\.lifecycle === 'live-app'/);
+  assert.match(homepage, /project\.lifecycle === 'early-access' \|\| project\.lifecycle === 'research-preview'/);
+  assert.match(homepage, /role="group" aria-label="Project status"/);
+  assert.match(homepage, /aria-pressed=\{projectFilter === filter\.id\}/);
+  assert.match(homepage, /aria-live="polite"/);
+  assert.match(homepage, /\{#each visibleProjects as project \(project\.slug\)\}/);
+  assert.match(styles, /\.project-filter-button:focus-visible/);
+  assert.match(styles, /\.project-filter-button\.active/);
+  assert.ok(styles.includes('@media (prefers-reduced-motion: reduce) {\n  .project-filter-button { transition: none; }'));
+  const featuredStart = homepage.indexOf('home-project-card--featured');
+  const featuredEnd = homepage.indexOf('project-filter-bar', featuredStart);
+  assert.ok(featuredStart >= 0 && featuredEnd > featuredStart, 'Featured ForgeKit remains outside the filterable list');
+  assert.ok(homepage.slice(featuredStart, featuredEnd).includes('projects[0].name'));
+});
+
 test('project rows keep all metadata and actions available through progressive disclosure', () => {
   assert.match(homepage, /class="mt-5 project-list"/);
   assert.match(homepage, /home-project-card--standard project-card project-row/);

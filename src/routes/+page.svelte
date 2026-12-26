@@ -16,6 +16,19 @@
   /** @type {any} */
   let ConfiguratorComponent = $state(null);
 
+  let projectFilter = $state('all');
+  const catalogueProjects = projects.slice(1);
+  const projectFilters = [
+    { id: 'all', label: 'All projects', count: catalogueProjects.length },
+    { id: 'live', label: 'Live apps', count: catalogueProjects.filter((project) => project.lifecycle === 'live-app').length },
+    { id: 'in-progress', label: 'In progress', count: catalogueProjects.filter((project) => project.lifecycle === 'early-access' || project.lifecycle === 'research-preview').length }
+  ];
+  const visibleProjects = $derived(projectFilter === 'all'
+    ? catalogueProjects
+    : catalogueProjects.filter((project) => projectFilter === 'live'
+      ? project.lifecycle === 'live-app'
+      : project.lifecycle === 'early-access' || project.lifecycle === 'research-preview'));
+
   async function toggleConfigurator() {
     if (configuratorOpen) { configuratorOpen = false; return; }
     if (!ConfiguratorComponent && !configuratorLoading) {
@@ -219,8 +232,22 @@
         </div>
       </article>
 
-      <div class="mt-5 project-list">
-        {#each projects.slice(1) as project}
+      <div class="project-filter-bar" aria-label="Filter projects">
+        <div class="project-filter-controls" role="group" aria-label="Project status">
+          {#each projectFilters as filter}
+            <button
+              type="button"
+              class:active={projectFilter === filter.id}
+              aria-pressed={projectFilter === filter.id}
+              onclick={() => projectFilter = filter.id}
+              class="project-filter-button"
+            >{filter.label}<span>{filter.count}</span></button>
+          {/each}
+        </div>
+        <p class="project-filter-status" aria-live="polite">{visibleProjects.length} {visibleProjects.length === 1 ? 'project' : 'projects'}</p>
+      </div>
+      <div class="mt-5 project-list" aria-live="polite" aria-relevant="additions removals">
+        {#each visibleProjects as project (project.slug)}
           <article data-project-card data-category={project.categories.join(' ')} aria-labelledby="project-{project.visual}-title" aria-describedby="project-{project.visual}-description" class="home-project-card home-project-card--standard project-card project-row group">
             <div aria-hidden="true" class="relative flex min-h-[210px] items-center justify-center overflow-hidden bg-[var(--panel-soft)] p-5 sm:min-h-[270px] sm:p-6">
               <div class="project-preview-frame">
