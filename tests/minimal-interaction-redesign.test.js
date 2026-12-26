@@ -73,7 +73,7 @@ test('project gallery filters use truthful lifecycle groups and preserve ForgeKi
   assert.match(homepage, /\{#each visibleProjects as project \(project\.slug\)\}/);
   assert.match(styles, /\.project-filter-button:focus-visible/);
   assert.match(styles, /\.project-filter-button\.active/);
-  assert.match(styles, /prefers-reduced-motion: reduce\)[\\s\\S]*?\.project-filter-button/);
+  assert.ok(styles.includes('@media (prefers-reduced-motion: reduce) {\n  .project-filter-button { transition: none; }'));
   const featuredStart = homepage.indexOf('home-project-card--featured');
   const featuredEnd = homepage.indexOf('project-filter-bar', featuredStart);
   assert.ok(featuredStart >= 0 && featuredEnd > featuredStart, 'Featured ForgeKit remains outside the filterable list');
