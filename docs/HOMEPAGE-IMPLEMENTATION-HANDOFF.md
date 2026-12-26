@@ -3,7 +3,7 @@
 **Checkpoint:** 26 December 2026  
 **Repository:** https://github.com/leenusdarnal/leenusdarnal.github.io  
 **Default branch at checkpoint:** `main`  
-**Current reviewed main / production commit:** `da014d7b525f1cf471ad3ad4aa68c7051d4d6137`  
+**Production code/assets checkpoint at start of this continuation:** `f11750a7a725e009fc5a77eedac57accb9894495`  
 **Historical baseline (11 November):** `8ce2c9813018d4ac141f82edf40c71bf8315dec5`  
 **Production URL:** https://leenusdarnal.github.io/  
 **Purpose:** Resume implementation later without repeating discovery or treating unverified work as complete.  
@@ -11,7 +11,7 @@
 
 ## Executive status
 
-The homepage is in a release-verified state on GitHub Pages. The 26 December release at da014d7 passed the clean-install, Svelte check, static build, generated-site and test workflow; the GitHub Pages deployment, six-profile responsive browser suite, 12 axe WCAG 2.2 A/AA scans, keyboard/reduced-motion checks, Lighthouse audit, live-site monitor and authentic preview-capture workflow all passed.
+The homepage is in a release-verified state on GitHub Pages. The latest application/documentation release `f09f67be0a0ad9d299c1aa3ae6d254f794e4ac20` passed main verification and GitHub Pages deployment ([#51982769379](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982769379), [#51982769396](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982769396)). Post-deploy responsive browser QA, Lighthouse and live-site monitoring passed ([#51982863705](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982863705), [#51982863768](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982863768), [#51982863809](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982863809)). The authentic preview job then refreshed 8/8 live screenshots, regenerated responsive AVIF/WebP variants while preserving source captures, and deployed screenshot-only commit `f11750a7a725e009fc5a77eedac57accb9894495` successfully ([capture #51982863704](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982863704), [deployment #51983223285](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51983223285)).
 
 This is **not certified as 100% complete**. Automated homepage implementation is current; the remaining work is evidence that cannot be inferred from a homepage build: physical-device and manual assistive-technology review, clean-profile runtime privacy traces for linked applications, independent domain/product correctness reviews and ongoing maintenance.
 
@@ -785,3 +785,28 @@ The corrected homepage-owned runtime audit [#51981420114](https://github.com/lee
 **Remaining product/evidence gates:** PDF Utils real-file fidelity and operation-specific network review; Gazette Desk archive completeness, provenance, backup and security review plus CSP remediation; MeshSpace model import/export; GuitarLab curriculum correctness; PixelCutout representative image-quality review; Salary Calculator independent formula/effective-date/applicability review (including the superseding 12 August 2026 DOP temporary-pay notification already recorded above); exact deployed-revision attestation. Physical Android/iOS and manual screen-reader testing remain deferred and **Not tested**.
 
 The run's syntax/unit tests, browser observation and artifact upload all succeeded. Main verification [#51981420040](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51981420040) and GitHub Pages deployment [#51981419973](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51981419973) passed for the same main SHA. GitHub Pages remains the only homepage deployment target.
+
+## Continuation update — 26 December 2026 (preview and CSP review)
+
+**Homepage repository:** `leenusdarnal/leenusdarnal.github.io` only. All linked application repositories remain read-only.
+
+### Production and authentic preview refresh
+
+- [x] Confirmed the Pages deployment for documentation/app release `f09f67be0a0ad9d299c1aa3ae6d254f794e4ac20`: [deployment #51982769396](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982769396) succeeded; matching main verification [#51982769379](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982769379) succeeded.
+- [x] Confirmed responsive browser QA [#51982863705](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982863705), Lighthouse [#51982863768](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982863768), and independent homepage/linked-app monitoring [#51982863809](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982863809) all succeeded for the release.
+- [x] Authentic preview workflow [#51982863704](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51982863704) refreshed all eight configured live application screenshots (8/8 HTTP 200), then regenerated responsive AVIF/WebP variants with the checked-in Sharp optimizer. The report records `originalsPreserved: true`; the follow-up GitHub Pages deployment [#51983223285](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51983223285) succeeded for screenshot/asset commit `f11750a7a725e009fc5a77eedac57accb9894495`.
+- [x] Reviewed open ImgBot PR [#246](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/246). Its branch is based on the older `e67a863f0c359dc67a0f3ae45a056e8bf38fe1e0` checkpoint and replaces all eight source JPEGs with different blobs than the current freshly captured source assets. Those source screenshots are intentional masters; responsive derivatives are already generated separately. The stale PR was closed rather than merged, avoiding replacement of current authentic captures with older compressed versions. If further JPEG optimization is considered, it must preserve the source captures and be reviewed separately.
+
+### Gazette Desk CSP source diagnosis (read-only)
+
+The corrected linked-app runtime audit [#51981420114](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51981420114) reported one blocked inline script on Gazette Desk's root page. A subsequent read-only inspection of `leenusdarnal/sikkim-gazette-research-desk` at source HEAD `a2bb87f6f8e9bf74acb7d55c4a2db3f3caf0aede`, together with the live root HTML, identified the matching code:
+
+- `src/app.html`, line 6: an inline theme-initialization script reads `gazette-desk-theme` from localStorage and sets the document theme before rendering.
+- `vite.config.ts` imports `src/lib/csp-config.js`; that configuration sets CSP `mode: "hash"` and `script-src` to same-origin, jsDelivr and `wasm-unsafe-eval`, without broad `unsafe-inline`.
+- The live browser finding points to the root document at line 6, matching the app-shell theme script. This is a policy/source mismatch, not evidence of user-data transmission.
+
+**App-owner action:** move the theme bootstrap into a same-origin external script referenced in the app shell (preserving its early execution to avoid theme flash), or authorize the exact stable script hash/nonce through the CSP generation path. Do not solve this by broadly adding `unsafe-inline`. The linked repository was not edited; re-run the homepage-owned audit after its owner ships a fix.
+
+### Remaining gates
+
+PDF Utils real-file fidelity and operation-specific network review; Gazette Desk archive completeness/provenance/backup/security and CSP remediation; MeshSpace model import/export; GuitarLab curriculum correctness; PixelCutout representative image-quality review; Salary Calculator independent formula/effective-date/applicability review; exact deployed-app revision attestation. Physical Android/iOS and manual screen-reader testing remain deferred at the owner's request and **Not tested**. Homepage automation and the bounded linked-app audit do not close these product-specific gates.
