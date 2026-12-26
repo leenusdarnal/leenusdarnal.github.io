@@ -793,7 +793,7 @@ samp {
 }
 .mobile-navigation-panel a:hover, .mobile-navigation-panel a:focus-visible { color: var(--accent); background: var(--accent-soft); }
 .mobile-navigation-panel a span { color: var(--accent); }
-@media (min-width: 480px) {
+@media (min-width: 1200px) {
   .desktop-navigation-links { display: flex; }
   .mobile-navigation { display: none; }
 }
