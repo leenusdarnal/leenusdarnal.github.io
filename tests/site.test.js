@@ -164,7 +164,7 @@ test('PixelCutout case study matches its current one-image product scope', () =>
   assert.match(projectsSource, /manual colour removal works without downloading the AI model/i);
   assert.doesNotMatch(projectsSource, /Batch processing for up to 20 images|ZIP export and local erase\/restore tools|batch processor handles up to 20 images|crop presets/i);
   assert.match(projectsSource, /category: 'Image tool · AI & manual modes'/);
-  assert.match(projectsSource, /Clean-profile audit #21 verified the manual and AI result paths/);
+  assert.match(projectsSource, /Clean-profile runtime audit #51915537071 verified the manual and AI result paths/);
   assert.doesNotMatch(projectsSource, /category: 'Image tool · Privacy-first'/);
   assert.match(projectActions, /\{#if project\.live\}/);
 });
@@ -186,7 +186,7 @@ test('salary calculator details match the current application and remain clearly
   assert.match(projectsSource, /Temporary-pay and arrears planners/);
   assert.match(projectsSource, /GPF, service history and payslip tools/);
   assert.match(projectsSource, /temporary pay, arrears, GPF, pay progression and payslip generation/);
-  assert.match(projectsSource, /Clean-profile audit #22 verified a synthetic/);
+  assert.match(projectsSource, /Clean-profile runtime audit #51915537071 verified synthetic/);
   assert.match(projectsSource, /all 794 populated cells/);
   assert.match(projectsSource, /549 values cross-check against State Bank of Sikkim Annexure-I/);
   assert.match(projectsSource, /245 Gazette-only values are manually transcribed/);
@@ -553,13 +553,23 @@ test('homepage provides practical visitor FAQs and conservative privacy guidance
   assert.match(html, /Do my files leave my device/);
   assert.match(html, /Offline support varies/);
   assert.match(html, /Are salary estimates official/);
-  assert.match(html, /10 GET requests to Hugging Face and two ONNX Runtime WASM GET requests to jsDelivr/);
+  assert.match(html, /10 Hugging Face model/CDN GET requests and two ONNX Runtime WASM GET requests from jsDelivr/);
   assert.match(html, /Clean-profile checks verified PixelCutout's synthetic manual and AI workflows/);
   assert.match(html, /browser storage may still be cleared or evicted/);
   assert.doesNotMatch(html, /without uploading your image/i);
   assert.doesNotMatch(projectsSource, /IMAGE TOOL · PRIVACY-FIRST/);
-  assert.match(projectsSource, /Clean-profile audit #21/);
+  assert.match(projectsSource, /Clean-profile runtime audit #51915537071/);
   assert.match(projectsSource, /does not certify salary rules, current rates or an official pay determination/);
+});
+
+test('linked-app privacy copy uses current bounded runtime evidence and preserves deployment caveats', () => {
+  assert.match(projectsSource, /source HEAD was d101ed705edfa0bd96d28011fac71c61b82d1707/);
+  assert.match(projectsSource, /source HEAD observed was feaa7aa4558457498e1a9e3905a5fba697982dd6/);
+  assert.match(projectsSource, /source HEAD observed was 2bd719b711678d8a0f00ab51816888c74077bcb9/);
+  assert.match(projectsSource, /not proof of the exact deployed build|live deployment was not independently attested/);
+  assert.match(projectsSource, /second independent reviewer sign-off.*pending/);
+  assert.match(source, /Clean-profile runtime audit #51915537071/);
+  assert.doesNotMatch(source, /all physical devices passed|fully privacy certified/i);
 });
 
 test('client diagnostics report WebGPU, FP16, buffer limits, isolation and display capabilities', () => {
