@@ -741,3 +741,12 @@ The application-code release at `5381598` passed main verification [#51917610022
 The fresh capture workflow added commit `3db9ae9`; its follow-up GitHub Pages build/deploy [#51917921426](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917921426) passed. No open PRs remained before this documentation close-out.
 
 **Future-phase deferral:** physical Android/iOS testing and manual TalkBack/VoiceOver/screen-reader testing remain explicitly deferred at the owner's request. Keep them marked **Not tested** until that future phase. Continue with non-device product correctness/privacy evidence only; do not treat these browser-emulated checks as physical-device certification.
+
+
+## Salary Calculator source recheck — 26 December 2026
+
+A further official Department of Personnel order was found during the read-only Salary Calculator review: [Notification No. M(164)/42/GEN/DOP dated 12 August 2026](https://www.dop.sikkim.gov.in/notificationdoc/M%28164%29.pdf). It expressly supersedes Notification No. M(164)/09/GEN/DOP dated 11 April 2018 and sets consolidated monthly pay for temporary-capacity appointments, including Group C/D grade-pay bands and specified posts; temporary-post drivers are addressed separately on a daily-wage basis. This is a material source that was not listed in the linked calculator's current homepage-referenced pay-rules register when inspected.
+
+**Action boundary:** the linked Salary Calculator repository was inspected read-only; no file, branch, issue or PR was changed there. The homepage must not encode these rates or imply that the calculator currently applies them. The calculator owner should review the superseding order, determine whether temporary-capacity scenarios are in scope, and add its source/effective-date/applicability record and tests in that project's own repository. Homepage accuracy remains unverified until that product-side review and independent check are complete.
+
+The same review reconfirmed that the 2018 Gazette No. 333 rules are deemed effective from 1 January 2016 and contain employee-category exclusions; the 27 October 2025 EOL/increment clarification states that qualifying service and continuous six-month EOL affect the common 1 January/1 July increment date. These official sources are useful rule context, not sufficient to certify individual employee eligibility or a complete salary calculation.
