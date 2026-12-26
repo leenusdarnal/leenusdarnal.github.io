@@ -337,3 +337,36 @@ The homepage-owned runtime audit has been extended from three sensitive applicat
 The deeper synthetic workflows remain unchanged and limited to PixelForge recovery/restore, explicit saved-recovery deletion and exports; PixelCutout manual and AI processing; and Salary Calculator arithmetic/reset. MeshSpace, GuitarLab, ForgeKit, PDF Utils and Gazette Desk receive route/load/storage observation only in this iteration. A successful route response does not establish a route's complete functional correctness, uploaded-file handling, PDF fidelity, archive completeness, educational accuracy, or privacy for every interaction.
 
 This change is homepage-owned only. All linked application repositories remain read-only. The expanded audit will run from the homepage main-branch push workflow; inspect its retained report before treating any new observations as evidence. No deployment-to-source attestation is implied by separately observed repository HEADs.
+
+
+## Corrected eight-app clean-profile runtime results — 26 December 2026
+
+The expanded audit completed successfully on homepage main commit `72439811094e3be7963d6b4ae9ad82262fc334c1`.
+
+- Runtime workflow [#51976188573](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51976188573) passed; retained evidence artifact [linked-app-clean-profile-runtime-audit, ID 17923365640](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51976188573/artifacts).
+- Homepage verification [#51976188582](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51976188582), GitHub Pages deployment [#51976188524](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51976188524), and linked-app source scan [#51976188701](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51976188701) passed.
+- Post-deployment responsive browser QA [#51976296280](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51976296280), Lighthouse [#51976296384](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51976296384), preview capture/optimization [#51976296297](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51976296297), and homepage/linked-site monitor [#51976296288](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51976296288) passed.
+
+| Application | Observed repository HEAD | Home page | Page errors | Console errors | Additional route result |
+|---|---|---:|---:|---:|---|
+| PixelForge Studio | `d101ed705edfa0bd96d28011fac71c61b82d1707` | 200 | 0 | 0 | — |
+| MeshSpace | `9a3e86251e31f75f500b7b64f30e990c10fc72e9` | 200 | 0 | 0 | — |
+| Salary Calculator | `2bd719b711678d8a0f00ab51816888c74077bcb9` | 200 | 0 | 0 | — |
+| PixelCutout | `feaa7aa4558457498e1a9e3905a5fba697982dd6` | 200 | 0 | 0 | — |
+| GuitarLab | `c6d69797133ca49c9dad6ceb30376968e9668c00` | 200 | 0 | 0 | 7 of 7 routes returned 200 |
+| ForgeKit | `beeefcb3349506c6de33624fb88b0365042e92c38bf9c0edbfc7a95c51963e89` | 200 | 0 | 0 | — |
+| PDF Utils | `7e0c3c1e5b8f6a0721d011d1cc612387bb7aa61c` | 200 | 0 | 0 | 3 of 3 base-path routes returned 200 |
+| Gazette Desk | `a2bb87f6f8e9bf74acb7d55c4a2db3f3caf0aede` | 200 | 0 | 1 | — |
+
+The observed request totals were PixelForge 55, MeshSpace 58, Salary Calculator 13, PixelCutout 51, GuitarLab 266, ForgeKit 16, PDF Utils 88 and Gazette Desk 15. All requests in the captured report had no request body; all fresh profiles reported no cookie names. No application other than PixelCutout made third-party requests in this run. PixelCutout's AI workflow made 12 expected asset/runtime requests: model assets from Hugging Face and `us.aws.cdn.hf.co`, plus ONNX Runtime assets from `cdn.jsdelivr.net`. The manual PixelCutout workflow made no third-party requests. No unexpected third-party destinations were observed.
+
+The tested synthetic scenarios passed:
+- PixelForge local autosave/reload/restore, explicit saved-recovery deletion while preserving the open canvas and offline cache, and PNG plus editable-project export.
+- PixelCutout manual colour removal and AI background removal with a synthetic 64×64 PNG; the resulting image was verified.
+- Salary Calculator synthetic arithmetic and clear-input workflow.
+
+Names-only browser storage inventories were observed: PixelForge and GuitarLab used local IndexedDB plus Cache Storage/service workers; MeshSpace used its local model-library IndexedDB plus Cache Storage/service worker; PixelCutout used Cache Storage/service worker; ForgeKit exposed a reader-preferences localStorage key; PDF Utils exposed SvelteKit sessionStorage keys; Gazette Desk exposed saved-item/theme localStorage keys. Salary Calculator had no browser storage names in this fresh-profile run. Values were not read or retained.
+
+**Route correction history:** the first expanded report (run [#51975556622](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51975556622), artifact ID 17923145460) incorrectly resolved PDF Utils secondary paths from the domain root and returned 404. PR [#244](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/244) corrected the harness to preserve `/pdf-utils/`, added regression coverage, and allowed GitHub's 64-character SHA-256 commit identifiers. This corrected run confirms all three PDF Utils routes returned 200 and records ForgeKit's 64-character source identifier as observed.
+
+**Limits:** these source HEADs are repository context at observation time, not exact live-deployment attestations. Only PixelForge, PixelCutout and Salary Calculator received deeper synthetic interactions. MeshSpace model import/export, PDF Utils real-file fidelity and operation-specific network behaviour, Gazette Desk archive completeness/provenance/backup/security, and GuitarLab curriculum/teaching accuracy remain unverified. Gazette Desk's single console error was counted but its message was not retained, so it remains an unresolved diagnostic item. A passing runtime workflow is not a privacy certification.
