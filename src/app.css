@@ -1735,8 +1735,16 @@ footer {
     transform var(--interaction-duration) var(--interaction-ease);
 }
 
-.main-navigation .desktop-navigation-links a {
+.main-navigation .desktop-navigation-links a,
+.hero-shortcuts a,
+.hero-tool-heading > a,
+.project-actions a,
+.source-experiment-actions a,
+#contact a {
   position: relative;
+}
+
+.main-navigation .desktop-navigation-links a {
   border-radius: 0;
 }
 
@@ -1925,4 +1933,20 @@ button:active,
   .hero-secondary-action:active {
     transform: none;
   }
+}
+
+
+.lab-controls-placement {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.lab-controls-placement .lab-controls > div:first-child > p {
+  max-width: 46ch;
+  font-size: .8rem;
+}
+
+.lab-controls-placement .tool-pill {
+  min-height: 2.75rem;
 }
