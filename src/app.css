@@ -793,6 +793,38 @@ samp {
 }
 .mobile-navigation-panel a:hover, .mobile-navigation-panel a:focus-visible { color: var(--accent); background: var(--accent-soft); }
 .mobile-navigation-panel a span { color: var(--accent); }
+.desktop-more-navigation { position: relative; }
+.desktop-more-navigation > summary {
+  display: inline-flex; min-height: 2.75rem; align-items: center; gap: .35rem;
+  border: 1px solid transparent; border-radius: var(--radius-pill); padding: .45rem .75rem;
+  color: var(--muted); cursor: pointer; font-size: .875rem; font-weight: 550; list-style: none;
+}
+.desktop-more-navigation > summary::-webkit-details-marker { display: none; }
+.desktop-more-navigation > summary svg { width: .9rem; height: .9rem; transition: transform 160ms ease; }
+.desktop-more-navigation[open] > summary,
+.desktop-more-navigation > summary:hover,
+.desktop-more-navigation > summary:focus-visible {
+  border-color: var(--accent-border); color: var(--accent); background: var(--accent-soft);
+}
+.desktop-more-navigation[open] > summary svg { transform: rotate(180deg); }
+.desktop-more-panel {
+  position: absolute; top: calc(100% + .55rem); right: 0; z-index: 80;
+  display: grid; width: 13.5rem; gap: .2rem; padding: .65rem;
+  border: 1px solid var(--line); border-radius: var(--radius-xl);
+  background: var(--panel); box-shadow: var(--elevation-3);
+}
+.desktop-more-panel a {
+  display: flex; min-height: 2.75rem; align-items: center; justify-content: space-between;
+  gap: .7rem; border-radius: var(--radius-md); padding: .55rem .7rem;
+  color: var(--ink); font-size: .85rem; font-weight: 550; text-decoration: none;
+}
+.desktop-more-panel a:hover,
+.desktop-more-panel a:focus-visible { color: var(--accent); background: var(--accent-soft); }
+.desktop-more-panel a span { color: var(--accent); }
+.desktop-more-navigation > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .desktop-more-navigation > summary svg { transition: none; }
+}
 @media (min-width: 1200px) {
   .desktop-navigation-links { display: flex; }
   .mobile-navigation { display: none; }

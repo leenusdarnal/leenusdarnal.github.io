@@ -35,6 +35,18 @@ test('mobile navigation uses readable 13px labels and maintains 44px navigation 
   assert.match(navigation, /size-11/);
 });
 
+test('desktop navigation keeps primary destinations visible and groups secondary links under More', () => {
+  const navigation = homepage.slice(homepage.indexOf('<nav aria-label="Main navigation"'), homepage.indexOf('</nav>') + 6);
+  assert.ok(navigation.includes('desktop-more-navigation'));
+  assert.ok(navigation.includes('More <svg'));
+  assert.ok(navigation.includes("['Projects', 'About', 'Contact'].includes(item.label)"));
+  assert.ok(navigation.includes("!['Projects', 'About', 'Contact'].includes(item.label)"));
+  assert.ok(navigation.includes('desktop-more-panel'));
+  assert.ok(navigation.includes('GitHub<span aria-hidden="true">↗</span>'));
+  assert.ok(navigation.includes('mobile-navigation-panel'));
+  assert.ok(navigation.includes('onkeydown={handleMobileNavigationKeydown}'));
+});
+
 test('hero stays focused on identity and one primary route into the projects', () => {
   assert.match(homepage, /class="hero-section minimal-hero relative py-14/);
   assert.match(homepage, /class="hero-primary-action">Explore projects/);

@@ -138,11 +138,20 @@
       <span class="truncate">{personalSpaceConfig.identity.name}<span class="text-[var(--accent)]">.</span></span>
     </a>
     <nav aria-label="Main navigation" class="main-navigation flex shrink-0 items-center gap-2 text-[13px] font-medium text-[var(--muted)] sm:gap-4 sm:text-sm lg:gap-7">
-      <div class="desktop-navigation-links items-center gap-2 sm:gap-4 lg:gap-7">
-        {#each navigation as item}
+      <div class="desktop-navigation-links items-center gap-2 sm:gap-4 lg:gap-5">
+        {#each navigation.filter((item) => ['Projects', 'About', 'Contact'].includes(item.label)) as item}
           <a href={item.href} class="inline-flex min-h-11 items-center rounded-full px-2 transition-colors hover:text-[var(--ink)]">{item.label}</a>
         {/each}
-        <a href={personalSpaceConfig.site.githubUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center px-1 transition-colors hover:text-[var(--ink)]">GitHub ↗</a>
+        <details class="desktop-more-navigation">
+          <summary onkeydown={handleMobileNavigationKeydown}>More <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+          <div class="desktop-more-panel">
+            <p class="mobile-navigation-label">Explore more</p>
+            {#each navigation.filter((item) => !['Projects', 'About', 'Contact'].includes(item.label)) as item}
+              <a href={item.href} onclick={closeMobileNavigation} onkeydown={handleMobileNavigationKeydown}>{item.label}<span aria-hidden="true">↘</span></a>
+            {/each}
+            <a href={personalSpaceConfig.site.githubUrl} target="_blank" rel="noopener noreferrer" onclick={closeMobileNavigation}>GitHub<span aria-hidden="true">↗</span></a>
+          </div>
+        </details>
       </div>
       <details class="mobile-navigation">
         <summary class="mobile-navigation-trigger" onkeydown={handleMobileNavigationKeydown}>
