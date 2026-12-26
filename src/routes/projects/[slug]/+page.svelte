@@ -93,7 +93,7 @@
             {#each project.updates as update}
               <li class="flex flex-col gap-2 text-sm sm:flex-row sm:items-baseline sm:justify-between">
                 <span><time datetime={update.date}>{update.date}</time> · {update.summary}</span>
-                <a href={update.url} target="_blank" rel="noopener noreferrer" class="shrink-0 font-medium text-[var(--accent)] underline underline-offset-4">View commit ↗</a>
+                <a href={update.url} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-6 shrink-0 items-center font-medium text-[var(--accent)] underline underline-offset-4">View commit ↗</a>
               </li>
             {/each}
           </ul>
