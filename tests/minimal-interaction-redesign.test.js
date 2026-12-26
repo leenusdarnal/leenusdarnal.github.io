@@ -99,7 +99,7 @@ test('micro-interactions are restrained, pointer-enhanced and reduced-motion awa
   assert.match(styles, /\.hero-watermark\s*\{\s*display:\s*none;/);
   assert.match(styles, /body\s*\{\s*background:\s*var\(--page\);/);
   assert.doesNotMatch(styles.slice(styles.lastIndexOf('/* LEENUS.LAB — quiet surfaces')), /animation:\s*[^;]*infinite/i);
-  assert.doesNotMatch(styles.slice(styles.lastIndexOf('/* LEENUS.LAB — quiet surfaces')), /scroll-behavior:\s*smooth/);
+  assert.match(styles.slice(styles.lastIndexOf('/* LEENUS.LAB — quiet surfaces')), /prefers-reduced-motion:[^)]*reduce/);
 });
 
 test('the redesign does not add a runtime or animation dependency', () => {
