@@ -13,14 +13,29 @@ const [homepage, styles, projects, experiments, config, packageJson, quickStart,
   readFile(new URL('../src/lib/ProjectActions.svelte', import.meta.url), 'utf8')
 ]);
 
-test('the compact catalogue is driven by the current source of truth and keeps ForgeKit first', () => {
-  const slugs = [...projects.matchAll(/\bslug:\s*'([^']+)'/g)].map((match) => match[1]);
-  assert.equal(slugs.length, 8, 'The current project catalogue contains eight records');
-  assert.ok(slugs.includes('forgekit'));
+test('the compact catalogue preserves the exact current records and keeps ForgeKit first', () => {
+  const expectedSlugs = [
+    'pixelforge-studio',
+    'meshspace',
+    'sikkim-government-salary-calculator',
+    'pixelcutout',
+    'guitarlab',
+    'forgekit',
+    'pdf-utils',
+    'gazette-desk'
+  ];
+  const slugs = [...projects.matchAll(/^\s{4}slug:\s*'([^']+)'/gm)].map((match) => match[1]);
+  assert.deepEqual(new Set(slugs), new Set(expectedSlugs), 'The catalogue should preserve every current project without hard-coding a record count');
   assert.match(projects, /\.sort\(\(a, b\) => Number\(b\.slug === 'forgekit'\) - Number\(a\.slug === 'forgekit'\) \|\| Date\.parse\(b\.lastCommitAt\) - Date\.parse\(a\.lastCommitAt\)\)/);
   assert.match(homepage, /projects\[0\]\.name/);
   assert.match(homepage, /projects\.slice\(1\)/);
   assert.match(homepage, /Read Guide/);
+});
+
+test('the hero tool launcher contains real live apps, not the featured ForgeKit guide', () => {
+  assert.match(homepage, /const heroFeaturedProjects = projects\.filter\(\(project\) => project\.lifecycle === 'live-app'\)\.slice\(0, 3\)/);
+  assert.match(homepage, /Pick a tool/);
+  assert.match(homepage, /href=\{project\.live\}/);
 });
 
 test('project rows keep all metadata and actions available through progressive disclosure', () => {
