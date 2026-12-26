@@ -397,3 +397,20 @@ The final deployed commit is `a2c0180ee5539a7921843c65ed77307b875b7f04`. Main ve
 
 The first monitor iterations exposed incorrect test assumptions about client-rendered 404 copy and a stale response-file reference; these were corrected in PRs [#171](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/171), [#172](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/172) and [#173](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/173). The final monitor run is green. The preview pipeline and README describe all nine authentic captures and 72 responsive AVIF/WebP variants. Operations and handoff docs now contain the verified release path, recovery steps and dated evidence.
 
+
+
+## Release checkpoint — 26 December 2026
+
+The current implementation checkpoint is deployed to GitHub Pages at da014d7b525f1cf471ad3ad4aa68c7051d4d6137. Main verification [#51912424704](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912424704) and deployment [#51912424726](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912424726) passed.
+
+The 26 December continuation completed the restrained project-preview interaction slice, authentic ForgeKit featured image/label, coarse-pointer touch feedback, image optimization, source-activity snapshot refresh and a shared 24px hit-area correction for case-study source-update links. ForgeKit remains first by explicit product priority; the rest of the project catalogue sorts by latest recorded source commit timestamp. The catalogue retains all project entries, links and source-update history.
+
+Post-deployment quality evidence:
+- Responsive browser QA [#51912511061](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511061): six viewport profiles passed; 12 axe WCAG 2.2 A/AA scans had zero violations; keyboard and reduced-motion checks passed.
+- Lighthouse [#51912511032](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511032): 98 Performance; 100 Accessibility, Best Practices and SEO.
+- Monitor [#51912511046](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511046): homepage and linked-app availability jobs passed independently.
+- Preview capture [#51912511025](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511025): success.
+
+A run before the final target-size correction found five target-size axe failures on “View commit” links. PR #199 raised those links to a 24px minimum height; the subsequent 12-scan run passed with zero violations. Preserve both runs in the evidence trail.
+
+This closes the current homepage implementation slice and its automated release gates, not the complete ecosystem or all product validation. Physical-device/manual screen-reader checks, linked-app runtime privacy traces, the Salary Calculator's independent matrix review, PixelCutout representative output review, PDF Utils real-file fidelity/network review, Gazette Desk archive/security review and GuitarLab curriculum review remain open. No linked application repository was modified. GitHub Pages remains the sole host.
