@@ -1,1 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#111614"/><circle cx="1020" cy="300" r="238" fill="#18241e"/><circle cx="1020" cy="300" r="176" fill="none" stroke="#365642" stroke-width="2"/><circle cx="1020" cy="300" r="130" fill="none" stroke="#365642" stroke-width="2"/><path stroke="#365642" stroke-width="2" d="M1020 120v360M840 300h360"/><text x="1020" y="333" fill="#a9d7b7" font-family="Arial,sans-serif" font-size="104" font-weight="700" text-anchor="middle">LD</text><text x="80" y="105" fill="#a9d7b7" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3">PERSONAL NOTES &amp; SMALL TOOLS</text><text x="80" y="218" fill="#f2f6f3" font-family="Arial,sans-serif" font-size="64" font-weight="700">Leenus Darnal</text><text x="80" y="314" fill="#f2f6f3" font-family="Arial,sans-serif" font-size="45" font-weight="700">I make small tools to</text><text x="80" y="372" fill="#f2f6f3" font-family="Arial,sans-serif" font-size="45" font-weight="700">simplify everyday tasks.</text><text x="82" y="460" fill="#b2c0b7" font-family="Arial,sans-serif" font-size="23">Projects, notes and useful things worth keeping.</text><path stroke="#486b55" stroke-width="3" d="M82 520H550"/><text x="82" y="563" fill="#a9d7b7" font-family="Arial,sans-serif" font-size="18">leenusdarnal.github.io</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Leenus Darnal — I build useful things</title>
+  <desc id="desc">A personal project space for useful browser tools, practical projects and experiments.</desc>
+  <defs>
+    <radialGradient id="glow" cx="83%" cy="12%" r="78%">
+      <stop offset="0" stop-color="#5be0a5" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#080e0c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5be0a5" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#5be0a5" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#080e0c"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g opacity=".18" fill="none" stroke="#5be0a5">
+    <circle cx="1010" cy="310" r="236" stroke-width="1.5"/>
+    <circle cx="1010" cy="310" r="184" stroke-width="1.5"/>
+    <circle cx="1010" cy="310" r="132" stroke-width="1.5"/>
+    <path d="M774 310h472M1010 74v472" stroke-width="1.5"/>
+  </g>
+  <rect x="82" y="72" width="64" height="64" rx="16" fill="#5be0a5"/>
+  <path d="M101 88v36h24" fill="none" stroke="#080e0c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="131" cy="123" r="3.5" fill="#080e0c"/>
+  <text x="82" y="202" fill="#a2b5aa" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="4">PERSONAL PROJECT SPACE</text>
+  <text x="78" y="340" fill="#edf7f1" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="700" letter-spacing="-7">Leenus</text>
+  <text x="78" y="452" fill="#5be0a5" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="700" letter-spacing="-7">Darnal.</text>
+  <path d="M84 496h500" stroke="url(#rule)" stroke-width="2"/>
+  <text x="84" y="548" fill="#a2b5aa" font-family="Arial, Helvetica, sans-serif" font-size="25">Useful tools, practical projects and experiments.</text>
+  <text x="1118" y="570" text-anchor="end" fill="#71857a" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="3">LEENUSDARNAL.GITHUB.IO</text>
+</svg>
