@@ -11,7 +11,7 @@
         try {
           const saved = localStorage.getItem('site-theme');
           const preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-          document.documentElement.dataset.theme = saved || preferred;
+          document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : preferred;
         } catch {
           document.documentElement.dataset.theme = 'dark';
         }
