@@ -69,6 +69,11 @@ test('theme control has an accessible name and describes both states', () => {
   assert.match(source, /aria-label=\{theme === 'dark' \? 'Switch to light theme' : 'Switch to dark theme'\}/);
 });
 
+test('initial theme bootstrap rejects invalid stored theme values', () => {
+  assert.match(appHtmlSource, /saved === 'light' \|\| saved === 'dark' \? saved : preferred/);
+  assert.doesNotMatch(appHtmlSource, /dataset\.theme = saved \|\| preferred/);
+});
+
 test('homepage includes a concise About section and navigation link', () => {
   assert.match(html, /href="#about"[^>]*>About<\/a>/);
   assert.match(html, /id="about"/);
