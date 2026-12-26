@@ -1562,6 +1562,79 @@ body {
 .project-actions > button {
   min-height: 2.75rem;
 }
+.project-secondary-actions {
+  position: relative;
+}
+.project-secondary-actions > summary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .45rem .8rem;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: .78rem;
+  font-weight: 550;
+  list-style: none;
+  transition: border-color var(--interaction-duration) ease, color var(--interaction-duration) ease, background var(--interaction-duration) ease;
+}
+.project-secondary-actions > summary::-webkit-details-marker { display: none; }
+.project-secondary-actions > summary span { color: var(--accent); transition: transform var(--interaction-duration) ease; }
+.project-secondary-actions[open] > summary,
+.project-secondary-actions > summary:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.project-secondary-actions[open] > summary span { transform: rotate(45deg); }
+.project-secondary-panel {
+  position: absolute;
+  top: calc(100% + .5rem);
+  left: 0;
+  z-index: 30;
+  display: grid;
+  width: min(15rem, calc(100vw - 3rem));
+  gap: .15rem;
+  padding: .55rem;
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: var(--panel);
+  box-shadow: var(--elevation-3);
+}
+.project-secondary-panel > a,
+.project-secondary-panel > button {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  border-radius: .55rem;
+  padding: .55rem .65rem;
+  color: var(--muted);
+  font-size: .8rem;
+  text-decoration: none;
+}
+.project-secondary-panel > a:hover,
+.project-secondary-panel > a:focus-visible,
+.project-secondary-panel > button:hover,
+.project-secondary-panel > button:focus-visible {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.project-secondary-panel > a span { color: var(--accent); }
+.project-secondary-panel .architecture-drawer {
+  margin: .25rem .2rem 0;
+  padding-top: .55rem;
+}
+.project-secondary-panel .architecture-drawer summary { min-height: 2.75rem; }
+.project-secondary-actions > summary:focus-visible,
+.project-secondary-panel > a:focus-visible,
+.project-secondary-panel > button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 
 .architecture-drawer {
   border-top: 1px solid var(--line);
