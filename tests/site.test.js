@@ -632,14 +632,21 @@ test('homepage does not make visitor-side GitHub repository metadata requests', 
 });
 
 
-test('Inter and Fira Code are bundled locally instead of relying on remote font services', () => {
-  assert.match(css, /@import "@fontsource\/inter\/400\.css"/);
-  assert.match(css, /@import "@fontsource\/inter\/700\.css"/);
-  assert.match(css, /@import "@fontsource\/fira-code\/400\.css"/);
-  assert.match(css, /@import "@fontsource\/fira-code\/500\.css"/);
+test('Inter and Fira Code use local optional font faces to prevent late font-swap layout shifts', () => {
+  assert.equal((css.match(/@font-face \\{/g) ?? []).length, 6);
+  for (const weight of [400, 500, 600, 700]) {
+    assert.ok(css.includes(`font-family: "Inter";\\n  font-style: normal;\\n  font-weight: ${weight};\\n  font-display: optional;`));
+    assert.ok(css.includes(`inter-latin-${weight}-normal.woff2`));
+  }
+  for (const weight of [400, 500]) {
+    assert.ok(css.includes(`font-family: "Fira Code";\\n  font-style: normal;\\n  font-weight: ${weight};\\n  font-display: optional;`));
+    assert.ok(css.includes(`fira-code-latin-${weight}-normal.woff2`));
+  }
   assert.match(css, /--font-sans: "Inter"/);
   assert.match(css, /--font-mono: "Fira Code"/);
-  assert.doesNotMatch(appHtmlSource, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
+  assert.ok(!css.includes('@import "@fontsource/inter/'));
+  assert.ok(!css.includes('@import "@fontsource/fira-code/'));
+  assert.doesNotMatch(appHtmlSource, /fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/);
 });
 
 
