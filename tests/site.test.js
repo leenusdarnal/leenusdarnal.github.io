@@ -164,7 +164,7 @@ test('PixelCutout case study matches its current one-image product scope', () =>
   assert.match(projectsSource, /manual colour removal works without downloading the AI model/i);
   assert.doesNotMatch(projectsSource, /Batch processing for up to 20 images|ZIP export and local erase\/restore tools|batch processor handles up to 20 images|crop presets/i);
   assert.match(projectsSource, /category: 'Image tool · AI & manual modes'/);
-  assert.match(projectsSource, /Clean-profile runtime audit #51915537071 verified the manual and AI result paths/);
+  assert.match(projectsSource, /Clean-profile runtime audit #51915537071 \(2026-12-26\).*manual and AI/);
   assert.doesNotMatch(projectsSource, /category: 'Image tool · Privacy-first'/);
   assert.match(projectActions, /\{#if project\.live\}/);
 });
@@ -186,7 +186,7 @@ test('salary calculator details match the current application and remain clearly
   assert.match(projectsSource, /Temporary-pay and arrears planners/);
   assert.match(projectsSource, /GPF, service history and payslip tools/);
   assert.match(projectsSource, /temporary pay, arrears, GPF, pay progression and payslip generation/);
-  assert.match(projectsSource, /Clean-profile runtime audit #51915537071 verified synthetic/);
+  assert.match(projectsSource, /Clean-profile runtime audit #51915537071 \(2026-12-26\).*synthetic values/);
   assert.match(projectsSource, /all 794 populated cells/);
   assert.match(projectsSource, /549 values cross-check against State Bank of Sikkim Annexure-I/);
   assert.match(projectsSource, /245 Gazette-only values are manually transcribed/);
