@@ -72,3 +72,16 @@ test('viewer-first refresh restores the featured authentic preview and a respons
   assert.ok(homepage.includes('ArchitectureExperiments'), 'Existing experiments section remains present');
   assert.ok(homepage.includes('id="updates"') && homepage.includes('id="faq"') && homepage.includes('id="contact"'));
 });
+
+
+test('project cards use authentic full-bleed previews and accurate lifecycle labels', () => {
+  assert.ok(homepage.includes('class="project-preview-frame"'));
+  assert.ok(homepage.includes('className="project-preview-media"'));
+  assert.ok(homepage.includes('class="project-preview-lifecycle"'));
+  assert.ok(homepage.includes("project.lifecycle === 'research-preview' ? 'Research preview'"));
+  assert.ok(homepage.includes('pixelcutout-icon.svg'), 'Existing PixelCutout project mark remains visible');
+  assert.ok(styles.includes('.project-preview-shade'));
+  assert.ok(styles.includes('.project-preview-lifecycle'));
+  assert.ok(styles.includes('aspect-ratio: 16 / 10'));
+  assert.ok(styles.includes('prefers-reduced-motion: reduce'));
+});
