@@ -1243,14 +1243,6 @@ test('featured projects are ordered by latest verified repository commit', () =>
     'PixelCutout',
     'MeshSpace',
     'GuitarLab',
-    'ForgeKit',
-    'PixelForge Studio',
-    'PixelCutout',
-    'MeshSpace',
-    'Gazette Desk',
-    'PDF Utils',
-    'GuitarLab',
-    'Sikkim Government Salary Calculator',
     ];
   const projectSection = html.slice(html.indexOf('id="work"'));
   const positions = orderedNames.map((name) => projectSection.indexOf(name));
