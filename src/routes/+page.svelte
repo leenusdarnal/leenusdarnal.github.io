@@ -327,10 +327,10 @@
               {:else if project.visual === 'guitar'}
                 <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[#f4f3ec] p-5 shadow-xl sm:min-h-[220px]">
                   <img src="/images/project-icons/guitarlab-logo.svg" alt="" width="720" height="160" loading="lazy" decoding="async" class="h-auto w-full max-w-[460px] object-contain" />
-                  <div class="mt-4 flex flex-wrap justify-center gap-2 text-[10px] font-medium text-[#25342c]">
-                    <span class="rounded-full border border-[#a9b7aa] px-3 py-1">152 lesson records</span>
-                    <span class="rounded-full border border-[#a9b7aa] px-3 py-1">Local-first progress</span>
-                    <span class="rounded-full border border-[#a9b7aa] px-3 py-1">Interactive music tools</span>
+                  <div class="mt-4 flex flex-wrap justify-center gap-2 text-[10px] font-medium text-[var(--ink)]">
+                    <span class="rounded-full border border-[var(--line)] px-3 py-1">152 lesson records</span>
+                    <span class="rounded-full border border-[var(--line)] px-3 py-1">Local-first progress</span>
+                    <span class="rounded-full border border-[var(--line)] px-3 py-1">Interactive music tools</span>
                   </div>
                 </div>
                 <p class="absolute bottom-4 right-5 rounded-full border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">Project identity · live app</p>
