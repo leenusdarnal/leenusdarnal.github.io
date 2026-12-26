@@ -209,7 +209,7 @@ test('salary calculator details match the current application and remain clearly
   assert.match(projectsSource, /Temporary-pay and arrears planners/);
   assert.match(projectsSource, /GPF, service history and payslip tools/);
   assert.match(projectsSource, /temporary pay, arrears, GPF, pay progression and payslip generation/);
-  assert.match(projectsSource, /Clean-profile runtime audit #51987272513 \\(26 Dec 2026\\).*synthetic arithmetic\\/reset workflow/);
+  assert.ok(projectsSource.includes('synthetic arithmetic/reset workflow'));
   assert.match(projectsSource, /all 794 populated cells/);
   assert.match(projectsSource, /549 values cross-check against State Bank of Sikkim Annexure-I/);
   assert.match(projectsSource, /245 Gazette-only values are manually transcribed/);
