@@ -271,9 +271,9 @@
     </section>
     {/if}
 
-    <section id="updates" aria-labelledby="updates-heading" class="scroll-mt-12 border-t border-[var(--line)] py-14 sm:py-16">
+    <section id="updates" aria-labelledby="updates-summary" class="scroll-mt-12 border-t border-[var(--line)] py-14 sm:py-16">
       <details class="quiet-disclosure">
-        <summary>Recent improvements and changelog<span aria-hidden="true">＋</span></summary>
+        <summary id="updates-summary">Recent improvements and changelog<span aria-hidden="true">＋</span></summary>
         <div class="quiet-disclosure-content">
 
       <div class="mb-7 flex flex-wrap items-end justify-between gap-3">
@@ -348,9 +348,9 @@
     {/if}
 
     {#if personalSpaceConfig.sections.personalSpace}
-    <section id="space" aria-labelledby="space-heading" class="space-config-section pb-4 pt-2">
+    <section id="space" aria-labelledby="space-summary" class="space-config-section pb-4 pt-2">
       <details class="quiet-disclosure">
-        <summary>Personal space and configuration<span aria-hidden="true">＋</span></summary>
+        <summary id="space-summary">Personal space and configuration<span aria-hidden="true">＋</span></summary>
         <div class="quiet-disclosure-content">
 
       <div class="space-config-intro">
@@ -432,9 +432,9 @@
         </section>
     {/if}
 
-    <section id="faq" aria-labelledby="faq-heading" class="scroll-mt-12 border-t border-[var(--line)] py-16 sm:py-20">
+    <section id="faq" aria-labelledby="faq-summary" class="scroll-mt-12 border-t border-[var(--line)] py-16 sm:py-20">
       <details class="quiet-disclosure">
-        <summary>Quick answers and privacy notes<span aria-hidden="true">＋</span></summary>
+        <summary id="faq-summary">Quick answers and privacy notes<span aria-hidden="true">＋</span></summary>
         <div class="quiet-disclosure-content">
 
       <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">QUICK ANSWERS</p>
@@ -465,9 +465,9 @@
         </section>
 
     {#if personalSpaceConfig.sections.about}
-    <section id="about" aria-labelledby="about-heading" class="scroll-mt-12 border-t border-[var(--line)] py-16 sm:py-20 lg:py-24">
+    <section id="about" aria-labelledby="about-summary" class="scroll-mt-12 border-t border-[var(--line)] py-16 sm:py-20 lg:py-24">
       <details class="quiet-disclosure">
-        <summary>About and background<span aria-hidden="true">＋</span></summary>
+        <summary id="about-summary">About and background<span aria-hidden="true">＋</span></summary>
         <div class="quiet-disclosure-content">
 
       <div class="grid gap-8 md:grid-cols-[0.7fr_1.3fr] md:gap-16">
