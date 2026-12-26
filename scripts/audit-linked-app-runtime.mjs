@@ -5,7 +5,8 @@ import { chromium } from 'playwright';
 import {
   RUNTIME_AUDIT_TARGETS,
   buildRuntimeAuditReport,
-  sanitizeRequestUrl,\n  sanitizeDiagnosticText,
+  sanitizeRequestUrl,
+  sanitizeDiagnosticText,
   lookupRepositoryHead
 } from './privacy-runtime-audit-core.mjs';
 
@@ -413,7 +414,9 @@ async function inspectTarget(browser, target) {
   const responses = [];
   const failedRequests = [];
   let pageErrorCount = 0;
-  let consoleErrorCount = 0;\n  const consoleErrors = [];\n  const pageErrors = [];
+  let consoleErrorCount = 0;
+  const consoleErrors = [];
+  const pageErrors = [];\n  const consoleErrors = [];\n  const pageErrors = [];
   let navigationStatus = null;
   let navigationError = null;
 
@@ -454,9 +457,27 @@ async function inspectTarget(browser, target) {
     failedRequests.push({ ...url, method: request.method(), resourceType: request.resourceType() });
   });
 
-  page.on('pageerror', () => { pageErrorCount += 1; });
+  page.on('pageerror', (error) => {
+    pageErrorCount += 1;
+    if (pageErrors.length < 10) pageErrors.push(sanitizeDiagnosticText(error?.message ?? error));
+  });
   page.on('console', (message) => {
-    if (message.type() === 'error') consoleErrorCount += 1;
+    if (message.type() === 'error') {
+      consoleErrorCount += 1;
+      if (consoleErrors.length < 10) {
+        const location = message.location();
+        let source = null;
+        if (location?.url) {
+          try { source = sanitizeRequestUrl(location.url); } catch {}
+        }
+        consoleErrors.push({
+          message: sanitizeDiagnosticText(message.text()),
+          source,
+          lineNumber: Number.isInteger(location?.lineNumber) ? location.lineNumber : null,
+          columnNumber: Number.isInteger(location?.columnNumber) ? location.columnNumber : null
+        });
+      }
+    }
   });
 
   try {
@@ -649,6 +670,8 @@ async function inspectTarget(browser, target) {
     navigationError,
     pageErrorCount,
     consoleErrorCount,
+    consoleErrors,
+    pageErrors,
     initialLoadRequestCount,
     requestCount: requests.length,
     interactionScenarios,
