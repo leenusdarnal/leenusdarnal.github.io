@@ -112,7 +112,7 @@
   }
 </script>
 
-<section class="source-experiments" aria-labelledby="source-experiments-heading">
+<section id="experiments" class="source-experiments" aria-labelledby="source-experiments-heading">
   <div class="source-experiments-intro">
     <div>
       <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">02 / CODE EXPERIMENTS</p>
