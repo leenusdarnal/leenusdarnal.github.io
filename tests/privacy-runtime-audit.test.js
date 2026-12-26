@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
 
 import {
   RUNTIME_AUDIT_TARGETS,
@@ -141,6 +142,13 @@ test('browser diagnostic summaries redact URL query values, secrets and JWTs', (
   const summary = sanitizeDiagnosticText('Failed https://example.test/api?token=secret123&key=private with ghp_' + 'A'.repeat(36) + ' and eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyIn0.signatureValue');
   assert.equal(summary, 'Failed https://example.test/api with [secret-redacted] and [jwt-redacted]');
   assert.ok(sanitizeDiagnosticText('x'.repeat(700)).length <= 500);
+});
+
+test('runtime audit runner and shared core pass Node syntax checks', async () => {
+  for (const path of ['scripts/audit-linked-app-runtime.mjs', 'scripts/privacy-runtime-audit-core.mjs']) {
+    const result = spawnSync(process.execPath, ['--check', path], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr || path + ' failed syntax validation');
+  }
 });
 
 test('runtime audit retains capped sanitized console and page-error diagnostics', async () => {
