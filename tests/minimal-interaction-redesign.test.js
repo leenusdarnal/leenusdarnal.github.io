@@ -125,12 +125,6 @@ test('GuitarLab compact preview uses theme-aware contrast tokens', () => {
   assert.doesNotMatch(homepage, /border-\[#a9b7aa\]/);
 });
 
-test('GuitarLab compact preview uses theme-aware contrast tokens', () => {
-  assert.match(homepage, /text-\[var\(--ink\)\]/);
-  assert.doesNotMatch(homepage, /text-\[#25342c\]/);
-  assert.doesNotMatch(homepage, /border-\[#a9b7aa\]/);
-});
-
 test('developer tools expose a hydrated-ready state before accepting keyboard activation', () => {
   assert.match(labControls, /data-lab-controls-enhanced=\{enhanced \? 'true' : 'false'\}/);
   assert.match(labControls, /disabled=\{!enhanced\}/);
