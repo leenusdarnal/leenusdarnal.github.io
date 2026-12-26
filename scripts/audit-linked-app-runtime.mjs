@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 import {
   RUNTIME_AUDIT_TARGETS,
   buildRuntimeAuditReport,
-  sanitizeRequestUrl,
+  sanitizeRequestUrl,\n  sanitizeDiagnosticText,
   lookupRepositoryHead
 } from './privacy-runtime-audit-core.mjs';
 
@@ -413,7 +413,7 @@ async function inspectTarget(browser, target) {
   const responses = [];
   const failedRequests = [];
   let pageErrorCount = 0;
-  let consoleErrorCount = 0;
+  let consoleErrorCount = 0;\n  const consoleErrors = [];\n  const pageErrors = [];
   let navigationStatus = null;
   let navigationError = null;
 
