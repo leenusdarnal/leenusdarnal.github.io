@@ -231,7 +231,7 @@ test('runtime audit report documents its bounded initial-load scope', () => {
 
   assert.equal(report.generatedAt, '2026-12-15T00:00:00.000Z');
   assert.ok(report.scope.some((item) => item.includes('initial page-load requests and storage inventories for all eight featured applications')));
-  assert.ok(report.scope.some((item) => item.includes('MeshSpace private GLB import, local-library reopen and removal')));
+  assert.ok(report.scope.some((item) => item.includes('MeshSpace private GLB import, online/offline local-library reopen, viewport PNG export and removal')));
   assert.ok(report.scope.some((item) => item.includes('Request bodies, cookie values')));
   assert.deepEqual(report.results[0].storage.localStorageKeys, ['draft']);
   const revisionReport = buildRuntimeAuditReport([{
@@ -323,15 +323,19 @@ test('PixelForge runtime audit verifies explicit recovery deletion and its data 
   assert.match(script, /PixelForge explicit recovery deletion preserves the open canvas and offline cache/);
 });
 
-test('MeshSpace runtime scenario exercises a synthetic private GLB library round-trip', async () => {
+test('MeshSpace runtime scenario exercises a synthetic private GLB round-trip, offline reopen and viewport PNG export', async () => {
   const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
   assert.match(script, /runMeshSpacePersonalModelScenario/);
   assert.match(script, /homepage-runtime-audit-triangle\.glb/);
   assert.match(script, /Saved to this device\. Your model is not uploaded\./);
   assert.match(script, /Opened from your device-local library\./);
+  assert.match(script, /setOffline\(true\)/);
+  assert.match(script, /Export image/);
+  assert.match(script, /downloadedPngBytes/);
+  assert.match(script, /pngSignature/);
   assert.match(script, /Removed from this device\./);
   assert.match(script, /mutatingRequestCount/);
-  assert.match(script, /MeshSpace generated private GLB import, local-library reopen and removal/);
+  assert.ok(script.includes('MeshSpace generated private GLB import, online/offline library reopen, viewport PNG export and removal'));
 });
 
 test('PDF Utils runtime scenario exercises one synthetic local text-extraction workflow', async () => {
