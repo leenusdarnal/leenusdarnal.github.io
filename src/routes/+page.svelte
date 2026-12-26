@@ -34,7 +34,8 @@
   }
 
   const navigation = personalSpaceConfig.navigation.filter((item) => personalSpaceConfig.sections[item.section]);
-  // The hero launcher is a tool chooser: exclude guides, research previews and early-access entries. ForgeKit remains the featured project below.\n  const heroFeaturedProjects = projects.filter((project) => project.lifecycle === 'live-app').slice(0, 3);
+  // The hero launcher is a tool chooser: exclude guides, research previews and early-access entries. ForgeKit remains the featured project below.
+  const heroFeaturedProjects = projects.filter((project) => project.lifecycle === 'live-app').slice(0, 3);
   const heroTagLinks = {
     'Try the tools': '#work',
     'How they work': '#updates',
