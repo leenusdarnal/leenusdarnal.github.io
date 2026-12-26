@@ -1,5 +1,22 @@
 # Agent instructions for the homepage repository
 
+## ForgeKit foundation and adaptation
+
+This file is the homepage-specific adaptation of ForgeKit's [Project AI Agent Instructions template](https://github.com/leenusdarnal/ForgeKit/blob/main/templates/agent-instructions.md), informed by its [First Project Workflow](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/FIRST-PROJECT-WORKFLOW.md). The template provides the structure for project context, mandatory working rules, project-specific requirements, tool policy and definition of done. The workflow informs the inspect-first, bounded-slice and evidence-led verification practices below.
+
+This is an adapted implementation, not a verbatim copy of ForgeKit's root `AGENTS.md`; that file contains contributor rules for the ForgeKit repository itself. Only the general template and workflow structure are reused. Every rule below is tailored to this homepage repository and its explicit read-only boundary for linked projects.
+
+ForgeKit was inspected read-only for this adaptation. No file, branch, issue, pull request, release or deployment in the ForgeKit repository was created or changed.
+
+## Project context
+
+- **Repository:** `leenusdarnal/leenusdarnal.github.io`
+- **Purpose:** the owner's personal homepage and project catalogue, built with SvelteKit and published as a static site.
+- **Primary audience:** visitors who want to understand the work, try an available tool, or inspect a project's documentation and source.
+- **Production host:** GitHub Pages only.
+- **Project boundary:** homepage-owned code, configuration, documentation and assets may be changed; linked project repositories and deployed applications are read-only.
+
+
 These instructions apply only to `leenusdarnal/leenusdarnal.github.io`.
 
 ## Repository boundary — mandatory
@@ -7,7 +24,7 @@ These instructions apply only to `leenusdarnal/leenusdarnal.github.io`.
 - This repository is the only repository agents may modify for homepage work.
 - Treat every linked project repository and deployed project application as read-only. Do not create branches, files, commits, releases, deployments, configuration changes, issues, or pull requests in those projects.
 - Use only information and assets already present in this homepage repository when updating project cards, logos, screenshots, descriptions, links, case studies, and status labels. Read-only inspection of a public linked project is allowed when needed to verify homepage copy or a destination.
-- Do not copy source code, documentation, prompts, agent instructions, or assets from ForgeKit or another linked project into this repository. In particular, this `AGENTS.md` is homepage-specific guidance authored for this repository; it was not generated from, copied from, or placed in ForgeKit.
+- Keep this homepage `AGENTS.md` as the canonical, project-specific instruction file. It is adapted from ForgeKit's agent-instructions template, not copied from ForgeKit's contributor file. Do not copy ForgeKit application code, project-specific rules, skills, prompts, or assets into this repository unless a separately approved homepage need and appropriate licence require them.
 - Do not change a linked project's application to make a homepage preview, link, or visual treatment work. Fix the homepage presentation or use an existing homepage-owned asset instead.
 - GitHub Pages is the only production host for this repository. Do not add or use Vercel or another host as a deployment target.
 
@@ -65,3 +82,26 @@ Then rely on the repository's GitHub Actions checks for the published result, in
 - Keep automated screenshot/image updates separate from unrelated visual changes when that makes review safer.
 - Merge only after the exact PR head has passed required CI and the diff is limited to this homepage repository.
 - After merge, verify the resulting main SHA and Pages deployment. Record any still-running, skipped, or failed post-deploy checks accurately.
+
+
+## Tool policy
+
+- Use GitHub operations only against `leenusdarnal/leenusdarnal.github.io` for homepage implementation.
+- Read-only inspection of ForgeKit or another linked project's public files is permitted only when needed to verify homepage information or adapt general, reusable methodology. Do not write to those repositories.
+- Use the existing project screenshots, logos, symbols, icons, descriptions and links already stored in this repository. Do not fabricate missing project assets or change the linked application's UI to suit the homepage.
+- Use the existing SvelteKit, Svelte 5, Tailwind CSS, Fontsource and Node test setup. Avoid new dependencies for simple styling or interactions.
+- GitHub Pages is the only permitted production deployment target.
+- Do not expose secrets, private browser data, personal information, request bodies or credentials in files, logs, tests or reports.
+
+## Definition of done
+
+A homepage task is complete only when:
+1. The visitor outcome and affected homepage-owned files are clear.
+2. The smallest complete change is implemented without altering linked projects or losing existing homepage information.
+3. Relevant automated tests, Svelte checks and production build have actually passed.
+4. The full diff is reviewed for scope, accessibility, responsive behavior, privacy and content preservation.
+5. GitHub Pages deployment succeeds for the resulting `main` commit.
+6. Any post-deployment responsive, axe, keyboard, reduced-motion, Lighthouse and monitoring results are reported with their real status.
+7. Unrun checks, physical-device testing, manual screen-reader testing and product-level uncertainties remain explicitly identified as **Not tested** or open.
+
+Never mark work complete merely because a PR was created or merged. Report exactly what changed, what was verified, what was not verified, and the remaining risks.
