@@ -1936,6 +1936,35 @@ button:active,
 }
 
 
+
+/* A tiny tactile response on project previews; content stays still and uncluttered. */
+@media (hover: hover) and (pointer: fine) {
+  .project-list > .project-row > div:first-child > div {
+    transform: translateZ(0);
+    transition: transform 220ms cubic-bezier(.2, .8, .2, 1), filter 220ms ease;
+    will-change: transform;
+  }
+
+  .project-list > .project-row:hover > div:first-child > div,
+  .project-list > .project-row:focus-within > div:first-child > div {
+    transform: scale(1.018) rotate(.2deg);
+    filter: saturate(1.035);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-list > .project-row > div:first-child > div {
+    transition: none;
+    will-change: auto;
+  }
+
+  .project-list > .project-row:hover > div:first-child > div,
+  .project-list > .project-row:focus-within > div:first-child > div {
+    transform: none;
+    filter: none;
+  }
+}
+
 .lab-controls-placement {
   margin-top: 2.5rem;
   padding-top: 1.25rem;
