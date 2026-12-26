@@ -335,7 +335,7 @@ test('MeshSpace runtime scenario exercises a synthetic private GLB round-trip, o
   assert.match(script, /pngSignature/);
   assert.match(script, /Removed from this device\./);
   assert.match(script, /mutatingRequestCount/);
-  assert.match(script, /MeshSpace generated private GLB import, online/offline library reopen, viewport PNG export and removal/);
+  assert.ok(script.includes('MeshSpace generated private GLB import, online/offline library reopen, viewport PNG export and removal'));
 });
 
 test('PDF Utils runtime scenario exercises one synthetic local text-extraction workflow', async () => {
