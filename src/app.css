@@ -2456,15 +2456,14 @@ footer { margin-top: 2.5rem; padding-block: 1.5rem; }
   flex: 0 1 auto;
   max-width: 66%;
   margin-left: auto;
-  border: 1px solid rgb(255 255 255 / 24%);
+  border: 1px solid rgb(255 255 255 / 28%);
   border-radius: 999px;
   padding: .3rem .55rem;
-  background: rgb(4 13 9 / 72%);
-  color: #e8f7ed;
+  background: #041309;
+  color: #f4fbf6;
   font-size: .75rem;
   line-height: 1.25;
   text-align: center;
-  backdrop-filter: blur(8px);
 }
 @media (hover: hover) and (pointer: fine) {
   .project-list > .project-row:hover .project-preview-media,
