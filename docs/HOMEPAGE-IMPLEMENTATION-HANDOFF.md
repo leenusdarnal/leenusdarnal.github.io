@@ -698,3 +698,33 @@ The fresh clean-profile audit [#51915537071](https://github.com/leenusdarnal/lee
 PixelCutout made 12 expected third-party model/runtime asset GETs only after AI removal began (10 Hugging Face model/CDN, two jsDelivr ONNX Runtime). No request bodies or unexpected third-party origins were observed. The audit captures names/metadata only, not payload values or storage contents. Source HEADs were recorded for traceability but are not proof of the exact deployed revisions.
 
 **Physical-device deferral:** physical Android/iOS and manual screen-reader testing is explicitly postponed to a future phase at the project owner's request. It remains Not tested. No physical-device or screen-reader work is included in this continuation.
+
+
+## Latest release and PixelForge recovery-deletion evidence — 26 December 2026
+
+**Current reviewed main / final capture commit:** `3db9ae9a201f0561ef6bae5b6e37dda32e722456`  
+**Production:** https://leenusdarnal.github.io/  
+**Hosting:** GitHub Pages only
+
+PR [#204](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/204) extends the homepage-owned clean-profile runtime audit to verify PixelForge's explicit **Clear saved recovery** action. It passed PR verification [#51917532182](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917532182) and merged as `538159843ad5602f8391d0595c593245709b0728`.
+
+The live audit [#51917610036](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917610036), artifact ID 17900605188, passed the new deletion workflow using a synthetic 64×64 document:
+- Before: latest autosave present and two retained recovery copies.
+- The app's explicit confirmation was observed and accepted.
+- After: no latest autosave and zero recovery copies.
+- The open canvas remained 64×64 with its test title.
+- Cache Storage names were identical before and after.
+- The deletion flow made zero network requests.
+- Subsequent PNG and editable `.pfs` exports still passed and made zero requests.
+
+This is evidence for that one live deletion action, not a complete guarantee covering every browser-storage surface, every route, browser-shutdown retention or another device. The audit retains no storage values, request bodies, cookie values or page text. Source HEAD metadata is not a deployment attestation.
+
+The application-code release at `5381598` passed main verification [#51917610022](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917610022) and GitHub Pages deployment [#51917609997](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917609997). Its post-deploy checks passed:
+- [Responsive/accessibility QA #51917691394](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917691394): six viewport profiles; 12 axe scans with zero WCAG A/AA violations; keyboard and reduced-motion checks.
+- [Lighthouse #51917691405](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917691405): Performance 95, Accessibility 100, Best Practices 100, SEO 100; FCP/LCP 1.7s, TBT 210ms, CLS 0.005.
+- [Site monitor #51917691436](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917691436): homepage and linked-app checks passed independently.
+- [Preview capture #51917691427](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917691427): success.
+
+The fresh capture workflow added commit `3db9ae9`; its follow-up GitHub Pages build/deploy [#51917921426](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917921426) passed. No open PRs remained before this documentation close-out.
+
+**Future-phase deferral:** physical Android/iOS testing and manual TalkBack/VoiceOver/screen-reader testing remain explicitly deferred at the owner's request. Keep them marked **Not tested** until that future phase. Continue with non-device product correctness/privacy evidence only; do not treat these browser-emulated checks as physical-device certification.
