@@ -272,3 +272,10 @@ A further official Department of Personnel order was found during the read-only 
 **Action boundary:** the linked Salary Calculator repository was inspected read-only; no file, branch, issue or PR was changed there. The homepage must not encode these rates or imply that the calculator currently applies them. The calculator owner should review the superseding order, determine whether temporary-capacity scenarios are in scope, and add its source/effective-date/applicability record and tests in that project's own repository. Homepage accuracy remains unverified until that product-side review and independent check are complete.
 
 The same review reconfirmed that the 2018 Gazette No. 333 rules are deemed effective from 1 January 2016 and contain employee-category exclusions; the 27 October 2025 EOL/increment clarification states that qualifying service and continuous six-month EOL affect the common 1 January/1 July increment date. These official sources are useful rule context, not sufficient to certify individual employee eligibility or a complete salary calculation.
+
+
+## Expanded linked-app route inventory — 26 December 2026
+
+The clean-profile runtime workflow now observes all eight featured applications at first load, including request/response metadata, page and console errors, and names-only browser-storage inventories. It additionally follows seven observed public GuitarLab routes and the three publicly linked PDF Utils secondary routes. Detailed synthetic interactions remain scoped to PixelForge Studio, PixelCutout and the Salary Calculator. This is a homepage-owned evidence expansion; linked repositories remain read-only.
+
+The post-merge artifact must be reviewed before recording outcomes. The wider route inventory does not close PDF file-fidelity/upload-flow testing, Gazette Desk archive and provenance validation, GuitarLab curriculum review, MeshSpace model import/export validation, or exact deployed-revision attestation.
