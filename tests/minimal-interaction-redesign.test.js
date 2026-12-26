@@ -170,6 +170,17 @@ test('micro-interactions are restrained, pointer-enhanced and reduced-motion awa
   assert.match(styles.slice(styles.lastIndexOf('/* LEENUS.LAB — quiet surfaces')), /prefers-reduced-motion:[^)]*reduce/);
 });
 
+test('project cards keep one primary action and disclose secondary actions on demand', () => {
+  assert.match(projectActions, /class="project-action-primary[^"]*"/);
+  assert.match(projectActions, /<details class="project-secondary-actions">/);
+  assert.match(projectActions, /<summary>More options/);
+  assert.match(projectActions, /Source Code/);
+  assert.match(projectActions, /Project Notes/);
+  assert.match(projectActions, /Copy git clone command/);
+  assert.match(projectActions, /<details class="architecture-drawer">/);
+  assert.doesNotMatch(projectActions, /project-action-secondary inline-flex/);
+});
+
 test('GuitarLab compact preview uses theme-aware contrast tokens', () => {
   assert.match(homepage, /text-\[var\(--ink\)\]/);
   assert.doesNotMatch(homepage, /text-\[#25342c\]/);
