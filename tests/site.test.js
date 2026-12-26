@@ -647,7 +647,8 @@ test('Inter and Fira Code use locally bundled optional font faces to prevent lat
   }
   assert.match(css, /--font-sans: "Inter"/);
   assert.match(css, /--font-mono: "Fira Code"/);
-  assert.doesNotMatch(css, /@import "@fontsource\\/(?:inter|fira-code)\\//);
+  assert.ok(!css.includes('@import "@fontsource/inter/'));
+  assert.ok(!css.includes('@import "@fontsource/fira-code/'));
   assert.doesNotMatch(appHtmlSource, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
 });
 
