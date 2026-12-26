@@ -41,10 +41,10 @@
 </script>
 
 <div class="project-actions mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm">
-  {#if project.live}<a href={project.live} target="_blank" rel="noopener noreferrer" class="project-action-link inline-flex min-h-11 items-center font-semibold text-[var(--accent)] hover:underline">{project.slug === 'forgekit' ? 'Read Guide ↗' : project.slug === 'meshspace' ? 'Open Viewer ↗' : project.slug === 'pdf-utils' ? 'Open Workspace ↗' : project.slug === 'gazette-desk' ? 'Search Gazettes ↗' : 'Launch App ↗'}</a>{/if}
-  <a href={project.source} target="_blank" rel="noopener noreferrer" class="project-action-link inline-flex min-h-11 items-center font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Source Code ↗</a>
-  <a href={"/projects/" + project.slug + "/"} class="project-action-link inline-flex min-h-11 items-center font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Project Notes ↗</a>
-  <button type="button" class="clone-button min-h-11" onclick={copyClone} aria-label="Copy git clone command" title="Copy git clone command">{copied ? 'Copied!' : '⧉ Clone'}</button>
+  {#if project.live}<a href={project.live} target="_blank" rel="noopener noreferrer" class="project-action-link project-action-primary inline-flex min-h-11 items-center font-semibold text-[var(--accent)] hover:underline">{project.slug === 'forgekit' ? 'Read Guide ↗' : project.slug === 'meshspace' ? 'Open Viewer ↗' : project.slug === 'pdf-utils' ? 'Open Workspace ↗' : project.slug === 'gazette-desk' ? 'Search Gazettes ↗' : 'Launch App ↗'}</a>{/if}
+  <a href={project.source} target="_blank" rel="noopener noreferrer" class="project-action-link project-action-secondary inline-flex min-h-11 items-center font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Source Code ↗</a>
+  <a href={"/projects/" + project.slug + "/"} class="project-action-link project-action-secondary inline-flex min-h-11 items-center font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Project Notes ↗</a>
+  <button type="button" class="clone-button project-action-secondary min-h-11" onclick={copyClone} aria-label="Copy git clone command" title="Copy git clone command">{copied ? 'Copied!' : '⧉ Clone'}</button>
   <span class="sr-only" aria-live="polite" aria-atomic="true">{copyStatus}</span>
 </div>
 <details class="architecture-drawer mt-4">
