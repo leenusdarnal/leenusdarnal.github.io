@@ -37,7 +37,7 @@ export interface ProjectRecord {
     approach?: readonly string[];
     constraints?: readonly string[];
     nextSteps?: readonly string[];
-    previewImage?: string;
+    previewImage: string;
     previewAlt?: string;
     previewSourceUrl?: string;
     previewSourceLabel?: string;

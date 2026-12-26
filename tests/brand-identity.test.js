@@ -4,7 +4,7 @@ import test from 'node:test';
 
 const [
   appHtml, favicon, socialSvg, applePng, socialPng,
-  config, styles, page, projects
+  config, styles, page, projects, layout
 ] = await Promise.all([
   readFile(new URL('../src/app.html', import.meta.url), 'utf8'),
   readFile(new URL('../static/favicon.svg', import.meta.url), 'utf8'),
@@ -14,7 +14,8 @@ const [
   readFile(new URL('../src/lib/personal-space.config.ts', import.meta.url), 'utf8'),
   readFile(new URL('../src/app.css', import.meta.url), 'utf8'),
   readFile(new URL('../src/routes/+page.svelte', import.meta.url), 'utf8'),
-  readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8')
+  readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8'),
+  readFile(new URL('../src/routes/+layout.svelte', import.meta.url), 'utf8')
 ]);
 
 function assertPngDimensions(buffer, width, height, label) {
@@ -64,4 +65,28 @@ test('every project card uses an existing authentic preview and an accurate life
   assert.ok(styles.includes('.project-preview-media'));
   assert.ok(styles.includes('aspect-ratio: 16 / 10'));
   assert.ok(styles.includes('prefers-reduced-motion: reduce'));
+});
+
+
+test('project records require the eight authentic homepage preview captures', () => {
+  assert.match(projects, /previewImage: string;/);
+  assert.equal((projects.match(/previewImage: '\/images\/project-previews\//g) ?? []).length, 8);
+  for (const slug of [
+    'pixelforge-studio', 'pixelcutout', 'sikkim-government-salary-calculator',
+    'meshspace', 'guitarlab', 'forgekit', 'pdf-utils', 'gazette-desk'
+  ]) {
+    assert.ok(projects.includes(`previewImage: '/images/project-previews/${slug === 'sikkim-government-salary-calculator' ? 'salary-calculator' : slug === 'pixelforge-studio' ? 'pixelforge' : slug}.jpg'`));
+  }
+});
+
+test('critical local fonts are preloaded by the shared site layout', () => {
+  for (const filename of [
+    'inter-latin-400-normal.woff2',
+    'inter-latin-600-normal.woff2',
+    'inter-latin-700-normal.woff2',
+    'fira-code-latin-400-normal.woff2'
+  ]) {
+    assert.ok(layout.includes(filename), 'Missing critical font preload: ' + filename);
+  }
+  assert.equal((layout.match(/rel="preload"/g) ?? []).length, 4);
 });

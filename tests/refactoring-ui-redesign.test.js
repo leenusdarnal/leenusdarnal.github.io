@@ -55,6 +55,11 @@ test('homepage project cards use consistent featured and standard elevation trea
   assert.ok(styles.includes('.home-project-card--featured'));
 });
 
+test('project preview names have a stable high-contrast surface over arbitrary screenshots', () => {
+  assert.match(styles, /\.project-preview-name\s*\{[^}]*background:\s*#041309;[^}]*color:\s*#f4fbf6;/s);
+  assert.match(styles, /\.project-preview-name\s*\{[^}]*border-radius:\s*999px;/s);
+});
+
 test('new hero and navigation microcopy respects the 12px reading-text minimum', () => {
   assert.match(
     styles,
