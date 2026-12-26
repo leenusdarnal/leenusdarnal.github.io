@@ -60,6 +60,12 @@ test('project preview names have a stable high-contrast surface over arbitrary s
   assert.match(styles, /\.project-preview-name\s*\{[^}]*border-radius:\s*999px;/s);
 });
 
+test('project lifecycle labels retain stable contrast over every screenshot', () => {
+  assert.match(styles, /\.project-preview-lifecycle\s*\{[^}]*background:\s*#041309;[^}]*color:\s*#f4fbf6;/s);
+  assert.match(styles, /\.project-preview-lifecycle\s*\{[^}]*border-radius:\s*999px;/s);
+  assert.doesNotMatch(styles, /\.project-preview-lifecycle\s*\{[^}]*backdrop-filter:/s);
+});
+
 test('new hero and navigation microcopy respects the 12px reading-text minimum', () => {
   assert.match(
     styles,
