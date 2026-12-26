@@ -1,0 +1,125 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+
+const [homepage, styles, projects, experiments, config, packageJson, quickStart, projectActions] = await Promise.all([
+  readFile(new URL('../src/routes/+page.svelte', import.meta.url), 'utf8'),
+  readFile(new URL('../src/app.css', import.meta.url), 'utf8'),
+  readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8'),
+  readFile(new URL('../src/lib/ArchitectureExperiments.svelte', import.meta.url), 'utf8'),
+  readFile(new URL('../src/lib/personal-space.config.ts', import.meta.url), 'utf8'),
+  readFile(new URL('../package.json', import.meta.url), 'utf8'),
+  readFile(new URL('../src/lib/ProjectQuickStart.svelte', import.meta.url), 'utf8'),
+  readFile(new URL('../src/lib/ProjectActions.svelte', import.meta.url), 'utf8')
+]);
+
+test('the compact catalogue preserves the exact current records and keeps ForgeKit first', () => {
+  const expectedSlugs = [
+    'pixelforge-studio',
+    'meshspace',
+    'sikkim-government-salary-calculator',
+    'pixelcutout',
+    'guitarlab',
+    'forgekit',
+    'pdf-utils',
+    'gazette-desk'
+  ];
+  const slugs = [...projects.matchAll(/^\s{4}slug:\s*'([^']+)'/gm)].map((match) => match[1]);
+  assert.deepEqual(new Set(slugs), new Set(expectedSlugs), 'The catalogue should preserve every current project without hard-coding a record count');
+  assert.match(projects, /\.sort\(\(a, b\) => Number\(b\.slug === 'forgekit'\) - Number\(a\.slug === 'forgekit'\) \|\| Date\.parse\(b\.lastCommitAt\) - Date\.parse\(a\.lastCommitAt\)\)/);
+  assert.match(homepage, /projects\[0\]\.name/);
+  assert.match(homepage, /projects\.slice\(1\)/);
+  assert.match(homepage, /Read Guide/);
+});
+
+test('the hero tool launcher contains real live apps, not the featured ForgeKit guide', () => {
+  assert.match(homepage, /const heroFeaturedProjects = projects\.filter\(\(project\) => project\.lifecycle === 'live-app'\)\.slice\(0, 3\)/);
+  assert.match(homepage, /Pick a tool/);
+  assert.match(homepage, /href=\{project\.live\}/);
+});
+
+test('project rows keep all metadata and actions available through progressive disclosure', () => {
+  assert.match(homepage, /class="mt-5 project-list"/);
+  assert.match(homepage, /home-project-card--standard project-card project-row/);
+  assert.equal((homepage.match(/class="project-more-details"/g) ?? []).length, 2);
+  for (const source of [
+    'ProjectQuickStart audience={projects[0].audience}',
+    'ProjectQuickStart audience={project.audience}',
+    'project.features',
+    'project.stack',
+    '<ProjectActions project={projects[0]} />',
+    '<ProjectActions {project} />'
+  ]) assert.ok(homepage.includes(source), 'Missing project detail/action: ' + source);
+  assert.match(quickStart, /audience/);
+  assert.match(quickStart, /firstAction/);
+  assert.match(projectActions, /Source Code/);
+  assert.match(projectActions, /Project Notes/);
+  assert.match(projectActions, /Inspect Architecture/);
+  assert.match(projectActions, /git clone/);
+});
+
+test('all six source experiments and their architecture disclosures remain in the workshop', () => {
+  for (const name of ['Breadit', 'Chirp', 'ROFC Web Hub', 'StillLex', 'WatchMovie', 'Bible Study']) {
+    assert.ok(experiments.includes("name: '" + name + "'"), 'Missing source experiment: ' + name);
+  }
+  assert.match(experiments, /source-experiments-grid/);
+  assert.match(experiments, /Inspect Architecture/);
+  assert.match(experiments, /Documentation-only project/);
+  assert.match(experiments, /Source experiment/);
+});
+
+test('all four dated updates and four complete FAQ answers remain available', () => {
+  assert.match(homepage, /class="updates-list"/);
+  for (const heading of [
+    'Find ForgeKit in the project catalogue',
+    'Salary Calculator destination corrected',
+    'Preview captures fail independently',
+    'Homepage health is reported separately'
+  ]) assert.ok(homepage.includes(heading), 'Missing dated update: ' + heading);
+  assert.equal((homepage.match(/class="faq-item"/g) ?? []).length, 4);
+  for (const question of [
+    'Are the tools free to use?',
+    'Do my files leave my device?',
+    'Can I use the tools offline?',
+    'Are salary estimates official?'
+  ]) assert.ok(homepage.includes(question), 'Missing FAQ: ' + question);
+  assert.match(homepage, /Hugging Face/);
+  assert.match(homepage, /jsDelivr/);
+  assert.match(homepage, /independent reference tool/);
+});
+
+test('personal space, about, contact, configurator, navigation and SEO entry points are preserved', () => {
+  for (const id of ['top', 'work', 'updates', 'space', 'faq', 'about', 'contact']) {
+    assert.ok(homepage.includes('id="' + id + '"'), 'Missing section #' + id);
+  }
+  assert.match(homepage, /personal-space-configurator/);
+  assert.match(homepage, /Edit this space & preview changes/);
+  assert.match(config, /Browser-native tools/);
+  assert.match(config, /Privacy-first apps/);
+  assert.match(config, /Creative coding/);
+  assert.match(config, /Learning by building/);
+  assert.match(config, /I enjoy turning everyday problems/);
+  assert.match(config, /I like making things that feel simple to use/);
+  assert.match(config, /contactEmail:/);
+  assert.match(homepage, /application\/ld\+json/);
+  assert.match(homepage, /application\/rss\+xml/);
+});
+
+test('micro-interactions are restrained, pointer-enhanced and reduced-motion aware', () => {
+  assert.match(styles, /--interaction-duration:\s*150ms/);
+  assert.match(styles, /@media \(hover:\s*hover\) and \(pointer:\s*fine\)/);
+  assert.match(styles, /@media \(prefers-reduced-motion:\s*reduce\)/);
+  assert.match(styles, /transform:\s*translate\(2px, -2px\)/);
+  assert.match(styles, /button:active[\s\S]*?scale\(\.985\)/);
+  assert.match(styles, /\.hero-watermark\s*\{\s*display:\s*none;/);
+  assert.match(styles, /body\s*\{\s*background:\s*var\(--page\);/);
+  assert.doesNotMatch(styles.slice(styles.lastIndexOf('/* LEENUS.LAB — quiet surfaces')), /animation:\s*[^;]*infinite/i);
+  assert.match(styles.slice(styles.lastIndexOf('/* LEENUS.LAB — quiet surfaces')), /prefers-reduced-motion:[^)]*reduce/);
+});
+
+test('the redesign does not add a runtime or animation dependency', () => {
+  const manifest = JSON.parse(packageJson);
+  const dependencies = { ...manifest.dependencies, ...manifest.devDependencies };
+  assert.ok(!Object.keys(dependencies).some((name) => /gsap|framer-motion|motion\/|animejs/i.test(name)));
+  assert.ok(homepage.includes('prefers-reduced-motion') || styles.includes('prefers-reduced-motion'));
+});

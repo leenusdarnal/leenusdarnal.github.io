@@ -34,7 +34,8 @@
   }
 
   const navigation = personalSpaceConfig.navigation.filter((item) => personalSpaceConfig.sections[item.section]);
-  const heroFeaturedProjects = projects.slice(0, 3);
+  // The hero launcher is a tool chooser: exclude guides, research previews and early-access entries. ForgeKit remains the featured project below.
+  const heroFeaturedProjects = projects.filter((project) => project.lifecycle === 'live-app').slice(0, 3);
   const heroTagLinks = {
     'Try the tools': '#work',
     'How they work': '#updates',
@@ -167,7 +168,7 @@
   </header>
 
   <main id="main">
-    <section id="top" class="hero-section relative grid gap-8 py-14 sm:gap-12 sm:py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)] lg:items-center lg:gap-14 lg:py-24 xl:gap-20 xl:py-28">
+    <section id="top" class="hero-section minimal-hero relative grid gap-8 py-14 sm:gap-12 sm:py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)] lg:items-center lg:gap-14 lg:py-24 xl:gap-20 xl:py-28">
       <div class="hero-copy relative z-10 max-w-3xl">
         <p class="hero-eyebrow"><span class="hero-eyebrow-mark" aria-hidden="true"></span>{personalSpaceConfig.identity.handle} <span>/</span> PERSONAL PROJECT SPACE</p>
         <h1 class="hero-title">{personalSpaceConfig.identity.firstName}<br /><span>{personalSpaceConfig.identity.lastName}.</span></h1>
@@ -220,8 +221,6 @@
         <p class="w-full max-w-xs text-sm leading-6 text-[var(--muted)] sm:w-auto">A growing collection of useful tools, side projects and experiments.</p>
       </div>
 
-      <LabControls projects={[...projects]} onToggleTheme={toggleTheme} />
-
       <article data-project-card data-category={projects[0].categories.join(' ')} aria-labelledby="project-featured-title" aria-describedby="project-featured-description" class="home-project-card home-project-card--featured project-card group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--panel)] transition duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--accent)_55%,var(--line))]">
         <div class="grid lg:grid-cols-[1.12fr_0.88fr]">
           <div aria-hidden="true" class="relative flex min-h-[220px] items-center justify-center overflow-hidden bg-[var(--panel-soft)] p-5 sm:min-h-[300px] lg:min-h-[370px]">
@@ -254,6 +253,9 @@
             <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">FEATURED PROJECT · {projects[0].type}</p>
             <h3 id="project-featured-title" class="mt-3 text-2xl font-semibold tracking-[-0.06em] sm:mt-4 sm:text-3xl lg:text-4xl">{projects[0].name}</h3>
             <p id="project-featured-description" class="mt-5 text-sm leading-7 text-[var(--muted)]">{projects[0].description}</p>
+            <details class="project-more-details">
+              <summary>Audience, highlights & technology <span aria-hidden="true">＋</span></summary>
+              <div class="project-more-content">
             <ProjectQuickStart audience={projects[0].audience} firstAction={projects[0].firstAction} />
             <ul aria-label="{projects[0].name} highlights" class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs text-[var(--muted)]">
               {#each projects[0].features as feature}
@@ -263,6 +265,8 @@
             <div class="mt-6 flex flex-wrap gap-2">
               {#each projects[0].stack as item}<span class="rounded-full border border-[var(--line)] px-3 py-1.5 font-mono text-[10px] text-[var(--muted)]">{item}</span>{/each}
             </div>
+              </div>
+            </details>
             <ProjectActions project={projects[0]} />
             {#if projects[0].visual === 'pixel'}
               <p class="mt-6 text-[11px] leading-5 text-[var(--muted)]">Offline-first editing with local autosaves. Export a .pfs project file to keep a separate backup of your work; browser storage may still be cleared or evicted.</p>
@@ -271,9 +275,9 @@
         </div>
       </article>
 
-      <div class="mt-5 grid gap-5 lg:grid-cols-2">
+      <div class="mt-5 project-list">
         {#each projects.slice(1) as project}
-          <article data-project-card data-category={project.categories.join(' ')} aria-labelledby="project-{project.visual}-title" aria-describedby="project-{project.visual}-description" class="home-project-card home-project-card--standard project-card group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--panel)] transition duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--accent)_55%,var(--line))]">
+          <article data-project-card data-category={project.categories.join(' ')} aria-labelledby="project-{project.visual}-title" aria-describedby="project-{project.visual}-description" class="home-project-card home-project-card--standard project-card project-row group">
             <div aria-hidden="true" class="relative flex min-h-[210px] items-center justify-center overflow-hidden bg-[var(--panel-soft)] p-5 sm:min-h-[270px] sm:p-6">
               {#if project.visual === 'forgekit'}
                 <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[220px]">
@@ -349,6 +353,9 @@
               <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">{project.type}</p>
               <h3 id="project-{project.visual}-title" class="mt-3 text-2xl font-semibold tracking-[-0.05em]">{project.name}</h3>
               <p id="project-{project.visual}-description" class="mt-3 text-sm leading-7 text-[var(--muted)] sm:min-h-[72px]">{project.description}</p>
+            <details class="project-more-details">
+              <summary>Audience, highlights & technology <span aria-hidden="true">＋</span></summary>
+              <div class="project-more-content">
               <ProjectQuickStart audience={project.audience} firstAction={project.firstAction} />
               <ul aria-label="{project.name} highlights" class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-[var(--muted)]">
                 {#each project.features as feature}
@@ -358,10 +365,16 @@
               <div class="mt-5 flex flex-wrap gap-2">
                 {#each project.stack as item}<span class="rounded-full border border-[var(--line)] px-3 py-1.5 font-mono text-[10px] text-[var(--muted)]">{item}</span>{/each}
               </div>
+              </div>
+            </details>
               <ProjectActions {project} />
             </div>
           </article>
         {/each}
+      </div>
+
+      <div class="lab-controls-placement">
+        <LabControls projects={[...projects]} onToggleTheme={toggleTheme} />
       </div>
     </section>
     {/if}
@@ -374,26 +387,26 @@
         </div>
         <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/commits/main" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Full change history ↗</a>
       </div>
-      <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
+      <div class="updates-list">
+        <article class="update-row">
           <time datetime="2026-12-15" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">15 Dec 2026 · Engineering guide</time>
           <h3 class="mt-3 text-lg font-semibold tracking-tight">Find ForgeKit in the project catalogue</h3>
           <p class="mt-2 text-sm leading-7 text-[var(--muted)]">ForgeKit is presented as a guide-first engineering methodology, with a clear “Read Guide” action rather than being labelled as a hosted application.</p>
           <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/pull/108" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Catalogue update ↗</a>
         </article>
-        <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
+        <article class="update-row">
           <time datetime="2026-12-15" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">15 Dec 2026 · Project links</time>
           <h3 class="mt-3 text-lg font-semibold tracking-tight">Salary Calculator destination corrected</h3>
           <p class="mt-2 text-sm leading-7 text-[var(--muted)]">The project now points to its renamed source repository and the verified GitHub Pages destination instead of the retired Vercel URL.</p>
           <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/pull/108" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Link correction ↗</a>
         </article>
-        <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
+        <article class="update-row">
           <time datetime="2026-12-15" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">15 Dec 2026 · Preview pipeline</time>
           <h3 class="mt-3 text-lg font-semibold tracking-tight">Preview captures fail independently</h3>
           <p class="mt-2 text-sm leading-7 text-[var(--muted)]">Each screenshot target is isolated so one unavailable external application no longer blocks the remaining captures or replaces a last-known-good image.</p>
           <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/pull/108" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Capture reliability ↗</a>
         </article>
-        <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
+        <article class="update-row">
           <time datetime="2026-12-15" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">15 Dec 2026 · Site monitoring</time>
           <h3 class="mt-3 text-lg font-semibold tracking-tight">Homepage health is reported separately</h3>
           <p class="mt-2 text-sm leading-7 text-[var(--muted)]">The monitor now distinguishes a homepage outage from an unavailable linked app and records per-site results with a UTC timestamp in the workflow summary.</p>
@@ -485,24 +498,24 @@
     <section id="faq" aria-labelledby="faq-heading" class="scroll-mt-12 border-t border-[var(--line)] py-16 sm:py-20">
       <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">QUICK ANSWERS</p>
       <h2 id="faq-heading" class="mt-3 text-[clamp(1.8rem,6vw,2.8rem)] font-semibold tracking-[-0.06em]">Before you get started<span class="text-[var(--accent)]">.</span></h2>
-      <div class="mt-8 grid gap-4 md:grid-cols-2">
-        <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
-          <h3 class="font-semibold">Are the tools free to use?</h3>
-          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">The projects are published as browser apps. Check each live app for its current availability, browser requirements and any usage limits.</p>
-        </article>
-        <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
-          <h3 class="font-semibold">Do my files leave my device?</h3>
-          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">That depends on the tool and feature. Read its Privacy and files note before processing sensitive material. Clean-profile checks verified PixelCutout's synthetic manual and AI workflows. AI model/runtime files load only after you start removal: the tested run made 10 GET requests to Hugging Face and two ONNX Runtime WASM GET requests to jsDelivr, with no request bodies and no model requests on initial page load. The selected image is processed in the browser; these checks cover the tested flow, not every feature or device. Do not assume every tool is offline or makes no external requests.</p>
-        </article>
-        <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
-          <h3 class="font-semibold">Can I use the tools offline?</h3>
-          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">PixelForge Studio stores projects and autosaves in this browser. Export a .pfs project file as a separate backup; browser storage may still be cleared or evicted.</p>
-          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">Offline support varies. Some features need an initial download or an internet connection. Each project page explains known limitations; do not assume every feature works offline.</p>
-        </article>
-        <article class="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
-          <h3 class="font-semibold">Are salary estimates official?</h3>
-          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">No. The Sikkim Government Salary Calculator is an independent reference tool. Confirm pay rules, rates and eligibility with current signed orders and your DDO / Accounts section.</p>
-        </article>
+      <div class="faq-list mt-8">
+        <details class="faq-item">
+          <summary><span>Are the tools free to use?</span><span class="faq-toggle" aria-hidden="true">＋</span></summary>
+          <p>The projects are published as browser apps. Check each live app for its current availability, browser requirements and any usage limits.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Do my files leave my device?</span><span class="faq-toggle" aria-hidden="true">＋</span></summary>
+          <p>That depends on the tool and feature. Read its Privacy and files note before processing sensitive material. Clean-profile checks verified PixelCutout's synthetic manual and AI workflows. AI model/runtime files load only after you start removal: the tested run made 10 GET requests to Hugging Face and two ONNX Runtime WASM GET requests to jsDelivr, with no request bodies and no model requests on initial page load. The selected image is processed in the browser; these checks cover the tested flow, not every feature or device. Do not assume every tool is offline or makes no external requests.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Can I use the tools offline?</span><span class="faq-toggle" aria-hidden="true">＋</span></summary>
+          <p>PixelForge Studio stores projects and autosaves in this browser. Export a .pfs project file as a separate backup; browser storage may still be cleared or evicted.</p>
+          <p>Offline support varies. Some features need an initial download or an internet connection. Each project page explains known limitations; do not assume every feature works offline.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span>Are salary estimates official?</span><span class="faq-toggle" aria-hidden="true">＋</span></summary>
+          <p>No. The Sikkim Government Salary Calculator is an independent reference tool. Confirm pay rules, rates and eligibility with current signed orders and your DDO / Accounts section.</p>
+        </details>
       </div>
       <p class="mt-6 text-sm leading-7 text-[var(--muted)]">Found an issue or have an idea? Use the source link on the relevant project page to review the code or open its GitHub repository.</p>
     </section>
