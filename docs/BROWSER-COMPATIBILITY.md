@@ -1,6 +1,6 @@
 # Browser and device compatibility register
 
-**Baseline date:** 16 December 2026  
+**Baseline date:** 26 December 2026  
 **Evidence boundary:** This register distinguishes automated CI emulation from real browser/device and assistive-technology testing. A rendered page or a Lighthouse score alone is not compatibility certification.
 
 ## Status definitions
@@ -15,7 +15,7 @@
 
 | Application | Chromium CI emulation | Android Chrome physical | Edge | Firefox | iOS Safari physical | macOS Safari |
 | --- | --- | --- | --- | --- | --- | --- |
-| Personal website | Partial — homepage and project-note routes only | Not tested | Not tested | Not tested | Not tested | Not tested |
+| Personal website | Pass — six Chromium CI viewport profiles; 12 axe scans across homepage and all eight case studies, zero WCAG A/AA violations; keyboard and reduced-motion checks passed on da014d7 ([#51912511061](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511061)). CI coverage only; physical devices and other browsers remain untested. | Not tested | Not tested | Not tested | Not tested | Not tested |
 | PixelForge Studio | Not tested | Not tested | Not tested | Not tested | Not tested | Not tested |
 | PixelCutout | Not tested | Not tested | Not tested | Not tested | Not tested | Not tested |
 | Salary Calculator | Not tested | Not tested | Not tested | Not tested | Not tested | Not tested |
@@ -43,7 +43,7 @@ This remains automated Chromium evidence for the homepage and its project-note p
 - Homepage semantic landmarks, skip link, accessible theme naming, command-palette focus handling and keyboard flows are covered by existing automated tests.
 - Homepage light/dark states are included in axe-core scans. Automated scans cannot decide every contrast or content-quality question; human review remains required.
 - The shared stylesheet already honours `prefers-reduced-motion`; the Phase 7 branch adds a browser assertion for that behaviour.
-- The Phase 7 branch adds a 320 CSS-pixel narrow-phone profile to the existing responsive suite. This result is pending CI and must not be described as passing until the run completes.
+- The 320 CSS-pixel narrow-phone profile has passed alongside the 360, 390, 768, 1024 and 1440 CSS-pixel profiles in deployed responsive QA run [#51912511061](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511061) for commit da014d7.
 - Application-level audits, physical touch testing, manual keyboard review and screen-reader testing remain open for the linked products.
 
 ## Required test cases
@@ -120,3 +120,16 @@ This remains automated Chromium evidence for the homepage and its project-note p
 | Evidence | CI run, screenshot or concise test notes |
 
 Do not infer support from browser brand alone. Record WebGPU, file-system, service-worker, storage or audio API support separately where it affects a feature.
+
+
+## Latest deployed homepage evidence — 26 December 2026
+
+The GitHub Pages production build at da014d7b525f1cf471ad3ad4aa68c7051d4d6137 passed main verification [#51912424704](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912424704) and deployment [#51912424726](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912424726).
+
+The post-deployment responsive/accessibility workflow [#51912511061](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511061) passed all six Chromium viewport profiles (320×800, 360×800, 390×844, 768×1024, 1024×900 and 1440×1000) and the PixelForge mobile case-study scenario. Twelve axe-core WCAG 2.2 A/AA scans (homepage light/dark, developer tools, command palette and all eight project case studies) reported **zero violations**. Keyboard navigation, command-palette focus management and reduced-motion suppression passed.
+
+The live-site monitor [#51912511046](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511046) passed the homepage and linked-project jobs independently. The screenshot capture/optimization workflow [#51912511025](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511025) passed.
+
+Lighthouse [#51912511032](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511032) measured Performance 98, Accessibility 100, Best Practices 100 and SEO 100 (FCP/LCP 1.7 s, TBT 100 ms, CLS 0, TTI 2.5 s). This is a dated lab result, not field-user data or certification.
+
+These results apply to the homepage and its case-study routes. Physical Android/iOS devices, Edge/Firefox/Safari, linked application runtimes and manual assistive-technology testing remain **Not tested** in this register.
