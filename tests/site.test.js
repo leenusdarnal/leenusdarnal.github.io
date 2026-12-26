@@ -1374,3 +1374,13 @@ test('Phase 3 engineering documentation is linked, internally consistent and evi
   assert.match(blueprint, /Phase 5 — Complete quality evidence and trust review/);
   assert.match(blueprint, /Phase 6 — Release, maintenance and handover/);
 });
+
+
+test('clone action uses a crisp inline vector icon and footer avoids decorative glyph clutter', () => {
+  assert.ok(projectActions.includes('viewBox="0 0 20 20"'));
+  assert.ok(projectActions.includes('aria-hidden="true"'));
+  assert.ok(projectActions.includes('<span>Clone</span>'));
+  assert.ok(projectActions.includes('<span>Copied!</span>'));
+  assert.ok(!projectActions.includes('⧉'));
+  assert.ok(!source.includes('✳'));
+});
