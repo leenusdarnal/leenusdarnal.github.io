@@ -23,6 +23,16 @@ test('the section menu targets all major sections and keeps Experiments on a sta
   assert.match(styles, /@media \(min-width: 1200px\)/);
 });
 
+test('all sticky-header navigation destinations clear the header after anchor navigation', () => {
+  assert.match(
+    styles,
+    /main > :is\(#work, #updates, #experiments, #space, #faq, #about, #contact\)\s*\{\s*scroll-margin-top: 5rem;/s
+  );
+  for (const href of ['#work', '#updates', '#experiments', '#space', '#faq', '#about', '#contact']) {
+    assert.ok(config.includes(href), 'Missing sticky-header destination: ' + href);
+  }
+});
+
 test('the compact catalogue preserves the exact current records and keeps ForgeKit first', () => {
   const expectedSlugs = [
     'pixelforge-studio',

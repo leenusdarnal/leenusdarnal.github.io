@@ -2610,3 +2610,9 @@ footer { margin-top: 2.5rem; padding-block: 1.5rem; }
     transform: none;
   }
 }
+
+
+/* Keep every sticky-header navigation destination fully visible after anchor jumps. */
+main > :is(#work, #updates, #experiments, #space, #faq, #about, #contact) {
+  scroll-margin-top: 5rem;
+}
