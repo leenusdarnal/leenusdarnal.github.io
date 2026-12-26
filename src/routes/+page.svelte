@@ -505,7 +505,7 @@
         </details>
         <details class="faq-item">
           <summary><span>Do my files leave my device?</span><span class="faq-toggle" aria-hidden="true">＋</span></summary>
-          <p>That depends on the tool and feature. Read its Privacy and files note before processing sensitive material. Clean-profile checks verified PixelCutout's synthetic manual and AI workflows. AI model/runtime files load only after you start removal: the tested run made 10 GET requests to Hugging Face and two ONNX Runtime WASM GET requests to jsDelivr, with no request bodies and no model requests on initial page load. The selected image is processed in the browser; these checks cover the tested flow, not every feature or device. Do not assume every tool is offline or makes no external requests.</p>
+          <p>That depends on the tool and feature. Read its Privacy and files note before processing sensitive material. Clean-profile runtime audit #51915537071 (26 December 2026) passed synthetic PixelCutout manual and AI workflows. AI mode fetched 10 Hugging Face model/CDN assets and two ONNX Runtime WASM assets from jsDelivr after you started removal; no request bodies or unexpected third-party origins were observed, and no model requests occurred on initial page load. The synthetic 64×64 result decoded successfully. These checks cover the tested paths only, not every feature, image or deployment. Do not assume every tool is offline or makes no external requests.</p>
         </details>
         <details class="faq-item">
           <summary><span>Can I use the tools offline?</span><span class="faq-toggle" aria-hidden="true">＋</span></summary>
