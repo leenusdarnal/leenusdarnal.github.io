@@ -17,8 +17,8 @@ This file records homepage-specific decisions. Cross-repository implementation i
 ## Follow-up implementation sequence
 
 ### P0 — correctness and trust
-- Complete source-level outbound-request and storage audits for PixelForge, PixelCutout and Salary Calculator.
-- Capture clean-profile network traces for image import, AI model download, editing, export, autosave and restore.
+- [x] Add repeatable source-pattern audits for PixelForge, PixelCutout and Salary Calculator; these identify candidate code locations, not privacy verdicts ([#51915537143](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51915537143)).
+- [x] Capture bounded clean-profile traces for PixelForge autosave/recovery/PNG/.pfs export, PixelCutout manual/AI removal, and Salary Calculator synthetic arithmetic/reset ([#51915537071](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51915537071)). Broader routes, retention/deletion and deployment attestation remain open.
 - Verify salary calculations and effective dates against the calculator's cited Government orders; add regression cases for the main pay levels, DA and deductions.
 - Publish only privacy claims tied to a tested commit and dated evidence.
 
@@ -38,7 +38,7 @@ This file records homepage-specific decisions. Cross-repository implementation i
 - [x] Add responsive browser-level end-to-end checks for navigation, theme switching and persistence, project links, FAQ and the PixelForge case-study path at 320, 360, 390, 768, 1024 and 1440 CSS-pixel viewport widths.
 - [x] Add automated axe-core WCAG 2.2 A/AA checks for the homepage (light/dark), developer panel, command palette and all eight curated case studies.
 - [x] Add keyboard-only checks for skip navigation, visible focus, theme activation/persistence, developer tools, command-palette arrow navigation and Escape focus restoration.
-- [ ] Complete manual screen-reader testing and review axe-incomplete checks for colour contrast, ARIA states and text-link distinction. Automated scans remain necessary but are not a substitute.
+- [ ] Complete manual screen-reader testing and review axe-incomplete checks for colour contrast, ARIA states and text-link distinction. **Deferred to a future phase at the project owner's request; keep Not tested.** Automated scans remain necessary but are not a substitute.
 - [x] Remove the non-essential runtime GitHub repository-metadata API dependency and its sessionStorage cache; source and project links remain visitor-initiated.
 - [x] Review the actual Lighthouse artifact and use its findings to guide readability fixes; rerun after this change to verify the new result.
 - [ ] Reassess cache-lifetime headers only if the hosting platform allows configurable response headers; GitHub Pages does not expose a per-file cache-header configuration in this project.
@@ -63,7 +63,7 @@ Accessibility automation was added in PR #66. The first live run surfaced a repe
 - [x] Add a deployed Playwright guard that fails if homepage images or initial resource loads use a cross-origin origin.
 - [~] Perform a targeted source-pattern scan of key application modules for network APIs and browser storage; findings and scope are recorded in PROJECT-PRIVACY-REVIEW.md. This is not a complete dependency or deployed-network audit.
 - [x] Capture authentic PixelForge, PixelCutout and Salary Calculator interfaces with Playwright, commit compressed screenshots as same-origin assets, and integrate them into homepage cards and case studies. A post-deployment GitHub Actions job refreshes the captures.
-- [ ] Complete physical-device and manual screen-reader testing.
+- [ ] Complete physical-device and manual screen-reader testing. **Deferred to a future phase at the project owner's request; keep physical Android/iOS and assistive-technology combinations marked Not tested.**
 - [ ] Capture clean-profile live network traces and inspect deployed browser storage for all data-sensitive apps.
 - [x] Re-run Lighthouse on the deployed commit and review the new artifact before closing performance work.
 
@@ -226,3 +226,12 @@ The earlier 26 December axe run [#51912052230](https://github.com/leenusdarnal/l
 **Implementation status:** the current homepage code/design and automated release checks are complete for this checkpoint. **Human and linked-product evidence remains open:** physical Android/iOS and screen-reader checks; linked-app runtime privacy/storage traces; Salary Calculator independent data review; PixelCutout representative image-quality review; PDF Utils real-file fidelity/network review; Gazette Desk archive/security review; and GuitarLab curriculum/human review. Do not translate the homepage's green automated suite into those separate product claims.
 
 The TypeScript 7 dependency-only proposal was not merged. The Svelte checker requires a dedicated content-mapper migration first; TypeScript 6 remains the supported production toolchain until that migration is tested end-to-end.
+
+
+## Linked-app runtime evidence refresh — 26 December 2026
+
+The traceability-enabled clean-profile runtime audit [#51915537071](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51915537071) passed. It verified the bounded synthetic workflows for PixelForge autosave/recovery/export, PixelCutout manual and AI processing, and Salary Calculator arithmetic/reset. The matching static source-pattern scan [#51915537143](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51915537143) also passed.
+
+The source HEADs are recorded with observation times in the runtime artifact, but they do not attest the exact revisions deployed at the live URLs. The audit recorded no request bodies in the tested interactions. PixelCutout AI mode loaded 10 Hugging Face model/CDN and two jsDelivr ONNX Runtime assets after the user started removal; this expected asset traffic must not be misrepresented as no external requests.
+
+**Remaining work:** broader route/tool and error-path traces, storage deletion/retention and backup/restore review, deployment-to-source attestation, Salary Calculator's second reviewer/effective-date/applicability checks, and PixelCutout representative visual-quality review. Physical Android/iOS and manual screen-reader testing is explicitly deferred to a future phase at the project owner's request and remains Not tested.
