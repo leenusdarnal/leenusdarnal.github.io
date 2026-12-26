@@ -1,20 +1,23 @@
 # Homepage implementation handoff
 
-**Checkpoint:** 11 November 2026  
+**Checkpoint:** 26 December 2026  
 **Repository:** https://github.com/leenusdarnal/leenusdarnal.github.io  
 **Default branch at checkpoint:** `main`  
-**Baseline commit:** `8ce2c9813018d4ac141f82edf40c71bf8315dec5`  
+**Current reviewed main / production commit:** `da014d7b525f1cf471ad3ad4aa68c7051d4d6137`  
+**Historical baseline (11 November):** `8ce2c9813018d4ac141f82edf40c71bf8315dec5`  
 **Production URL:** https://leenusdarnal.github.io/  
 **Purpose:** Resume implementation later without repeating discovery or treating unverified work as complete.  
 **Hosting decision (23 November 2026):** GitHub Pages is the only intended deployment target for this repository. Do not configure or deploy this site to Vercel.
 
 ## Executive status
 
-The homepage is substantially implemented and the current `main` branch has a successful build/deployment and automated quality run. This is **not certified as 100% complete**. The remaining work is a finite set of evidence and hosting tasks: confirm GitHub Pages production state, human device/accessibility checks, privacy runtime traces for the linked apps, and ongoing accuracy/maintenance checks. A second hosting provider is not required.
+The homepage is in a release-verified state on GitHub Pages. The 26 December release at da014d7 passed the clean-install, Svelte check, static build, generated-site and test workflow; the GitHub Pages deployment, six-profile responsive browser suite, 12 axe WCAG 2.2 A/AA scans, keyboard/reduced-motion checks, Lighthouse audit, live-site monitor and authentic preview-capture workflow all passed.
+
+This is **not certified as 100% complete**. Automated homepage implementation is current; the remaining work is evidence that cannot be inferred from a homepage build: physical-device and manual assistive-technology review, clean-profile runtime privacy traces for linked applications, independent domain/product correctness reviews and ongoing maintenance.
 
 Do not equate a green CI run or a Lighthouse score with complete privacy, accessibility, device compatibility or product correctness.
 
-## Verified repository and release baseline
+## Historical repository and release baseline — 11 November 2026
 
 The repository is a SvelteKit + Svelte 5 + Tailwind CSS 4 static site. It uses the SvelteKit static adapter with a `404.html` fallback. Project discovery is intentionally filter-free; the audience is hybrid (people using the tools and developers inspecting how they are built). The site is not intended to be a résumé or government-employment showcase.
 
@@ -26,7 +29,7 @@ At the time of this checkpoint:
 - PR #60 (TypeScript 7.0.2) was closed without merging. The recorded reason is that `svelte-check@4.7.8` declares peer compatibility with TypeScript `^5 || ^6`, and `npm ci` fails with ERESOLVE on TypeScript 7. Keep TypeScript 6 until the Svelte toolchain explicitly supports TypeScript 7 and the clean-install pipeline passes.
 - GitHub Pages is the only deployment target configured in this repository's checked-in workflow. The owner confirmed on 23 November 2026 that GitHub Pages must remain the sole deployment target; Vercel setup and deployment are intentionally out of scope.
 
-### Current CI evidence
+### Historical CI evidence — 11 November baseline
 
 These were the latest relevant workflow runs visible during the checkpoint:
 
@@ -57,9 +60,11 @@ See [README](../README.md), [homepage roadmap](./HOMEPAGE-IMPROVEMENT-ROADMAP.md
 
 ### P0 — confirm GitHub Pages production state
 
-- [ ] Confirm the latest successful GitHub Pages build/deploy workflow corresponds to the current reviewed `main` commit.
-- [ ] Verify the GitHub Pages production URL, TLS, canonical/OG URLs, sitemap, robots, RSS, 404 behaviour, image assets and key case-study routes.
-- [ ] Keep GitHub Pages as the sole deployment path; do not create a Vercel project, Vercel deployment, or secondary production target for this repository.
+- [x] Confirm the latest successful GitHub Pages build/deploy workflow corresponds to current reviewed main commit da014d7 — [deployment #51912424726](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912424726).
+- [x] Verify the production homepage and linked-app availability after deployment — [monitor #51912511046](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511046); the homepage and linked-app jobs both passed.
+- [x] Keep GitHub Pages as the sole deployment path. No Vercel project or secondary production target is configured for this repository.
+
+The production path is verified for this release checkpoint. Recheck it after every future merge; this is an operational gate, not a permanently completed task.
 
 ### P0 — complete the linked-app privacy/runtime audit
 
@@ -618,3 +623,69 @@ Phase 6 does not close product validation. Keep these explicit:
 - **Production main SHA:** `a2c0180ee5539a7921843c65ed77307b875b7f04`.
 
 Phase 6 is complete for this checkpoint. The monitor is daily, manual and post-deployment; the release path and sole GitHub Pages host are documented; the preview pipeline covers all nine featured projects; the operations guide records recovery steps; and this handoff includes current evidence and the remaining Phase 5 gates. Phase 5 product and human-review gates remain open and must not be represented as completed.
+
+
+## Current release checkpoint — 26 December 2026
+
+**Repository:** leenusdarnal/leenusdarnal.github.io only  
+**Production:** https://leenusdarnal.github.io/  
+**Reviewed main / deployed commit:** da014d7b525f1cf471ad3ad4aa68c7051d4d6137  
+**Hosting:** GitHub Pages only
+
+### Implementation delivered in this continuation
+
+- [PR #190](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/190) — routine Svelte/Vite toolchain patch updates.
+- [PR #192](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/192) — pinned GitHub Pages artifact action patch update.
+- [PR #195](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/195) — fine-pointer project-preview micro-interactions, keyboard focus support and reduced-motion handling.
+- [PR #196](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/196) — optimized the eight existing project preview JPGs; no project content or links were removed.
+- [PR #197](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/197) — authentic ForgeKit featured preview, accurate “Guide preview” label and state-only touch feedback. ForgeKit remains the top card.
+- [PR #198](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/198) — refreshed latest source-commit snapshots for all eight catalogue records, added current source links, preserved prior update history and repaired tests for the new date/order.
+- [PR #199](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/199) — corrected 24px target-size failures on shared case-study “View commit” links and added a regression test.
+
+Routine maintenance/dependency changes were merged only after their checks passed. The proposed TypeScript 7 update in [PR #191](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/191) was closed without merging: clean install and audit succeeded, but svelte-check 4.8.1 fails without the TypeScript 7 Svelte content-mapper integration (the @sveltejs/ts-content-mapper dependency and contentMappers configuration). Keep TypeScript 6 until a dedicated migration adds and verifies that integration.
+
+### Latest release evidence — exact deployed commit
+
+| Check | Result |
+| --- | --- |
+| Main verification | [#51912424704](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912424704) — success |
+| GitHub Pages build/deploy | [#51912424726](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912424726) — success for da014d7 |
+| Responsive and accessibility QA | [#51912511061](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511061) — success |
+| Lighthouse | [#51912511032](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511032) — success |
+| Homepage and linked-site monitor | [#51912511046](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511046) — both jobs success |
+| Authentic project-preview capture/optimization | [#51912511025](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511025) — success |
+
+Responsive QA passed 320×800, 360×800, 390×844, 768×1024, 1024×900 and 1440×1000, plus the PixelForge mobile case-study scenario. Twelve axe-core scans (homepage light/dark, developer tools, command palette and all eight project case studies) reported zero WCAG 2.2 A/AA violations. Keyboard navigation/command-palette focus management and reduced-motion checks passed.
+
+The Lighthouse lab report measured Performance **98**, Accessibility **100**, Best Practices **100** and SEO **100**; FCP 1.7 s, LCP 1.7 s, TBT 100 ms, CLS 0 and TTI 2.5 s. These are lab measurements for one run, not field Core Web Vitals or a guarantee of performance on every device.
+
+The monitor checked homepage availability and linked-project availability independently; both jobs passed. The screenshot workflow completed successfully. Automated checks are scoped to the homepage and its case-study routes; they do not certify the linked products' runtime privacy or functional correctness.
+
+### Catalogue activity snapshot — checked 26 December 2026
+
+ForgeKit remains pinned first. The other seven project cards are ordered by their latest source-repository default-branch commit timestamps:
+
+1. PDF Utils — 25 December 2026.
+2. Gazette Desk — 23 December 2026.
+3. Sikkim Government Salary Calculator — 15 December 2026.
+4. PixelForge Studio — 15 December 2026.
+5. PixelCutout — 15 December 2026.
+6. MeshSpace — 14 December 2026.
+7. GuitarLab — 11 December 2026.
+
+All eight catalogue snapshots carry a 26 December 2026 checked date. Prior source-update history remains visible. These values are dated snapshots, not live visitor-time queries.
+
+### Open work — do not mark complete without evidence
+
+1. **Physical devices and assistive technology:** test on actual Android/iOS hardware and with TalkBack/VoiceOver or equivalent screen readers; record models, OS, browsers and versions. Review any axe incomplete/manual-review findings.
+2. **Linked-app runtime privacy:** clean-profile DevTools network and storage traces for PixelForge Studio, PixelCutout and Salary Calculator, covering input, processing, AI/model downloads, autosave, restore, export and deletion. Distinguish asset/model downloads from outbound user payloads.
+3. **Salary Calculator correctness:** independent second review of all 794 matrix cells, official source mapping, effective dates, deduction rules and employee applicability.
+4. **PixelCutout quality:** representative human review of portraits, pets, products, fine edges and complex scenes, including AI and manual paths.
+5. **PDF Utils fidelity/privacy:** real-file output comparison against independent PDF readers, operation-level network traces and file-processing/error-path review. Secure redaction remains unavailable and must not be claimed.
+6. **Gazette Desk research integrity:** archive completeness, provenance, source PDF matching, backup/restore, security and application-level accessibility review.
+7. **GuitarLab content:** human review of the complete learning/curriculum content, lesson correctness and essential keyboard/assistive-technology journeys.
+8. **Other linked apps:** product-specific accessibility and browser/device checks remain separate from the homepage's 12 axe scans.
+
+### Resume protocol
+
+Start from this exact production SHA, inspect new PRs and workflow runs, and continue with the first open evidence gate. Keep all code, documentation and commits in this homepage repository only. Never claim a linked application's behaviour was verified from its homepage case study. Keep GitHub Pages as the sole deployment target.
