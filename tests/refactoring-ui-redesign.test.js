@@ -61,3 +61,14 @@ test('new hero and navigation microcopy respects the 12px reading-text minimum',
     /\.hero-eyebrow,\s*\.hero-aside-kicker,\s*\.hero-tool-index,\s*\.hero-tool-type,\s*\.mobile-navigation-label\s*\{[^}]*font-size:\s*\.75rem;/
   );
 });
+
+
+test('viewer-first refresh restores the featured authentic preview and a responsive project-card grid', () => {
+  assert.match(styles, /\.home-project-card--featured\s*>\s*div\s*>\s*div\[aria-hidden="true"\]\s*\{[^}]*display:\s*flex/s);
+  assert.match(styles, /\.project-list\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s);
+  assert.match(styles, /@media\s*\(max-width:\s*720px\)\s*\{[^}]*\.project-list\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s);
+  assert.match(styles, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  assert.ok(homepage.includes('projects.slice(1)'), 'Existing project catalogue remains data-driven');
+  assert.ok(homepage.includes('ArchitectureExperiments'), 'Existing experiments section remains present');
+  assert.ok(homepage.includes('id="updates"') && homepage.includes('id="faq"') && homepage.includes('id="contact"'));
+});
