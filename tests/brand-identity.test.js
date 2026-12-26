@@ -46,21 +46,22 @@ test('social preview has the same identity, tagline and current brand palette', 
   assert.ok(socialPng.length > 5_000, 'Open Graph image is a full-size share image, not a stub');
 });
 
-test('all project cards prioritize the authentic previews already stored in the homepage repository', async () => {
+test('every project card uses an existing authentic preview and an accurate lifecycle label', async () => {
   const paths = [
     'pixelforge.jpg', 'pixelcutout.jpg', 'salary-calculator.jpg', 'meshspace.jpg',
     'guitarlab.jpg', 'forgekit.jpg', 'pdf-utils.jpg', 'gazette-desk.jpg'
   ];
-  const firstImageBranch = page.indexOf('{#if project.caseStudy.previewImage}');
-  const placeholderBranch = page.indexOf('{:else if project.visual ===');
-  assert.ok(firstImageBranch >= 0 && firstImageBranch < placeholderBranch,
-    'Existing authentic preview must be selected before fallback artwork');
+  assert.ok(page.includes('project.caseStudy.previewImage ?? `/images/project-previews/${project.slug}.jpg`'));
+  assert.ok(page.includes('project-preview-lifecycle'));
   for (const filename of paths) {
-    assert.ok(projects.includes(`/images/project-previews/${filename}`), 'Missing catalogue preview reference: ' + filename);
     const filePath = new URL('../static/images/project-previews/' + filename, import.meta.url);
     const file = await readFile(filePath);
     assert.ok(file.length > 1_000, 'Existing project screenshot is present: ' + filename);
   }
-  assert.ok(page.includes('Early-access preview'));
-  assert.ok(page.includes('Research preview'));
+  assert.match(page, /project\.lifecycle === 'guide' \? 'Guide preview'/);
+  assert.match(page, /project\.lifecycle === 'early-access' \? 'Early-access preview'/);
+  assert.match(page, /project\.lifecycle === 'research-preview' \? 'Research preview'/);
+  assert.ok(styles.includes('.project-preview-media'));
+  assert.ok(styles.includes('aspect-ratio: 16 / 10'));
+  assert.ok(styles.includes('prefers-reduced-motion: reduce'));
 });
