@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-const [homepage, styles, responsive] = await Promise.all([
+const [homepage, styles, responsive, projectActions] = await Promise.all([
   readFile(new URL('../src/routes/+page.svelte', import.meta.url), 'utf8'),
   readFile(new URL('../src/app.css', import.meta.url), 'utf8'),
-  readFile(new URL('../scripts/check-responsive.mjs', import.meta.url), 'utf8')
+  readFile(new URL('../scripts/check-responsive.mjs', import.meta.url), 'utf8'),
+  readFile(new URL('../src/lib/ProjectActions.svelte', import.meta.url), 'utf8')
 ]);
 
 test('the Refactoring UI system defines fixed HSL palette, spacing and elevation tokens', () => {
