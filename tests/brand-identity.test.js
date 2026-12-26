@@ -29,7 +29,7 @@ test('favicon and Apple touch icon use the homepage L. brand mark and current em
   assert.match(favicon, /<title[^>]*>Leenus Darnal<\/title>/);
   assert.match(favicon, /#080e0c/);
   assert.match(favicon, /#087a57/);
-  assert.match(favicon, /#ffffff/);
+  assert.match(favicon, /fill="#(?:fff|ffffff)"/);
   assertPngDimensions(applePng, 180, 180, 'Apple touch icon');
   assert.ok(applePng.length > 500, 'Apple touch icon is a real image, not a placeholder');
 });
