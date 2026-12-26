@@ -117,6 +117,12 @@ test('micro-interactions are restrained, pointer-enhanced and reduced-motion awa
   assert.match(styles.slice(styles.lastIndexOf('/* LEENUS.LAB — quiet surfaces')), /prefers-reduced-motion:[^)]*reduce/);
 });
 
+test('GuitarLab compact preview uses theme-aware contrast tokens', () => {
+  assert.match(homepage, /text-\[var\(--ink\)\]/);
+  assert.doesNotMatch(homepage, /text-\[#25342c\]/);
+  assert.doesNotMatch(homepage, /border-\[#a9b7aa\]/);
+});
+
 test('the redesign does not add a runtime or animation dependency', () => {
   const manifest = JSON.parse(packageJson);
   const dependencies = { ...manifest.dependencies, ...manifest.devDependencies };
