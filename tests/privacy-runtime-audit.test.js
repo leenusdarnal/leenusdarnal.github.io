@@ -10,7 +10,7 @@ import {
   summarizeStorageSnapshot
 } from '../scripts/privacy-runtime-audit-core.mjs';
 
-test('runtime audit covers the three privacy-sensitive linked applications', () => {
+test('runtime audit covers all eight featured linked applications', () => {
   assert.deepEqual(RUNTIME_AUDIT_TARGETS.map((target) => target.name), [
     'PixelForge Studio',
     'MeshSpace',
