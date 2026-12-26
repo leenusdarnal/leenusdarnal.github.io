@@ -59,6 +59,10 @@ test('the minimal hero avoids duplicating the project gallery with a second tool
   assert.match(homepage, /projects\[0\]\.name/);
 });
 
+test('project filter count badges remain readable at the smallest phone width', () => {
+  assert.match(styles, /\.project-filter-button span \{[\s\S]*?font-size: \.75rem;/);
+});
+
 test('project gallery filters use truthful lifecycle groups and preserve ForgeKit as the featured project', () => {
   assert.match(homepage, /let projectFilter = \$state\('all'\)/);
   assert.match(homepage, /const catalogueProjects = projects\.slice\(1\)/);
