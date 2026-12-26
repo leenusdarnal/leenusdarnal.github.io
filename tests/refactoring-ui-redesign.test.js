@@ -83,3 +83,12 @@ test('viewer-first refresh restores the featured authentic preview and a respons
   assert.ok(homepage.includes('ArchitectureExperiments'), 'Existing experiments section remains present');
   assert.ok(homepage.includes('id="updates"') && homepage.includes('id="faq"') && homepage.includes('id="contact"'));
 });
+
+
+test('project gallery reuses existing PixelForge, PixelCutout and GuitarLab brand marks', () => {
+  assert.ok(homepage.includes('/images/project-icons/pixelforge-icon.svg'));
+  assert.ok(homepage.includes('/images/project-icons/pixelcutout-icon.svg'));
+  assert.ok(homepage.includes('/images/project-icons/guitarlab-logo.svg'));
+  assert.ok(styles.includes('.project-preview-wordmark'));
+  assert.ok(!homepage.includes('data:image/svg+xml'), 'Do not invent replacement project artwork');
+});

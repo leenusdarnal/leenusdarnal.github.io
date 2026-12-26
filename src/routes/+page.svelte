@@ -283,10 +283,16 @@
                 <ProjectPreviewImage slug={project.slug} src={project.caseStudy.previewImage ?? `/images/project-previews/${project.slug}.jpg`} alt="" width={project.caseStudy.previewWidth ?? 1440} height={project.caseStudy.previewHeight ?? 900} sizes="(max-width: 720px) calc(100vw - 2rem), (max-width: 1024px) 46vw, 560px" className="project-preview-media" />
                 <div class="project-preview-shade"></div>
                 <div class="project-preview-meta">
-                  <span class="project-preview-name">{project.name}</span>
-                  {#if project.visual === 'cutout'}
-                    <img src="/images/project-icons/pixelcutout-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async" class="project-preview-mark" />
-                  {/if}
+                  <div class="project-preview-identity">
+                    <span class="project-preview-name">{project.name}</span>
+                    {#if project.visual === 'pixel'}
+                      <img src="/images/project-icons/pixelforge-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async" class="project-preview-mark" />
+                    {:else if project.visual === 'cutout'}
+                      <img src="/images/project-icons/pixelcutout-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async" class="project-preview-mark" />
+                    {:else if project.visual === 'guitar'}
+                      <img src="/images/project-icons/guitarlab-logo.svg" alt="" width="72" height="16" loading="lazy" decoding="async" class="project-preview-wordmark" />
+                    {/if}
+                  </div>
                   <span class="project-preview-lifecycle">{project.lifecycle === 'guide' ? 'Guide preview' : project.lifecycle === 'early-access' ? 'Early-access preview' : project.lifecycle === 'research-preview' ? 'Research preview' : 'Live application preview'}</span>
                 </div>
               </div>
