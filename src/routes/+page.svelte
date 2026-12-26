@@ -284,6 +284,9 @@
                   <ProjectPreviewImage slug={project.slug} src={project.caseStudy.previewImage} alt="" width={project.caseStudy.previewWidth ?? 1440} height={project.caseStudy.previewHeight ?? 900} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 48vw, 560px" className="size-full object-cover object-top" />
                   <div class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-8">
                     <span class="text-xs font-medium text-white">{project.name}</span>
+                    {#if project.visual === 'cutout'}
+                      <img src="/images/project-icons/pixelcutout-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async" class="size-6 rounded-md" />
+                    {/if}
                   </div>
                 </div>
                 <p class="absolute bottom-4 right-5 rounded-full border border-white/20 bg-black/65 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white backdrop-blur">{project.lifecycle === 'guide' ? 'Guide preview' : project.lifecycle === 'early-access' ? 'Early-access preview' : project.lifecycle === 'research-preview' ? 'Research preview' : 'Live application preview'}</p>
