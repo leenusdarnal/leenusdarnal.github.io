@@ -25,8 +25,8 @@ This file records homepage-specific decisions. Cross-repository implementation i
 ### P1 — visitor experience
 - [x] Capture authentic screenshots for PixelForge, PixelCutout and Salary Calculator. PR [#77](https://github.com/leenusdarnal/leenusdarnal.github.io/pull/77) integrated the real Playwright captures as same-origin JPEG assets in the homepage cards and case studies; the post-deployment workflow refreshes them.
 - [x] Improve each project card's what-it-does / who-it-helps / first-action hierarchy with shared, catalogue-driven audience and first-step guidance.
-- Keep technical diagnostics collapsed and clearly labelled for developers.
-- Ensure project cards and case studies have clear feedback/source paths.
+- [x] Keep technical diagnostics collapsed and clearly labelled for developers.
+- [x] Ensure project cards and case studies have clear feedback/source paths.
 
 ### P2 — project trust and discoverability
 - Add project-specific social images only when genuine project assets are available.
@@ -35,8 +35,8 @@ This file records homepage-specific decisions. Cross-repository implementation i
 - [x] Add conservative SoftwareApplication JSON-LD to all four case studies using the existing catalogue's name, summary, category, live URL and source repository; omit ratings, prices and unsupported platform claims.
 
 ### P3 — quality and performance
-- [x] Add responsive browser-level end-to-end checks for navigation, theme switching and persistence, project links, FAQ and the PixelForge case-study path at 360, 390, 768, 1024 and 1440 CSS-pixel viewport widths.
-- [x] Add automated axe-core WCAG 2.2 A/AA checks for the homepage (light/dark), developer panel, command palette and all four case studies.
+- [x] Add responsive browser-level end-to-end checks for navigation, theme switching and persistence, project links, FAQ and the PixelForge case-study path at 320, 360, 390, 768, 1024 and 1440 CSS-pixel viewport widths.
+- [x] Add automated axe-core WCAG 2.2 A/AA checks for the homepage (light/dark), developer panel, command palette and all eight curated case studies.
 - [x] Add keyboard-only checks for skip navigation, visible focus, theme activation/persistence, developer tools, command-palette arrow navigation and Escape focus restoration.
 - [ ] Complete manual screen-reader testing and review axe-incomplete checks for colour contrast, ARIA states and text-link distinction. Automated scans remain necessary but are not a substitute.
 - [x] Remove the non-essential runtime GitHub repository-metadata API dependency and its sessionStorage cache; source and project links remain visitor-initiated.
@@ -202,3 +202,27 @@ Added schema.org `SoftwareApplication` JSON-LD to the four prerendered case-stud
 The monitor rollout passed its first corrected post-deployment run [#49614377161](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614377161): 20/20 homepage route/discovery-asset checks passed, including the unknown-route HTTP 404, and all 9/9 linked application endpoints returned HTTP 200. Main verification [#49614207973](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614207973) and GitHub Pages deployment [#49614208054](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/49614208054) passed for production SHA `a2c0180ee5539a7921843c65ed77307b875b7f04`.
 
 **Phase 6 is complete for this release checkpoint.** Daily/manual/post-deploy monitoring, nine-project preview maintenance, GitHub Pages-only release operations and a dated resume/rollback handoff are implemented. Phase 5 human and domain-specific review gates remain open as documented above.
+
+
+## December 26, 2026 implementation and release closeout
+
+The focused continuation has been merged and deployed to GitHub Pages. The release commit is da014d7b525f1cf471ad3ad4aa68c7051d4d6137.
+
+- [x] Add restrained project-preview hover/focus feedback; respect coarse pointers and reduced-motion (PR #195).
+- [x] Optimize the existing eight project preview images without replacing authentic source captures (PR #196).
+- [x] Add the existing authentic ForgeKit screenshot to the featured card; label it as a guide preview, not a live app (PR #197).
+- [x] Add no-motion touch-active feedback to project cards and actions (PR #197).
+- [x] Refresh dated latest-commit snapshots and current source-update links for all eight catalogue records while retaining prior update history (PR #198).
+- [x] Keep ForgeKit explicitly pinned first; sort the remaining catalogue by source commit date.
+- [x] Correct the shared project-update link target size to 24px after the live axe run identified five case-study failures (PR #199).
+- [x] Pass main verification [#51912424704](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912424704) and GitHub Pages deployment [#51912424726](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912424726).
+- [x] Pass six responsive profiles and all 12 axe scans with zero WCAG A/AA violations; keyboard and reduced-motion checks passed ([#51912511061](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511061)).
+- [x] Re-run Lighthouse on the current deployed commit: Performance 98, Accessibility 100, Best Practices 100, SEO 100 ([#51912511032](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511032)).
+- [x] Verify homepage and linked-app availability in separate monitor jobs ([#51912511046](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511046)).
+- [x] Complete the authentic project-preview capture/optimization workflow ([#51912511025](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912511025)).
+
+The earlier 26 December axe run [#51912052230](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51912052230) found undersized “View commit” targets on five case studies. The issue was fixed in PR #199; the subsequent run #51912511061 reports zero violations on all 12 scans. The failed run is retained here as evidence of detection and correction, not hidden.
+
+**Implementation status:** the current homepage code/design and automated release checks are complete for this checkpoint. **Human and linked-product evidence remains open:** physical Android/iOS and screen-reader checks; linked-app runtime privacy/storage traces; Salary Calculator independent data review; PixelCutout representative image-quality review; PDF Utils real-file fidelity/network review; Gazette Desk archive/security review; and GuitarLab curriculum/human review. Do not translate the homepage's green automated suite into those separate product claims.
+
+The TypeScript 7 dependency-only proposal was not merged. The Svelte checker requires a dedicated content-mapper migration first; TypeScript 6 remains the supported production toolchain until that migration is tested end-to-end.
