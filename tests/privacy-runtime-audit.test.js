@@ -200,8 +200,10 @@ test('PixelForge runtime scenario creates, autosaves, reloads and restores a syn
 
 test('PixelForge runtime audit verifies explicit recovery deletion and its data boundary', async () => {
   const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
-  const scenario = script.match(/async function runPixelForgeRecoveryClearScenario\(page\) \{([\\s\\S]*?)\\n\}/)?.[1];
-  assert.ok(scenario, 'The recovery-clear scenario should be independently testable');
+  const scenarioStart = script.indexOf('async function runPixelForgeRecoveryClearScenario(page) {');
+  const scenarioEnd = script.indexOf('\\nasync function runPixelForgeExportScenario(page) {', scenarioStart);
+  assert.ok(scenarioStart >= 0 && scenarioEnd > scenarioStart, 'The recovery-clear scenario should be independently testable');
+  const scenario = script.slice(scenarioStart, scenarioEnd);
   assert.match(scenario, /Clear saved recovery/);
   assert.match(scenario, /dialog\.accept\(\)/);
   assert.match(scenario, /recoveryEntriesCleared/);
