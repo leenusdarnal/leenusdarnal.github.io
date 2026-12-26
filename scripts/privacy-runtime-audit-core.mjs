@@ -59,6 +59,31 @@ export const RUNTIME_AUDIT_TARGETS = [
   }
 ];
 
+export function createSyntheticTextPdfFixture() {
+  const fixtureText = 'PDF Utils local runtime audit fixture';
+  const contentStream = 'BT /F1 18 Tf 72 720 Td (' + fixtureText + ') Tj ET';
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    '<< /Length ' + Buffer.byteLength(contentStream, 'ascii') + ' >>\\nstream\\n' + contentStream + '\\nendstream'
+  ];
+  let document = '%PDF-1.4\\n';
+  const offsets = [0];
+  for (let index = 0; index < objects.length; index += 1) {
+    offsets.push(Buffer.byteLength(document, 'ascii'));
+    document += (index + 1) + ' 0 obj\\n' + objects[index] + '\\nendobj\\n';
+  }
+  const xrefOffset = Buffer.byteLength(document, 'ascii');
+  document += 'xref\\n0 ' + (objects.length + 1) + '\\n0000000000 65535 f \\n';
+  for (let index = 1; index < offsets.length; index += 1) {
+    document += String(offsets[index]).padStart(10, '0') + ' 00000 n \\n';
+  }
+  document += 'trailer\\n<< /Size ' + (objects.length + 1) + ' /Root 1 0 R >>\\nstartxref\\n' + xrefOffset + '\\n%%EOF\\n';
+  return Buffer.from(document, 'ascii');
+}
+
 export async function lookupRepositoryHead(repository, fetcher = globalThis.fetch, now = () => new Date().toISOString()) {
   const observedAt = now();
   if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) {
@@ -181,7 +206,7 @@ export function buildRuntimeAuditReport(results, generatedAt = new Date().toISOS
       'Each application was opened in a new browser context with an empty cookie jar and fresh browser storage.',
       'For each linked application, the latest public default-branch commit SHA is captured as source context. This is not proof of the exact code revision currently deployed at the live URL.',
       'This run records initial page-load requests and storage inventories for all eight featured applications; it also follows seven public GuitarLab routes and three public PDF Utils routes when configured.',
-      'Deep synthetic interactions remain scoped to PixelForge local recovery/restore, explicit recovery deletion and PNG/editable-project exports; PixelCutout manual colour removal and AI model download/inference; and the Salary Calculator arithmetic/reset workflow.',
+      'Deep synthetic interactions cover PixelForge local recovery/restore, explicit recovery deletion and PNG/editable-project exports; PixelCutout manual colour removal and AI model download/inference; Salary Calculator arithmetic/reset; and one PDF Utils text-extraction/download workflow using a generated single-page PDF. These are representative probes, not full product certification.',
       'All images, documents and salary amounts are generated test content. The PixelCutout AI workflow records approved Hugging Face model and ONNX Runtime CDN origins plus request counts; it does not record model or image payloads.',
       'Request bodies, cookie values, authorization headers, local-storage values and page text are never recorded.',
       'URL query values and fragments are discarded; only query parameter names are retained. Token-like, UUID and high-entropy path segments are replaced with [redacted].',
