@@ -6,16 +6,56 @@ export const RUNTIME_AUDIT_TARGETS = [
     expectedOrigin: 'https://pixelforge-studio-pied.vercel.app'
   },
   {
-    name: 'PixelCutout',
-    repository: 'leenusdarnal/pixelcutout',
-    url: 'https://pixelcutout-three.vercel.app/',
-    expectedOrigin: 'https://pixelcutout-three.vercel.app'
+    name: 'MeshSpace',
+    repository: 'leenusdarnal/MeshSpace',
+    url: 'https://leenusdarnal.github.io/MeshSpace/',
+    expectedOrigin: 'https://leenusdarnal.github.io'
   },
   {
     name: 'Sikkim Government Salary Calculator',
     repository: 'leenusdarnal/sikkim-govt-salary-calculator-',
     url: 'https://leenusdarnal.github.io/sikkim-govt-salary-calculator-/',
     expectedOrigin: 'https://leenusdarnal.github.io'
+  },
+  {
+    name: 'PixelCutout',
+    repository: 'leenusdarnal/pixelcutout',
+    url: 'https://pixelcutout-three.vercel.app/',
+    expectedOrigin: 'https://pixelcutout-three.vercel.app'
+  },
+  {
+    name: 'GuitarLab',
+    repository: 'leenusdarnal/guitarlab',
+    url: 'https://guitarlab.leenusdarnal.workers.dev/',
+    expectedOrigin: 'https://guitarlab.leenusdarnal.workers.dev',
+    additionalRoutes: [
+      '/learn',
+      '/practice',
+      '/tools',
+      '/skills',
+      '/repertoire',
+      '/onboarding',
+      '/settings/data'
+    ]
+  },
+  {
+    name: 'ForgeKit',
+    repository: 'leenusdarnal/ForgeKit',
+    url: 'https://leenusdarnal.github.io/ForgeKit/',
+    expectedOrigin: 'https://leenusdarnal.github.io'
+  },
+  {
+    name: 'PDF Utils',
+    repository: 'leenusdarnal/pdf-utils',
+    url: 'https://leenusdarnal.github.io/pdf-utils/',
+    expectedOrigin: 'https://leenusdarnal.github.io',
+    additionalRoutes: ['/advanced', '/protect-pdf', '/unlock-pdf']
+  },
+  {
+    name: 'Gazette Desk',
+    repository: 'leenusdarnal/sikkim-gazette-research-desk',
+    url: 'https://gazette-desk.vercel.app/',
+    expectedOrigin: 'https://gazette-desk.vercel.app'
   }
 ];
 
@@ -122,7 +162,8 @@ export function buildRuntimeAuditReport(results, generatedAt = new Date().toISOS
     scope: [
       'Each application was opened in a new browser context with an empty cookie jar and fresh browser storage.',
       'For each linked application, the latest public default-branch commit SHA is captured as source context. This is not proof of the exact code revision currently deployed at the live URL.',
-      'This run records initial page-load requests for all applications, PixelForge local recovery/restore plus explicit recovery deletion and PNG/editable-project exports, PixelCutout manual colour removal and AI model download/inference, and a synthetic arithmetic/reset workflow for the Salary Calculator.',
+      'This run records initial page-load requests and storage inventories for all eight featured applications; it also follows seven public GuitarLab routes and three public PDF Utils routes when configured.',
+      'Deep synthetic interactions remain scoped to PixelForge local recovery/restore, explicit recovery deletion and PNG/editable-project exports; PixelCutout manual colour removal and AI model download/inference; and the Salary Calculator arithmetic/reset workflow.',
       'All images, documents and salary amounts are generated test content. The PixelCutout AI workflow records approved Hugging Face model and ONNX Runtime CDN origins plus request counts; it does not record model or image payloads.',
       'Request bodies, cookie values, authorization headers, local-storage values and page text are never recorded.',
       'URL query values and fragments are discarded; only query parameter names are retained. Token-like, UUID and high-entropy path segments are replaced with [redacted].',
