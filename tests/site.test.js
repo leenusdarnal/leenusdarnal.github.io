@@ -1275,7 +1275,9 @@ test('featured projects are ordered by latest verified repository commit', () =>
   const homepage = source;
   const featuredCard = homepage.slice(homepage.indexOf('aria-labelledby="project-featured-title"'), homepage.indexOf('      </article>', homepage.indexOf('aria-labelledby="project-featured-title"')));
   assert.match(featuredCard, /\{projects\[0\]\.name\}/, 'Featured card identity must follow the sorted first project');
-  assert.match(featuredCard, /\{#if projects\[0\]\.caseStudy\.previewImage\}/, 'Responsive preview must only render when the project has a preview image');
+  assert.match(featuredCard, /src=\{projects\[0\]\.caseStudy\.previewImage\}/, 'Featured card must render the required authentic preview');
+  assert.doesNotMatch(featuredCard, /\{#if projects\[0\]\.caseStudy\.previewImage\}|\{:else/, 'Required preview data makes placeholder branches unnecessary');
+  assert.match(projectsSource, /previewImage: string;/, 'Every catalogue project must provide a preview image');
   assert.doesNotMatch(featuredCard, /PixelForge Studio|pixelforge-icon/, 'Featured card must not retain project-specific PixelForge copy or artwork');
 });
 

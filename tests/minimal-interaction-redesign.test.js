@@ -70,14 +70,20 @@ test('all six source experiments and their architecture disclosures remain in th
   assert.match(experiments, /Source experiment/);
 });
 
-test('all four dated updates and four complete FAQ answers remain available', () => {
+test('six dated updates show the current homepage release while preserving the earlier history', () => {
   assert.match(homepage, /class="updates-list"/);
+  assert.match(homepage, /WHAT'S NEW · 26 DEC 2026/);
   for (const heading of [
+    'Explore projects through authentic previews',
+    'A consistent identity from tab to footer',
     'Find ForgeKit in the project catalogue',
     'Salary Calculator destination corrected',
     'Preview captures fail independently',
     'Homepage health is reported separately'
   ]) assert.ok(homepage.includes(heading), 'Missing dated update: ' + heading);
+  assert.equal((homepage.match(/class="update-row"/g) ?? []).length, 6);
+  assert.equal((homepage.match(/datetime="2026-12-15"/g) ?? []).length, 4);
+  assert.equal((homepage.match(/datetime="2026-12-26"/g) ?? []).length, 2);
   assert.equal((homepage.match(/class="faq-item"/g) ?? []).length, 4);
   for (const question of [
     'Are the tools free to use?',
@@ -168,4 +174,18 @@ test('the redesign does not add a runtime or animation dependency', () => {
   const dependencies = { ...manifest.dependencies, ...manifest.devDependencies };
   assert.ok(!Object.keys(dependencies).some((name) => /gsap|framer-motion|motion\/|animejs/i.test(name)));
   assert.ok(homepage.includes('prefers-reduced-motion') || styles.includes('prefers-reduced-motion'));
+});
+
+
+test('featured ForgeKit always uses its required authentic screenshot, never fallback artwork', () => {
+  const featuredStart = homepage.indexOf('home-project-card--featured');
+  const featuredEnd = homepage.indexOf('home-project-card--standard', featuredStart);
+  const featured = homepage.slice(featuredStart, featuredEnd);
+  assert.ok(featured.includes('src={projects[0].caseStudy.previewImage}'));
+  assert.ok(featured.includes('class="project-preview-name">{projects[0].name}'));
+  assert.ok(featured.includes('class="project-preview-lifecycle"'));
+  assert.ok(!featured.includes('{:else'), 'No generic or decorative featured fallback remains');
+  assert.ok(projects.includes('previewImage: string;'), 'A genuine image is required by the catalogue type');
+  assert.ok(projects.includes("slug: 'forgekit'"));
+  assert.ok(projects.includes("previewImage: '/images/project-previews/forgekit.jpg'"));
 });

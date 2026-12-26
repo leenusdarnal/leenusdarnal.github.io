@@ -223,32 +223,13 @@
 
       <article data-project-card data-category={projects[0].categories.join(' ')} aria-labelledby="project-featured-title" aria-describedby="project-featured-description" class="home-project-card home-project-card--featured project-card group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--panel)] transition duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--accent)_55%,var(--line))]">
         <div class="grid lg:grid-cols-[1.12fr_0.88fr]">
-          <div aria-hidden="true" class="relative flex min-h-[220px] items-center justify-center overflow-hidden bg-[var(--panel-soft)] p-5 sm:min-h-[300px] lg:min-h-[370px]">
-            {#if projects[0].caseStudy.previewImage}
-              <ProjectPreviewImage slug={projects[0].slug} src={projects[0].caseStudy.previewImage} alt="" width={projects[0].caseStudy.previewWidth ?? 1440} height={projects[0].caseStudy.previewHeight ?? 900} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 48vw, 640px" className="absolute inset-0 size-full object-cover object-top" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/15"></div>
-              <div class="project-preview-meta">
-                <span class="project-preview-name">{projects[0].name}</span>
-                <span class="project-preview-lifecycle">{projects[0].lifecycle === 'guide' ? 'Guide preview' : projects[0].lifecycle === 'early-access' ? 'Early-access preview' : projects[0].lifecycle === 'research-preview' ? 'Research preview' : 'Live application preview'}</span>
-              </div>
-            {:else if projects[0].visual === 'meshspace'}
-              <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[280px]">
-                <svg viewBox="0 0 240 180" class="h-40 w-56 max-w-full text-[var(--accent)]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M120 12 198 56v68l-78 44-78-44V56L120 12Z" opacity=".9" />
-                  <path d="M120 12v156M42 56l156 68M198 56 42 124M42 56h156M42 124h156" opacity=".75" />
-                  <path d="m81 34 78 44v68M159 34 81 78v68M42 56l39 22 39-22 39 22 39-22M42 124l39-22 39 22 39-22 39 22" opacity=".45" />
-                  <path d="m120 12 39 22-39 22-39-22 39-22Z" opacity=".8" />
-                </svg>
-                <span class="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">Explore · Measure · Inspect</span>
-                <span class="mt-2 text-xs text-[var(--muted)]">A 3D workspace for the browser</span>
-              </div>
-              <p class="absolute bottom-4 right-5 rounded-full border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">Live 3D model viewer</p>
-            {:else}
-              <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[280px]">
-                <span class="text-4xl font-semibold tracking-[-0.07em]">{projects[0].name}<span class="text-[var(--accent)]">.</span></span>
-                <span class="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">{projects[0].type}</span>
-              </div>
-            {/if}
+          <div aria-hidden="true" class="relative flex min-h-[220px] items-center justify-center overflow-hidden bg-[var(--panel-soft)] sm:min-h-[300px] lg:min-h-[370px]">
+            <ProjectPreviewImage slug={projects[0].slug} src={projects[0].caseStudy.previewImage} alt="" width={projects[0].caseStudy.previewWidth ?? 1440} height={projects[0].caseStudy.previewHeight ?? 900} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 48vw, 640px" className="absolute inset-0 size-full object-cover object-top" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/15"></div>
+            <div class="project-preview-meta">
+              <span class="project-preview-name">{projects[0].name}</span>
+              <span class="project-preview-lifecycle">{projects[0].lifecycle === 'guide' ? 'Guide preview' : projects[0].lifecycle === 'early-access' ? 'Early-access preview' : projects[0].lifecycle === 'research-preview' ? 'Research preview' : 'Live application preview'}</span>
+            </div>
           </div>
 
           <div class="flex min-w-0 flex-col justify-center p-5 sm:p-8 lg:p-12">
@@ -332,12 +313,27 @@
     <section id="updates" aria-labelledby="updates-heading" class="scroll-mt-12 border-t border-[var(--line)] py-14 sm:py-16">
       <div class="mb-7 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">WHAT'S NEW · 15 DEC 2026</p>
+          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">WHAT'S NEW · 26 DEC 2026</p>
           <h2 id="updates-heading" class="mt-3 text-[clamp(1.8rem,6vw,2.8rem)] font-semibold tracking-[-0.06em]">Recent improvements<span class="text-[var(--accent)]">.</span></h2>
         </div>
         <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/commits/main" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Full change history ↗</a>
       </div>
       <div class="updates-list">
+        <article class="update-row">
+          <time datetime="2026-12-26" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">26 Dec 2026 · Project gallery</time>
+          <h3 class="mt-3 text-lg font-semibold tracking-tight">Explore projects through authentic previews</h3>
+          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">The gallery now uses the existing project screenshots and recognizable project marks, with clearer lifecycle labels. ForgeKit remains the featured guide, while live apps are clearly distinguished from guides and previews.</p>
+          <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/pull/213" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Gallery update ↗</a>
+        </article>
+        <article class="update-row">
+          <time datetime="2026-12-26" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">26 Dec 2026 · Brand and navigation</time>
+          <h3 class="mt-3 text-lg font-semibold tracking-tight">A consistent identity from tab to footer</h3>
+          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">The site’s L. mark now carries through its favicon, touch icon and social preview. The featured guide uses the same preview labels as the gallery, and the footer has a clear back-to-top link.</p>
+          <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+            <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/pull/208" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Brand assets ↗</a>
+            <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/pull/218" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Featured card and footer ↗</a>
+          </div>
+        </article>
         <article class="update-row">
           <time datetime="2026-12-15" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">15 Dec 2026 · Engineering guide</time>
           <h3 class="mt-3 text-lg font-semibold tracking-tight">Find ForgeKit in the project catalogue</h3>
