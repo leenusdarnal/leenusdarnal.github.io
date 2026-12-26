@@ -6,7 +6,7 @@ import {
   RUNTIME_AUDIT_TARGETS,
   buildRuntimeAuditReport,
   lookupRepositoryHead,
-  sanitizeRequestUrl,
+  sanitizeRequestUrl,\n  sanitizeDiagnosticText,
   summarizeStorageSnapshot
 } from '../scripts/privacy-runtime-audit-core.mjs';
 
@@ -134,6 +134,12 @@ test('request URL summaries redact secret-like and opaque path segments but pres
     sanitizeRequestUrl(`https://api.example.test/xoxb-${'C'.repeat(24)}/files`).pathname,
     '/[redacted]/files'
   );
+});
+
+test('browser diagnostic summaries redact URL query values, secrets and JWTs', () => {
+  const summary = sanitizeDiagnosticText('Failed https://example.test/api?token=secret123&key=private with ghp_' + 'A'.repeat(36) + ' and eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyIn0.signatureValue');
+  assert.equal(summary, 'Failed https://example.test/api with [secret-redacted] and [jwt-redacted]');
+  assert.ok(sanitizeDiagnosticText('x'.repeat(700)).length <= 500);
 });
 
 test('storage inventory is deterministic and records names only', () => {
