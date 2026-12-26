@@ -416,7 +416,6 @@ async function inspectTarget(browser, target) {
   let pageErrorCount = 0;
   let consoleErrorCount = 0;
   const consoleErrors = [];
-  const consoleErrors = [];
   const pageErrors = [];
   let navigationStatus = null;
   let navigationError = null;
