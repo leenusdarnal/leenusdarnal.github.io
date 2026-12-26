@@ -279,3 +279,14 @@ The same review reconfirmed that the 2018 Gazette No. 333 rules are deemed effec
 The clean-profile runtime workflow now observes all eight featured applications at first load, including request/response metadata, page and console errors, and names-only browser-storage inventories. It additionally follows seven observed public GuitarLab routes and the three publicly linked PDF Utils secondary routes under `/pdf-utils/`. Source commit lookup accepts GitHub's 40-character SHA-1 and 64-character SHA-256 object identifiers. Detailed synthetic interactions remain scoped to PixelForge Studio, PixelCutout and the Salary Calculator. This is a homepage-owned evidence expansion; linked repositories remain read-only.
 
 The post-merge artifact must be reviewed before recording outcomes. The wider route inventory does not close PDF file-fidelity/upload-flow testing, Gazette Desk archive and provenance validation, GuitarLab curriculum review, MeshSpace model import/export validation, or exact deployed-revision attestation.
+
+
+## Corrected linked-app audit evidence — 26 December 2026
+
+- [x] Expanded clean-profile audit [#51976188573](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51976188573) passed on 72439811094e3be7963d6b4ae9ad82262fc334c1; artifact ID 17923365640.
+- [x] All eight app home pages returned HTTP 200 with zero page errors; 7/7 GuitarLab routes and 3/3 PDF Utils routes returned HTTP 200 after the /pdf-utils/ base-path correction.
+- [x] All captured request bodies were absent; only PixelCutout AI's 12 approved model/runtime asset requests used third-party hosts. Synthetic PixelForge recovery/export, PixelCutout manual/AI, and Salary Calculator arithmetic/reset scenarios passed.
+- [x] ForgeKit's 64-character SHA-256 repository commit identifier is now recorded by the source lookup.
+- [x] Exact-commit homepage verification, GitHub Pages deployment, source scan, responsive QA, Lighthouse, preview refresh and site monitor all passed (run IDs are recorded in the implementation handoff/privacy review).
+
+**Still open and not implicitly closed by this audit:** Gazette Desk had one console error counter with no retained message; MeshSpace model import/export; PDF Utils real-file fidelity and operation-specific network review; Gazette Desk completeness/provenance/backup/security; GuitarLab qualified curriculum review; Salary Calculator independent formula/rule applicability review. Exact deployed-revision attestation remains unavailable. Physical-device and manual screen-reader checks remain deferred / Not tested.
