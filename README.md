@@ -19,6 +19,10 @@ A personal homepage and maker's notebook built with SvelteKit, Svelte 5 and Tail
 - SvelteKit static adapter
 - Node's built-in test runner for generated-site smoke tests
 
+## Agent guidance
+
+Repository-specific contribution and automation constraints are documented in [AGENTS.md](./AGENTS.md). These instructions apply only to this homepage repository; linked project repositories remain read-only.
+
 ## Development
 
 ```sh
