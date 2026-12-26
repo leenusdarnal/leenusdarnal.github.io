@@ -511,7 +511,7 @@
 
   <footer class="site-footer flex flex-col justify-between gap-3 py-7 text-xs text-[var(--muted)] sm:flex-row sm:items-center sm:gap-4">
     <span>© {new Date().getFullYear()} {personalSpaceConfig.identity.name}</span>
-    <span class="flex items-center gap-2">{personalSpaceConfig.site.builtWith} <span class="text-[var(--accent)]">✳</span></span>
+    <span class="flex items-center gap-2">{personalSpaceConfig.site.builtWith}</span>
     <div class="flex flex-wrap items-center gap-4">
       <a href={personalSpaceConfig.site.repositoryUrl} target="_blank" rel="noopener noreferrer" class="footer-link">View source ↗</a>
       <a href="#top" class="footer-back-to-top" aria-label="Back to top of page">Back to top <span aria-hidden="true">↑</span></a>
