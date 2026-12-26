@@ -2441,10 +2441,15 @@ footer { margin-top: 2.5rem; padding-block: 1.5rem; }
 }
 .project-preview-name {
   min-width: 0;
+  max-width: 66%;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 999px;
+  padding: .35rem .65rem;
+  background: #041309;
+  color: #f4fbf6;
   font-size: .9rem;
   font-weight: 650;
   letter-spacing: -.025em;
-  text-shadow: 0 1px 8px rgb(0 0 0 / 40%);
 }
 .project-preview-mark { width: 1.35rem; height: 1.35rem; flex: 0 0 auto; border-radius: .35rem; }
 .project-preview-lifecycle {
