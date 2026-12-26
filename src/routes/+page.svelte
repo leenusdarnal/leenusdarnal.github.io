@@ -285,7 +285,7 @@
                 <div class="project-preview-meta">
                   <div class="project-preview-identity">
                     <span class="project-preview-name">{project.name}</span>
-                    {#if project.visual === 'pixelforge'}
+                    {#if project.visual === 'pixel'}
                       <img src="/images/project-icons/pixelforge-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async" class="project-preview-mark" />
                     {:else if project.visual === 'cutout'}
                       <img src="/images/project-icons/pixelcutout-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async" class="project-preview-mark" />
