@@ -19,7 +19,8 @@ test('the section menu targets all major sections and keeps Experiments on a sta
   for (const href of ['#work', '#updates', '#experiments', '#space', '#faq', '#about', '#contact']) {
     assert.ok(config.includes(href), 'Missing section navigation target: ' + href);
   }
-  assert.ok(experiments.includes('<section id="experiments"'));
+  assert.ok(homepage.includes('<section id="experiments"'), 'Homepage keeps a visible Experiments anchor');
+  assert.ok(experiments.includes('<section id="source-experiments"'), 'Experiment content retains its own section landmark');
   assert.match(styles, /@media \(min-width: 1200px\)/);
 });
 
