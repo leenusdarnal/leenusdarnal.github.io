@@ -875,3 +875,26 @@ No GuitarLab file was changed. Do not independently certify music correctness fr
 ### Remaining gates
 
 PDF Utils representative real-file fidelity, broader tool/operation network review and manual desktop-reader interoperability; Gazette Desk archive completeness/provenance/backup/security and app-owner CSP remediation; MeshSpace multi-format real-file import/fidelity and any future 3D model-file export (not implemented/verified); GuitarLab app-owner correction of the stale v1.0.13 overview and qualified musical/pedagogical review; PixelCutout representative image-quality review; Salary Calculator independent formula/effective-date/applicability review; and exact deployed-app revision attestation. Physical Android/iOS and manual screen-reader testing remain deferred and **Not tested**. Homepage automation is bounded and is not a product-wide privacy certification.
+
+
+## Continuation update — 26 December 2026 (Salary Calculator scope and new DOP source)
+
+**Linked repository reviewed read-only:** `leenusdarnal/sikkim-govt-salary-calculator-`, observed source HEAD `2bd719b711678d8a0f00ab51816888c74077bcb9`. No linked application files were edited.
+
+### Arithmetic and pay-matrix boundary
+
+- `src/lib/salary-calculation.js` currently implements transparent arithmetic only: it normalizes non-finite/negative inputs to zero; `gross = basicPay + allowances`; deductions are capped at gross; `net = gross - deductions`. Its tests cover entered values, deductions above gross, invalid inputs and defaults. It does not determine pay level, allowances, deduction rates, eligibility, effective dates or official payroll amounts.
+- `src/lib/pay-matrix.js` supplies a Gazette Part A pay-matrix lookup, not an employee applicability engine. The README/source audit reports 794 populated cells represented in tests (549 State Bank Annexure-I cross-check values and 245 manually transcribed Gazette-only cells). A second independent review of the Gazette transcription and employee-category applicability remain pending.
+- README explicitly says this is an early, non-official manual arithmetic estimate and that no current DA/HRA/GIS/NPS/professional-tax or other allowance/deduction rate is asserted. This disclaimer must remain until applicable official sources and reviewer evidence are complete.
+
+### New primary source missing from linked app's rule register
+
+The official Department of Personnel Notification **M(164)/42/GEN/DOP**, dated **12 August 2026**, is published in the [DOP notification archive](https://www.dop.sikkim.gov.in/visitor/notifications) and its [official two-page PDF](https://www.dop.sikkim.gov.in/notificationdoc/M%28164%29.pdf). The document expressly supersedes Notification M(164)/09/GEN/DOP dated 11 April 2018 and prescribes consolidated monthly pay for persons appointed to State Government posts in temporary capacity (Adhoc/Contract/Consolidated basic, etc.); it covers Group C/D equivalent-grade categories, separately enumerated specific posts and daily-wage treatment for drivers at the Labour Department-notified rate.
+
+The current calculator README, `docs/PAY_RULES_REGISTER.md` and `docs/PRODUCT_PLAN.md` inspected at the same source HEAD do not mention the 12 August 2026 instrument. This is an app-owner source-register gap, not evidence that the calculator currently implements any of those temporary-capacity rates. The notification governs a distinct appointment category and must not be conflated with regular Part A pay-matrix cells or automatic individual eligibility.
+
+**Recommended owner action:** add the notification and its supersession relationship to the pay-rules register; decide explicitly whether temporary-capacity appointments are in product scope; document the employee/post applicability and effective date; obtain an independent second-source/reviewer check; and add appropriately bounded tests before any rate or flow is implemented. Do not infer eligibility from a job title alone, do not insert these consolidated rates into the regular pay-matrix lookup, and do not present the manual arithmetic helper as an official payroll engine.
+
+### Remaining Salary Calculator gates
+
+Independent review of the 794-cell Gazette matrix transcription; employee category/cadre/post applicability; the new M(164)/42 source-register gap; verification of the referenced 2020/2019 regularisation instruments; annual-increment qualifying-service/EOL edge cases; any current DA/HRA/GIS/NPS/professional-tax or other applicable rates; formula/rounding/effective-date tests for rules actually in scope; and exact deployed-revision attestation. No official allowance/deduction rates are asserted by the homepage or added to its implementation.
