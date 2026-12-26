@@ -414,6 +414,19 @@ Initial audit reconciled the November UX findings against current source and pro
 
 
 
+
+## Current production checkpoint — 26 December 2026 (supersedes older SHA references above)
+
+**Current main / GitHub Pages production commit:** `c48534333951c8d605391bbc4150d99c777972fd`. The prior application-code release `69adec1a338a3409396f0d782a245665e52b45ca` includes PR #240, which validates the stored theme value against exactly `light` or `dark` before applying it and falls back to the system preference for invalid values. The regression test and release verification passed.
+
+- [x] PR #240 merged; theme-storage validation is in production.
+- [x] Verification [#51970172157](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51970172157) and initial GitHub Pages deployment [#51970172106](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51970172106) passed for `69adec1`.
+- [x] Responsive browser QA [#51970262779](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51970262779), Lighthouse [#51970262645](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51970262645), live-site monitor [#51970262646](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51970262646), and live project preview capture/optimization [#51970262621](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51970262621) all passed.
+- [x] Preview capture refreshed the authentic Meshspace screenshot and its six responsive AVIF/WebP derivatives in automated commit `c48534333951c8d605391bbc4150d99c777972fd`; no application source or linked repository was changed.
+- [x] Follow-up GitHub Pages build/deploy [#51970613900](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51970613900) passed for the current main commit.
+
+There were no open PRs at this checkpoint. The next work remains product/evidence focused: Salary Calculator independent formula/effective-date review; PixelCutout representative image-quality review; PDF Utils file-fidelity/network review; Gazette Desk archive/security review; broader linked-app runtime route/storage/retention/deployment-attestation work. Physical Android/iOS and manual screen-reader checks remain deferred and **Not tested**. Never infer those outcomes from browser automation.
+
 ## Resume checkpoint — 15 December 2026 (Phase 6)
 
 **Repository:** `leenusdarnal/leenusdarnal.github.io`  
