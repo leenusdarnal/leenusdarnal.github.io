@@ -1270,7 +1270,7 @@ test('project catalogue records lifecycle, dated verification and latest source 
 });
 
 test('project case-study update links meet WCAG 2.2 minimum target size', () => {
-  assert.match(projectDetailSource, /class="inline-flex min-h-6 shrink-0 items-center font-medium text-\\[var\\(--accent\\)\\] underline underline-offset-4"/);
+  assert.ok(projectDetailSource.includes('class="inline-flex min-h-6 shrink-0 items-center font-medium text-[var(--accent)] underline underline-offset-4"'));
 });
 
 test('project detail pages expose lifecycle, verification scope and latest source update', () => {
