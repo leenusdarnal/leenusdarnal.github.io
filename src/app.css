@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 @font-face {
   font-family: "Inter"; font-style: normal; font-weight: 400; font-display: optional;
   src: url("@fontsource/inter/files/inter-latin-400-normal.woff2") format("woff2");
@@ -22,8 +24,6 @@
   font-family: "Fira Code"; font-style: normal; font-weight: 500; font-display: optional;
   src: url("@fontsource/fira-code/files/fira-code-latin-500-normal.woff2") format("woff2");
 }
-
-@import "tailwindcss";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
