@@ -290,3 +290,18 @@ The post-merge artifact must be reviewed before recording outcomes. The wider ro
 - [x] Exact-commit homepage verification, GitHub Pages deployment, source scan, responsive QA, Lighthouse, preview refresh and site monitor all passed (run IDs are recorded in the implementation handoff/privacy review).
 
 **Still open and not implicitly closed by this audit:** Gazette Desk had one console error counter with no retained message; MeshSpace model import/export; PDF Utils real-file fidelity and operation-specific network review; Gazette Desk completeness/provenance/backup/security; GuitarLab qualified curriculum review; Salary Calculator independent formula/rule applicability review. Exact deployed-revision attestation remains unavailable. Physical-device and manual screen-reader checks remain deferred / Not tested.
+
+
+## Eight-app runtime audit results — 26 December 2026
+
+- [x] Repair the runtime audit diagnostic runner and add `node --check` validation for both audit scripts to PR CI (PRs #247 and #248).
+- [x] Pass the corrected eight-app clean-profile runtime audit [#51981420114](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51981420114), artifact ID 17924328513, on homepage main SHA `6e591e2dc0654679730f31f3a22cce4fac5d6049`.
+- [x] Observe all eight app home pages at HTTP 200 with zero uncaught page errors; all seven sampled GuitarLab routes and all three sampled PDF Utils routes returned HTTP 200.
+- [x] Pass PixelForge autosave/restore, explicit recovery deletion, and PNG/editable-project export with synthetic content.
+- [x] Pass PixelCutout manual colour-removal and AI inference with synthetic content; all 12 third-party requests were expected model/runtime assets from Hugging Face/CDN and jsDelivr, with no unexpected third-party origin or request body observed.
+- [x] Pass Salary Calculator synthetic arithmetic and clear/reset workflow.
+- [x] Capture sanitized console and uncaught page errors; include syntax validation in routine PR checks.
+
+**New app-owner finding — Gazette Desk:** the live root page produces one CSP console error: an inline script is blocked by the current `script-src` allowlist (root document, line 6). No uncaught page error occurred and the page returned HTTP 200. This is not fixable within the homepage repository without changing the external app; keep its repository read-only. The Gazette Desk owner should remove/externalize the inline script or explicitly authorize its exact stable hash/nonce. Do not broadly enable `'unsafe-inline'`. Re-run the audit after remediation.
+
+**Still open:** Gazette Desk archive/provenance/backup/security review and CSP remediation; PDF Utils real-file fidelity and operation-specific network review; MeshSpace import/export; GuitarLab curriculum review; PixelCutout representative image-quality review; Salary Calculator independent formula/rule applicability review; exact deployed-revision attestation. Storage inventories are names-only and the run is bounded, not a privacy certification. Physical Android/iOS and manual screen-reader testing remain deferred and **Not tested**.
