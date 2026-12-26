@@ -8,6 +8,7 @@ import {
   buildRuntimeAuditReport,
   lookupRepositoryHead,
   createSyntheticTextPdfFixture,
+  createSyntheticTriangleGlbFixture,
   sanitizeRequestUrl,
   sanitizeDiagnosticText,
   summarizeStorageSnapshot
@@ -45,6 +46,27 @@ test('runtime audit covers all eight featured linked applications', () => {
     '/pdf-utils/protect-pdf',
     '/pdf-utils/unlock-pdf'
   ]);
+});
+
+test('synthetic GLB runtime fixture has a valid v2 header, JSON and binary triangle chunks', () => {
+  const fixture = createSyntheticTriangleGlbFixture();
+  assert.ok(Buffer.isBuffer(fixture));
+  assert.equal(fixture.readUInt32LE(0), 0x46546c67);
+  assert.equal(fixture.readUInt32LE(4), 2);
+  assert.equal(fixture.readUInt32LE(8), fixture.byteLength);
+
+  const jsonLength = fixture.readUInt32LE(12);
+  assert.equal(fixture.readUInt32LE(16), 0x4e4f534a);
+  const document = JSON.parse(fixture.subarray(20, 20 + jsonLength).toString('utf8').trim());
+  assert.equal(document.asset.version, '2.0');
+  assert.equal(document.asset.generator, 'Homepage clean-profile runtime audit');
+  assert.equal(document.meshes[0].primitives[0].attributes.POSITION, 1);
+
+  const binaryHeader = 20 + jsonLength;
+  const binaryLength = fixture.readUInt32LE(binaryHeader);
+  assert.equal(fixture.readUInt32LE(binaryHeader + 4), 0x004e4942);
+  assert.equal(binaryLength, 44);
+  assert.equal(binaryHeader + 8 + binaryLength, fixture.byteLength);
 });
 
 test('synthetic PDF runtime fixture has a valid header, content marker and correct cross-reference offsets', () => {
@@ -209,7 +231,7 @@ test('runtime audit report documents its bounded initial-load scope', () => {
 
   assert.equal(report.generatedAt, '2026-12-15T00:00:00.000Z');
   assert.ok(report.scope.some((item) => item.includes('initial page-load requests and storage inventories for all eight featured applications')));
-  assert.ok(report.scope.some((item) => item.includes('PDF Utils text-extraction/download workflow')));
+  assert.ok(report.scope.some((item) => item.includes('MeshSpace private GLB import, local-library reopen and removal')));
   assert.ok(report.scope.some((item) => item.includes('Request bodies, cookie values')));
   assert.deepEqual(report.results[0].storage.localStorageKeys, ['draft']);
   const revisionReport = buildRuntimeAuditReport([{
@@ -299,6 +321,17 @@ test('PixelForge runtime audit verifies explicit recovery deletion and its data 
   assert.ok(pixelForgeFlow.indexOf('runPixelForgeRecoveryScenario(page)') < pixelForgeFlow.indexOf('runPixelForgeRecoveryClearScenario(page)'));
   assert.ok(pixelForgeFlow.indexOf('runPixelForgeRecoveryClearScenario(page)') < pixelForgeFlow.indexOf('runPixelForgeExportScenario(page)'));
   assert.match(script, /PixelForge explicit recovery deletion preserves the open canvas and offline cache/);
+});
+
+test('MeshSpace runtime scenario exercises a synthetic private GLB library round-trip', async () => {
+  const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
+  assert.match(script, /runMeshSpacePersonalModelScenario/);
+  assert.match(script, /homepage-runtime-audit-triangle\\.glb/);
+  assert.match(script, /Saved to this device\\. Your model is not uploaded\\./);
+  assert.match(script, /Opened from your device-local library\\./);
+  assert.match(script, /Removed from this device\\./);
+  assert.match(script, /mutatingRequestCount/);
+  assert.match(script, /MeshSpace generated private GLB import, local-library reopen and removal/);
 });
 
 test('PDF Utils runtime scenario exercises one synthetic local text-extraction workflow', async () => {
