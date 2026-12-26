@@ -750,3 +750,10 @@ A further official Department of Personnel order was found during the read-only 
 **Action boundary:** the linked Salary Calculator repository was inspected read-only; no file, branch, issue or PR was changed there. The homepage must not encode these rates or imply that the calculator currently applies them. The calculator owner should review the superseding order, determine whether temporary-capacity scenarios are in scope, and add its source/effective-date/applicability record and tests in that project's own repository. Homepage accuracy remains unverified until that product-side review and independent check are complete.
 
 The same review reconfirmed that the 2018 Gazette No. 333 rules are deemed effective from 1 January 2016 and contain employee-category exclusions; the 27 October 2025 EOL/increment clarification states that qualifying service and continuous six-month EOL affect the common 1 January/1 July increment date. These official sources are useful rule context, not sufficient to certify individual employee eligibility or a complete salary calculation.
+
+
+## Expanded linked-app route audit — 26 December 2026
+
+The homepage-owned clean-profile runtime audit now inventories initial-load requests, response metadata, page/console errors and storage names for all eight featured applications. It also navigates the seven public GuitarLab routes observed in the live navigation and the three public PDF Utils routes linked from its tool catalogue. The existing deep synthetic flows remain limited to PixelForge, PixelCutout and Salary Calculator.
+
+This is wider metadata-only route coverage, not a product certification. New route observations must be checked in the post-merge artifact. PDF file fidelity and network behaviour during actual file operations, Gazette Desk archive/provenance/security, MeshSpace model import/export, GuitarLab curriculum correctness and deployment-to-source attestation remain open pending separate review. All linked app repositories and deployments remain read-only.

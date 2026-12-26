@@ -10,17 +10,33 @@ import {
   summarizeStorageSnapshot
 } from '../scripts/privacy-runtime-audit-core.mjs';
 
-test('runtime audit covers the three privacy-sensitive linked applications', () => {
+test('runtime audit covers all eight featured linked applications', () => {
   assert.deepEqual(RUNTIME_AUDIT_TARGETS.map((target) => target.name), [
     'PixelForge Studio',
+    'MeshSpace',
+    'Sikkim Government Salary Calculator',
     'PixelCutout',
-    'Sikkim Government Salary Calculator'
+    'GuitarLab',
+    'ForgeKit',
+    'PDF Utils',
+    'Gazette Desk'
   ]);
   assert.deepEqual(RUNTIME_AUDIT_TARGETS.map((target) => target.repository), [
     'leenusdarnal/pixelforge-studio',
+    'leenusdarnal/MeshSpace',
+    'leenusdarnal/sikkim-govt-salary-calculator-',
     'leenusdarnal/pixelcutout',
-    'leenusdarnal/sikkim-govt-salary-calculator-'
+    'leenusdarnal/guitarlab',
+    'leenusdarnal/ForgeKit',
+    'leenusdarnal/pdf-utils',
+    'leenusdarnal/sikkim-gazette-research-desk'
   ]);
+  const guitarLab = RUNTIME_AUDIT_TARGETS.find((target) => target.name === 'GuitarLab');
+  const pdfUtils = RUNTIME_AUDIT_TARGETS.find((target) => target.name === 'PDF Utils');
+  assert.deepEqual(guitarLab.additionalRoutes, [
+    '/learn', '/practice', '/tools', '/skills', '/repertoire', '/onboarding', '/settings/data'
+  ]);
+  assert.deepEqual(pdfUtils.additionalRoutes, ['/advanced', '/protect-pdf', '/unlock-pdf']);
 });
 
 test('source HEAD lookup records the latest public default-branch SHA without retaining response data', async () => {
@@ -128,7 +144,8 @@ test('runtime audit report documents its bounded initial-load scope', () => {
   }], '2026-12-15T00:00:00.000Z');
 
   assert.equal(report.generatedAt, '2026-12-15T00:00:00.000Z');
-  assert.ok(report.scope.some((item) => item.includes('initial page-load requests for all applications')));
+  assert.ok(report.scope.some((item) => item.includes('initial page-load requests and storage inventories for all eight featured applications')));
+  assert.ok(report.scope.some((item) => item.includes('Deep synthetic interactions remain scoped to PixelForge')));
   assert.ok(report.scope.some((item) => item.includes('Request bodies, cookie values')));
   assert.deepEqual(report.results[0].storage.localStorageKeys, ['draft']);
   const revisionReport = buildRuntimeAuditReport([{
@@ -258,4 +275,13 @@ test('PixelCutout runtime scenario verifies AI model download, inference and app
   assert.match(script, /cdn\.jsdelivr\.net/);
   assert.match(script, /onnxruntime-web/);
   assert.match(script, /lazyModelLoadVerified/);
+});
+
+test('secondary public routes are observed as metadata-only navigations', async () => {
+  const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
+  assert.match(script, /for \(const routePath of target\.additionalRoutes \?\? \[\]\)/);
+  assert.match(script, /routeObservations\.push\(/);
+  assert.match(script, /requestsWithBodies: routeRequests\.filter\(\(request\) => request\.hasBody\)\.length/);
+  assert.match(script, /routeObservations,/);
+  assert.match(script, /timeout: 30_000/);
 });

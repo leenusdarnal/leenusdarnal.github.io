@@ -570,6 +570,33 @@ async function inspectTarget(browser, target) {
     interactionScenarios.push(scenario);
   }
 
+  const routeObservations = [];
+  for (const routePath of target.additionalRoutes ?? []) {
+    const routeUrl = new URL(routePath, target.url).toString();
+    const requestStart = requests.length;
+    let routeStatus = null;
+    let routeError = null;
+    try {
+      const response = await page.goto(routeUrl, {
+        waitUntil: 'domcontentloaded',
+        timeout: 30_000
+      });
+      routeStatus = response?.status() ?? null;
+    } catch (error) {
+      routeError = error?.name ?? 'NavigationError';
+    }
+    await page.waitForTimeout(1_000).catch(() => {});
+    const routeRequests = requests.slice(requestStart);
+    routeObservations.push({
+      path: sanitizeRequestUrl(routeUrl).pathname,
+      status: routeStatus,
+      navigationError: routeError,
+      requestCount: routeRequests.length,
+      thirdPartyRequestCount: routeRequests.filter((request) => request.origin !== target.expectedOrigin).length,
+      requestsWithBodies: routeRequests.filter((request) => request.hasBody).length
+    });
+  }
+
   let storage = {};
   try {
     storage = await page.evaluate(async () => {
@@ -625,6 +652,7 @@ async function inspectTarget(browser, target) {
     initialLoadRequestCount,
     requestCount: requests.length,
     interactionScenarios,
+    routeObservations,
     thirdPartyRequestCount: requests.filter((request) => request.origin !== target.expectedOrigin).length,
     requests,
     responses,
