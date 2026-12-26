@@ -4,7 +4,7 @@ import test from 'node:test';
 
 const [
   appHtml, favicon, socialSvg, applePng, socialPng,
-  config, styles, page, projects
+  config, styles, page, projects, legacyFavicon, legacySocialSvg, layout
 ] = await Promise.all([
   readFile(new URL('../src/app.html', import.meta.url), 'utf8'),
   readFile(new URL('../static/favicon.svg', import.meta.url), 'utf8'),
@@ -14,7 +14,10 @@ const [
   readFile(new URL('../src/lib/personal-space.config.ts', import.meta.url), 'utf8'),
   readFile(new URL('../src/app.css', import.meta.url), 'utf8'),
   readFile(new URL('../src/routes/+page.svelte', import.meta.url), 'utf8'),
-  readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8')
+  readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8'),
+  readFile(new URL('../site/favicon.svg', import.meta.url), 'utf8'),
+  readFile(new URL('../site/og-image.svg', import.meta.url), 'utf8'),
+  readFile(new URL('../src/routes/+layout.svelte', import.meta.url), 'utf8')
 ]);
 
 function assertPngDimensions(buffer, width, height, label) {
@@ -63,4 +66,22 @@ test('all project cards prioritize the authentic previews already stored in the 
   }
   assert.ok(page.includes('Early-access preview'));
   assert.ok(page.includes('Research preview'));
+});
+
+
+test('legacy icon and social-preview copies match the active published assets', () => {
+  assert.equal(legacyFavicon, favicon);
+  assert.equal(legacySocialSvg, socialSvg);
+});
+
+test('critical local fonts are preloaded by the shared layout', () => {
+  for (const filename of [
+    'inter-latin-400-normal.woff2',
+    'inter-latin-600-normal.woff2',
+    'inter-latin-700-normal.woff2',
+    'fira-code-latin-400-normal.woff2'
+  ]) {
+    assert.ok(layout.includes(filename), 'Missing critical font preload: ' + filename);
+  }
+  assert.equal((layout.match(/rel="preload"/g) ?? []).length, 4);
 });
