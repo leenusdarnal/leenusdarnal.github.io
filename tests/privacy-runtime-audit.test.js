@@ -143,6 +143,19 @@ test('browser diagnostic summaries redact URL query values, secrets and JWTs', (
   assert.ok(sanitizeDiagnosticText('x'.repeat(700)).length <= 500);
 });
 
+test('runtime audit retains capped sanitized console and page-error diagnostics', async () => {
+  const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
+  const core = await readFile(new URL('../scripts/privacy-runtime-audit-core.mjs', import.meta.url), 'utf8');
+  assert.match(script, /page\.on\('console'/);
+  assert.match(script, /message\.text\(\)/);
+  assert.match(script, /message\.location\(\)/);
+  assert.match(script, /sanitizeDiagnosticText/);
+  assert.match(script, /consoleErrors\.length < 10/);
+  assert.match(script, /pageErrors\.length < 10/);
+  assert.match(core, /consoleErrors: \(result\.consoleErrors \?\? \[\]\)\.slice\(0, 10\)/);
+  assert.match(core, /pageErrors: \(result\.pageErrors \?\? \[\]\)\.slice\(0, 10\)/);
+});
+
 test('storage inventory is deterministic and records names only', () => {
   assert.deepEqual(summarizeStorageSnapshot({
     localStorageKeys: ['z', 'a', 'a'],
