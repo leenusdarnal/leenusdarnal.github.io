@@ -36,17 +36,15 @@ test('mobile navigation uses readable 13px labels and maintains 44px navigation 
 });
 
 test('desktop navigation keeps primary destinations visible and groups secondary links under More', () => {
-  const navigation = homepage.match(/<nav aria-label="Main navigation"[\\s\\S]*?<\\/nav>/)?.[0] ?? '';
-  assert.match(navigation, /desktop-more-navigation/);
-  assert.match(navigation, /More <svg/);
-  for (const primary of ['Projects', 'About', 'Contact']) {
-    assert.ok(navigation.includes(`['Projects', 'About', 'Contact'].includes(item.label)`), 'Primary destinations are selected from the config');
-  }
-  assert.match(navigation, /navigation\.filter\(\(item\) => !\['Projects', 'About', 'Contact'\]\.includes\(item\.label\)\)/);
-  assert.match(navigation, /desktop-more-panel/);
-  assert.match(navigation, /GitHub<span aria-hidden="true">↗<\\/span>/);
-  assert.match(navigation, /mobile-navigation-panel/);
-  assert.match(navigation, /onkeydown=\{handleMobileNavigationKeydown\}/);
+  const navigation = homepage.slice(homepage.indexOf('<nav aria-label="Main navigation"'), homepage.indexOf('</nav>') + 6);
+  assert.ok(navigation.includes('desktop-more-navigation'));
+  assert.ok(navigation.includes('More <svg'));
+  assert.ok(navigation.includes("['Projects', 'About', 'Contact'].includes(item.label)"));
+  assert.ok(navigation.includes("!['Projects', 'About', 'Contact'].includes(item.label)"));
+  assert.ok(navigation.includes('desktop-more-panel'));
+  assert.ok(navigation.includes('GitHub<span aria-hidden="true">↗</span>'));
+  assert.ok(navigation.includes('mobile-navigation-panel'));
+  assert.ok(navigation.includes('onkeydown={handleMobileNavigationKeydown}'));
 });
 
 test('hero stays focused on identity and one primary route into the projects', () => {
