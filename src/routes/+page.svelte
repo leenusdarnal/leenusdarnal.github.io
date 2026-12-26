@@ -335,6 +335,15 @@
           </div>
         </article>
         <article class="update-row">
+          <time datetime="2026-12-26" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">26 Dec 2026 · Readability</time>
+          <h3 class="mt-3 text-lg font-semibold tracking-tight">Typography and project status are easier to read</h3>
+          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">Critical local fonts are preloaded, and project status labels use solid high-contrast surfaces so their text stays legible over every screenshot.</p>
+          <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+            <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/pull/214" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Typography ↗</a>
+            <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/pull/215" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Contrast ↗</a>
+          </div>
+        </article>
+        <article class="update-row">
           <time datetime="2026-12-15" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">15 Dec 2026 · Engineering guide</time>
           <h3 class="mt-3 text-lg font-semibold tracking-tight">Find ForgeKit in the project catalogue</h3>
           <p class="mt-2 text-sm leading-7 text-[var(--muted)]">ForgeKit is presented as a guide-first engineering methodology, with a clear “Read Guide” action rather than being labelled as a hosted application.</p>
