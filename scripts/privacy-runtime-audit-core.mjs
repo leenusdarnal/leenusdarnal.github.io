@@ -191,7 +191,7 @@ export function buildRuntimeAuditReport(results, generatedAt = new Date().toISOS
     results: results.map((result) => ({
       ...result,
       storage: summarizeStorageSnapshot(result.storage),
-      consoleErrors: (result.consoleErrors ?? []).slice(0, 10),\n      pageErrors: (result.pageErrors ?? []).slice(0, 10),\n      consoleErrors: (result.consoleErrors ?? []).slice(0, 10),
+      consoleErrors: (result.consoleErrors ?? []).slice(0, 10),
       pageErrors: (result.pageErrors ?? []).slice(0, 10),
       requests: result.requests.slice(0, 300),
       responses: result.responses.slice(0, 300),
