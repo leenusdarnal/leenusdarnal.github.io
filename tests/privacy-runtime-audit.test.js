@@ -326,14 +326,14 @@ test('PixelForge runtime audit verifies explicit recovery deletion and its data 
 test('MeshSpace runtime scenario exercises a synthetic private GLB round-trip, offline reopen and viewport PNG export', async () => {
   const script = await readFile(new URL('../scripts/audit-linked-app-runtime.mjs', import.meta.url), 'utf8');
   assert.match(script, /runMeshSpacePersonalModelScenario/);
-  assert.match(script, /homepage-runtime-audit-triangle\\.glb/);
-  assert.match(script, /Saved to this device\\. Your model is not uploaded\\./);
-  assert.match(script, /Opened from your device-local library\\./);
-  assert.match(script, /setOffline\\(true\\)/);
+  assert.match(script, /homepage-runtime-audit-triangle\.glb/);
+  assert.match(script, /Saved to this device\. Your model is not uploaded\./);
+  assert.match(script, /Opened from your device-local library\./);
+  assert.match(script, /setOffline\(true\)/);
   assert.match(script, /Export image/);
   assert.match(script, /downloadedPngBytes/);
   assert.match(script, /pngSignature/);
-  assert.match(script, /Removed from this device\\./);
+  assert.match(script, /Removed from this device\./);
   assert.match(script, /mutatingRequestCount/);
   assert.match(script, /MeshSpace generated private GLB import, online/offline library reopen, viewport PNG export and removal/);
 });
