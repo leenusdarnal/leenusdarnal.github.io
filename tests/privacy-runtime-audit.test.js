@@ -6,7 +6,8 @@ import {
   RUNTIME_AUDIT_TARGETS,
   buildRuntimeAuditReport,
   lookupRepositoryHead,
-  sanitizeRequestUrl,\n  sanitizeDiagnosticText,
+  sanitizeRequestUrl,
+  sanitizeDiagnosticText,
   summarizeStorageSnapshot
 } from '../scripts/privacy-runtime-audit-core.mjs';
 
