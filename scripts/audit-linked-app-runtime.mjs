@@ -390,6 +390,29 @@ async function runMeshSpacePersonalModelScenario(page) {
     await page.getByText('Opened from your device-local library.', { exact: true })
       .waitFor({ state: 'visible', timeout: 15_000 });
 
+    stage = 'reopen-from-library-while-offline';
+    await page.context().setOffline(true);
+    await savedModel.click();
+    await page.getByText('Opened from your device-local library.', { exact: true })
+      .waitFor({ state: 'visible', timeout: 15_000 });
+    await page.context().setOffline(false);
+
+    stage = 'export-rendered-viewport-as-png';
+    const downloadPromise = page.waitForEvent('download', { timeout: 15_000 });
+    await page.getByRole('button', { name: 'Export image', exact: true }).click({ timeout: 15_000 });
+    const download = await downloadPromise;
+    const downloadPath = await download.path();
+    if (!downloadPath || !download.suggestedFilename().endsWith('.png')) {
+      throw new Error('The viewport export did not produce a PNG download');
+    }
+    const png = await readFile(downloadPath);
+    const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    if (png.length < 100 || !png.subarray(0, 8).equals(pngSignature)) {
+      throw new Error('The viewport export did not contain a valid PNG signature');
+    }
+    await page.getByText('Viewport snapshot saved as a PNG.', { exact: true })
+      .waitFor({ state: 'visible', timeout: 10_000 });
+
     stage = 'remove-private-model';
     await page.getByRole('button', { name: 'Remove ' + fileName + ' from library', exact: true }).click();
     await page.getByText('Removed from this device.', { exact: true })
@@ -398,16 +421,20 @@ async function runMeshSpacePersonalModelScenario(page) {
       .waitFor({ state: 'visible', timeout: 15_000 });
 
     return {
-      name: 'MeshSpace generated private GLB import, local-library reopen and removal',
+      name: 'MeshSpace generated private GLB import, online/offline library reopen, viewport PNG export and removal',
       status: 'passed',
       generatedGlbVerified: true,
       savedToLocalLibrary: true,
       reopenedFromLocalLibrary: true,
+      offlineLibraryReopenVerified: true,
+      viewportPngVerified: true,
+      downloadedPngBytes: png.length,
       removedFromLocalLibrary: true
     };
   } catch {
+    await page.context().setOffline(false).catch(() => {});
     return {
-      name: 'MeshSpace generated private GLB import, local-library reopen and removal',
+      name: 'MeshSpace generated private GLB import, online/offline library reopen, viewport PNG export and removal',
       status: 'failed',
       failedStage: stage
     };
