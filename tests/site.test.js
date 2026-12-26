@@ -1384,3 +1384,11 @@ test('clone action uses a crisp inline vector icon and footer avoids decorative 
   assert.ok(!projectActions.includes('⧉'));
   assert.ok(!source.includes('✳'));
 });
+
+
+test('project detail pages provide a keyboard-visible skip link to the main content', () => {
+  assert.match(projectDetailSource, /href="#project-main"[^>]*>Skip to project content<\/a>/);
+  assert.equal((projectDetailSource.match(/<main id="project-main"/g) ?? []).length, 2, 'Both project and not-found states expose the skip target');
+  assert.match(projectDetailSource, /focus:not-sr-only/);
+  assert.match(projectDetailSource, /focus:outline-2/);
+});
