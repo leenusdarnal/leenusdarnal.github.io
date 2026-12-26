@@ -4,7 +4,7 @@ import test from 'node:test';
 
 const [
   appHtml, favicon, socialSvg, applePng, socialPng,
-  config, styles, page, projects
+  config, styles, page, projects, layout
 ] = await Promise.all([
   readFile(new URL('../src/app.html', import.meta.url), 'utf8'),
   readFile(new URL('../static/favicon.svg', import.meta.url), 'utf8'),
@@ -14,7 +14,8 @@ const [
   readFile(new URL('../src/lib/personal-space.config.ts', import.meta.url), 'utf8'),
   readFile(new URL('../src/app.css', import.meta.url), 'utf8'),
   readFile(new URL('../src/routes/+page.svelte', import.meta.url), 'utf8'),
-  readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8')
+  readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8'),
+  readFile(new URL('../src/routes/+layout.svelte', import.meta.url), 'utf8')
 ]);
 
 function assertPngDimensions(buffer, width, height, label) {
