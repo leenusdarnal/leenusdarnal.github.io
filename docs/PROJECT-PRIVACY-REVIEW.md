@@ -297,3 +297,34 @@ The report records request metadata and body presence/byte length only. It does 
 - Review PixelCutout segmentation quality with varied images; this runtime audit checks that a synthetic result is produced, not its visual quality.
 - Preserve the separate PDF Utils real-file/network and Gazette Desk archive/security reviews.
 - **Physical Android/iOS and manual screen-reader testing is deferred to a future phase at the project owner's request.** It remains Not tested and is not a current implementation gate.
+
+
+## Explicit PixelForge recovery deletion verified — 26 December 2026
+
+The expanded clean-profile runtime audit [#51917610036](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917610036) passed on homepage commit `538159843ad5602f8391d0595c593245709b0728`. Its retained artifact is [linked-app-clean-profile-runtime-audit, ID 17900605188](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917610036/artifacts).
+
+The new PixelForge scenario uses a synthetic 64×64 document and exercises the app's explicit **Manage local recovery → Clear saved recovery** flow:
+
+- Before clearing, the audit observed a latest autosave and **two** retained recovery copies.
+- The app displayed its confirmation dialog; the audit explicitly accepted it.
+- After clearing, the panel showed no latest autosave and **zero** retained recovery copies.
+- The same synthetic 64×64 canvas remained open with its original title and dimensions.
+- The Cache Storage name list was unchanged before/after (`pixelforge-1797359874370`).
+- The clear operation generated **zero network requests**, zero third-party requests and zero requests with bodies.
+- PNG and editable `.pfs` export were then repeated successfully after the deletion scenario; both generated zero requests.
+
+This verifies the tested deletion action's stated boundary in the current live application: saved recovery copies were cleared while the in-memory canvas and offline app cache remained. It does not establish deletion from every browser storage surface, behaviour after browser shutdown, backup/restore on other devices, retention in every app route, or the exact source revision deployed at the live URL. The source HEAD in the report remains context only, not deployment attestation.
+
+The same run again passed the PixelCutout manual/AI synthetic paths and Salary Calculator arithmetic/reset. PixelCutout AI continued to fetch the approved model/runtime assets after the AI action; this remains disclosed above and is not classified as zero external traffic.
+
+### Evidence and remaining boundaries
+
+- Runtime audit: [#51917610036](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917610036), artifact ID 17900605188.
+- Main verification: [#51917610022](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917610022).
+- GitHub Pages deployment: [#51917609997](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917609997).
+- Post-deployment six-profile responsive/axe/keyboard/reduced-motion QA: [#51917691394](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917691394) — 12 scans, zero WCAG A/AA violations.
+- Lighthouse: [#51917691405](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917691405) — 95 Performance, 100 Accessibility, 100 Best Practices, 100 SEO.
+- Homepage/linked-app availability monitor: [#51917691436](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917691436) — both jobs passed.
+- Fresh project-preview capture/optimization: [#51917691427](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917691427) — success; capture asset commit `3db9ae9a201f0561ef6bae5b6e37dda32e722456` subsequently deployed in [#51917921426](https://github.com/leenusdarnal/leenusdarnal.github.io/actions/runs/51917921426).
+
+Physical Android/iOS and manual screen-reader testing remains **deferred to a future phase** at the project owner's request and remains Not tested. Other open product-validation work is unchanged: broader linked-app routes/error paths and storage retention, independent Salary Calculator matrix/rule review, PixelCutout representative visual-quality review, PDF Utils real-file/network review and Gazette Desk archive/security review.
