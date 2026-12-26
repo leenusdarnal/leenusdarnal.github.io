@@ -279,86 +279,22 @@
         {#each projects.slice(1) as project}
           <article data-project-card data-category={project.categories.join(' ')} aria-labelledby="project-{project.visual}-title" aria-describedby="project-{project.visual}-description" class="home-project-card home-project-card--standard project-card project-row group">
             <div aria-hidden="true" class="relative flex min-h-[210px] items-center justify-center overflow-hidden bg-[var(--panel-soft)] p-5 sm:min-h-[270px] sm:p-6">
-              {#if project.caseStudy.previewImage}
-                <div class="absolute inset-4 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--panel)] shadow-xl">
-                  <ProjectPreviewImage slug={project.slug} src={project.caseStudy.previewImage} alt="" width={project.caseStudy.previewWidth ?? 1440} height={project.caseStudy.previewHeight ?? 900} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 48vw, 560px" className="size-full object-cover object-top" />
-                  <div class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-8">
-                    <span class="text-xs font-medium text-white">{project.name}</span>
-                    {#if project.visual === 'cutout'}
-                      <img src="/images/project-icons/pixelcutout-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async" class="size-6 rounded-md" />
-                    {/if}
-                  </div>
+              <div class="project-preview-frame">
+                <ProjectPreviewImage
+                  slug={project.slug}
+                  src={project.caseStudy.previewImage ?? `/images/project-previews/${project.slug}.jpg`}
+                  alt=""
+                  width={project.caseStudy.previewWidth ?? 1440}
+                  height={project.caseStudy.previewHeight ?? 900}
+                  sizes="(max-width: 720px) calc(100vw - 2rem), (max-width: 1024px) 46vw, 560px"
+                  className="project-preview-media"
+                />
+                <div class="project-preview-shade"></div>
+                <div class="project-preview-meta">
+                  <span class="project-preview-name">{project.name}</span>
+                  <span class="project-preview-lifecycle">{project.lifecycle === 'guide' ? 'Guide' : project.lifecycle === 'early-access' ? 'Early access' : project.lifecycle === 'research-preview' ? 'Research preview' : 'Live app'}</span>
                 </div>
-                <p class="absolute bottom-4 right-5 rounded-full border border-white/20 bg-black/65 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white backdrop-blur">{project.lifecycle === 'guide' ? 'Guide preview' : project.lifecycle === 'early-access' ? 'Early-access preview' : project.lifecycle === 'research-preview' ? 'Research preview' : 'Live application preview'}</p>
-              {:else if project.visual === 'forgekit'}
-                <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[220px]">
-                  <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--accent)]">OUTCOME → EVIDENCE</span>
-                  <span class="mt-3 text-5xl font-semibold tracking-[-0.08em]">ForgeKit<span class="text-[var(--accent)]">.</span></span>
-                  <span class="mt-4 text-xs text-[var(--muted)]">Scope · Plan · Build · Verify · Maintain</span>
-                </div>
-                <p class="absolute bottom-4 right-5 rounded-full border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">Open-source engineering guide</p>
-              {:else if project.visual === 'pdfutils'}
-                <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[220px]">
-                  <div class="grid size-20 place-items-center rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
-                    <svg viewBox="0 0 64 64" class="size-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M17 6h20l12 12v39H17z" />
-                      <path d="M37 6v13h12M24 31h18M24 39h18M24 47h12" />
-                      <path d="M11 13v45h34" opacity=".45" />
-                    </svg>
-                  </div>
-                  <span class="mt-4 text-3xl font-semibold tracking-[-0.07em]">PDF Utils<span class="text-[var(--accent)]">.</span></span>
-                  <span class="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">View · Organize · Convert</span>
-                  <span class="mt-2 text-xs text-[var(--muted)]">A local-first PDF workspace</span>
-                </div>
-                <p class="absolute bottom-4 right-5 rounded-full border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">Early-access workspace</p>
-              {:else if project.visual === 'gazette'}
-                <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[220px]">
-                  <div class="grid size-20 place-items-center rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
-                    <svg viewBox="0 0 64 64" class="size-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M13 8h27l11 11v37H13z" /><path d="M40 8v12h11M21 29h22M21 37h22M21 45h15" />
-                    </svg>
-                  </div>
-                  <span class="mt-4 text-3xl font-semibold tracking-[-0.07em]">Gazette Desk<span class="text-[var(--accent)]">.</span></span>
-                  <span class="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">Search · Verify · Cite</span>
-                  <span class="mt-2 text-xs text-[var(--muted)]">Independent Gazette research archive</span>
-                </div>
-                <p class="absolute bottom-4 right-5 rounded-full border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">Public research preview · archive coverage incomplete</p>
-              {:else if project.visual === 'meshspace'}
-                <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[220px]">
-                  <svg viewBox="0 0 240 180" class="h-32 w-52 max-w-full text-[var(--accent)]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M120 12 198 56v68l-78 44-78-44V56L120 12Z" opacity=".9" />
-                    <path d="M120 12v156M42 56l156 68M198 56 42 124M42 56h156M42 124h156" opacity=".75" />
-                    <path d="m81 34 78 44v68M159 34 81 78v68M42 56l39 22 39-22 39 22 39-22M42 124l39-22 39 22 39-22 39 22" opacity=".45" />
-                    <path d="m120 12 39 22-39 22-39-22 39-22Z" opacity=".8" />
-                  </svg>
-                  <span class="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">Explore · Measure · Inspect</span>
-                  <span class="mt-2 text-xs text-[var(--muted)]">A 3D workspace for the browser</span>
-                </div>
-                <p class="absolute bottom-4 right-5 rounded-full border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">Live 3D model viewer</p>
-              {:else if project.visual === 'guitar'}
-                <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[#f4f3ec] p-5 shadow-xl sm:min-h-[220px]">
-                  <img src="/images/project-icons/guitarlab-logo.svg" alt="" width="720" height="160" loading="lazy" decoding="async" class="h-auto w-full max-w-[460px] object-contain" />
-                  <div class="mt-4 flex flex-wrap justify-center gap-2 text-[10px] font-medium text-[var(--ink)]">
-                    <span class="rounded-full border border-[var(--line)] px-3 py-1">152 lesson records</span>
-                    <span class="rounded-full border border-[var(--line)] px-3 py-1">Local-first progress</span>
-                    <span class="rounded-full border border-[var(--line)] px-3 py-1">Interactive music tools</span>
-                  </div>
-                </div>
-                <p class="absolute bottom-4 right-5 rounded-full border border-[var(--line)] bg-[var(--panel)]/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted)]">Project identity · live app</p>
-              {:else}
-                <div class="absolute inset-4 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--panel)] shadow-xl">
-                  <ProjectPreviewImage slug={project.slug} src={project.caseStudy.previewImage} alt="" width={project.caseStudy.previewWidth ?? 1440} height={project.caseStudy.previewHeight ?? 900} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 48vw, 560px" className="size-full object-cover object-top" />
-                  <div class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-8">
-                    <span class="text-xs font-medium text-white">{project.name}</span>
-                    {#if project.visual === 'cutout'}
-                      <img src="/images/project-icons/pixelcutout-icon.svg" alt="" width="24" height="24" loading="lazy" decoding="async" class="size-6 rounded-md" />
-                    {:else}
-                      <span class="grid size-6 place-items-center rounded-md bg-white/15 font-mono text-sm font-semibold text-white" aria-hidden="true">₹</span>
-                    {/if}
-                  </div>
-                </div>
-                <p class="absolute bottom-4 right-5 rounded-full border border-white/20 bg-black/65 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white backdrop-blur">{project.lifecycle === 'guide' ? 'Guide preview' : 'Live application preview'}</p>
-              {/if}
+              </div>
             </div>
             <div class="min-w-0 p-5 sm:p-7 lg:p-8">
               <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">{project.type}</p>
