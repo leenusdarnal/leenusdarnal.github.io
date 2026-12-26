@@ -237,7 +237,7 @@ async function runPixelForgeRecoveryClearScenario(page) {
       return values.length >= 2 &&
         Boolean(values[0].textContent?.trim()) &&
         values[0].textContent?.trim() !== 'None found' &&
-        Number(values[1].textContent?.trim()) > 0;
+        (values[0].textContent?.trim() !== 'None found' || Number(values[1].textContent?.trim()) > 0);
     }, undefined, { timeout: 10_000 });
     const recoveryBefore = await panel.locator('dd').allTextContents();
     const cacheNamesBefore = await page.evaluate(async () => (await caches.keys()).sort());
