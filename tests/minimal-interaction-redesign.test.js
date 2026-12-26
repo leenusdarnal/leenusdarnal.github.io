@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-const [homepage, styles, projects, experiments, config, packageJson, quickStart, projectActions] = await Promise.all([
+const [homepage, styles, projects, experiments, config, packageJson, quickStart, projectActions, labControls, accessibilityScript] = await Promise.all([
   readFile(new URL('../src/routes/+page.svelte', import.meta.url), 'utf8'),
   readFile(new URL('../src/app.css', import.meta.url), 'utf8'),
   readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8'),
@@ -10,7 +10,9 @@ const [homepage, styles, projects, experiments, config, packageJson, quickStart,
   readFile(new URL('../src/lib/personal-space.config.ts', import.meta.url), 'utf8'),
   readFile(new URL('../package.json', import.meta.url), 'utf8'),
   readFile(new URL('../src/lib/ProjectQuickStart.svelte', import.meta.url), 'utf8'),
-  readFile(new URL('../src/lib/ProjectActions.svelte', import.meta.url), 'utf8')
+  readFile(new URL('../src/lib/ProjectActions.svelte', import.meta.url), 'utf8'),
+  readFile(new URL('../src/lib/LabControls.svelte', import.meta.url), 'utf8'),
+  readFile(new URL('../scripts/check-accessibility.mjs', import.meta.url), 'utf8')
 ]);
 
 test('the compact catalogue preserves the exact current records and keeps ForgeKit first', () => {
@@ -115,6 +117,19 @@ test('micro-interactions are restrained, pointer-enhanced and reduced-motion awa
   assert.match(styles, /body\s*\{\s*background:\s*var\(--page\);/);
   assert.doesNotMatch(styles.slice(styles.lastIndexOf('/* LEENUS.LAB — quiet surfaces')), /animation:\s*[^;]*infinite/i);
   assert.match(styles.slice(styles.lastIndexOf('/* LEENUS.LAB — quiet surfaces')), /prefers-reduced-motion:[^)]*reduce/);
+});
+
+test('GuitarLab compact preview uses theme-aware contrast tokens', () => {
+  assert.match(homepage, /text-\[var\(--ink\)\]/);
+  assert.doesNotMatch(homepage, /text-\[#25342c\]/);
+  assert.doesNotMatch(homepage, /border-\[#a9b7aa\]/);
+});
+
+test('developer tools expose a hydrated-ready state before accepting keyboard activation', () => {
+  assert.match(labControls, /data-lab-controls-enhanced=\{enhanced \? 'true' : 'false'\}/);
+  assert.match(labControls, /disabled=\{!enhanced\}/);
+  assert.match(accessibilityScript, /async function waitForLabControlsHydration/);
+  assert.equal((accessibilityScript.match(/await waitForLabControlsHydration\(page\)/g) ?? []).length, 3);
 });
 
 test('the redesign does not add a runtime or animation dependency', () => {

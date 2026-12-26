@@ -52,6 +52,14 @@ async function audit(page, label, url) {
   console.log((violations.length ? 'FAIL ' : 'PASS ') + label + ': ' + violations.length + ' WCAG A/AA violations');
 }
 
+
+async function waitForLabControlsHydration(page) {
+  await page.waitForFunction(() => {
+    const controls = document.querySelector('section.lab-controls[data-lab-controls-enhanced="true"]');
+    return Boolean(controls);
+  }, null, { timeout: 15000, polling: 100 });
+}
+
 async function waitForDeveloperTools(page) {
   const panel = page.locator('#developer-tools-panel');
   await page.waitForFunction(() => {
@@ -110,6 +118,7 @@ async function keyboardAudit() {
   try {
     const response = await page.goto(site, { waitUntil: 'domcontentloaded', timeout: 60000 });
     assert.ok(response && response.status() < 400, 'Keyboard QA homepage failed to load');
+    await waitForLabControlsHydration(page);
 
     await page.keyboard.press('Tab');
     const skip = page.locator('a[href="#main"]');
@@ -130,6 +139,7 @@ async function keyboardAudit() {
     // The skip-link check moves focus into <main>, after the site header in DOM order.
     // Reload before the theme-toggle check so the tab sequence starts at the document beginning.
     await page.goto(site, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await waitForLabControlsHydration(page);
     await page.keyboard.press('Tab');
 
     const theme = page.getByRole('button', { name: /^Switch to (light|dark) theme$/ });
@@ -226,6 +236,7 @@ try {
     const { context, page } = await makePage('dark', { width: 1440, height: 1000 });
     try {
       await page.goto(site, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      await waitForLabControlsHydration(page);
       await page.getByRole('button', { name: 'For developers: inspect this site' }).click();
       await waitForDeveloperTools(page);
       await audit(page, 'homepage-developer-tools-open', site);

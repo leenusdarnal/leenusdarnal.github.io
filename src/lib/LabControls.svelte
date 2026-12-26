@@ -1,4 +1,9 @@
 <script>
+  import { onMount } from 'svelte';
+
+  let enhanced = $state(false);
+  onMount(() => { enhanced = true; });
+
   let { projects = [], onToggleTheme = () => {} } = $props();
   let toolsOpen = $state(false);
   let toolsLoading = $state(false);
@@ -44,10 +49,10 @@
 
 <svelte:window onkeydown={handleGlobalKeydown} />
 
-<section class="lab-controls" aria-label="Developer tools">
+<section class="lab-controls" aria-label="Developer tools" data-lab-controls-enhanced={enhanced ? 'true' : 'false'}>
   <div class="flex flex-wrap items-center justify-between gap-3">
     <p class="max-w-xl text-sm leading-6 text-[var(--muted)]">Want to explore the implementation? Open the optional developer tools for browser capabilities, diagnostics and the command palette.</p>
-    <button type="button" class="tool-pill" aria-expanded={toolsOpen} aria-controls="developer-tools-panel" onclick={toggleDeveloperTools}>{toolsOpen ? 'Hide developer tools' : 'For developers: inspect this site'}</button>
+    <button type="button" class="tool-pill" disabled={!enhanced} aria-expanded={toolsOpen} aria-controls="developer-tools-panel" onclick={toggleDeveloperTools}>{toolsOpen ? 'Hide developer tools' : 'For developers: inspect this site'}</button>
   </div>
   <div id="developer-tools-panel" class="mt-4">
     {#if toolsOpen && DeveloperTools}
