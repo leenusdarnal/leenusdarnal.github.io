@@ -228,7 +228,7 @@
               <ProjectPreviewImage slug={projects[0].slug} src={projects[0].caseStudy.previewImage} alt="" width={projects[0].caseStudy.previewWidth ?? 1440} height={projects[0].caseStudy.previewHeight ?? 900} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 48vw, 640px" className="absolute inset-0 size-full object-cover object-top" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/15"></div>
               <div class="absolute left-4 top-4 rounded-xl border border-white/20 bg-black/65 px-3 py-2 text-xs font-medium text-white backdrop-blur sm:left-5 sm:top-5">{projects[0].name}</div>
-              <p class="absolute bottom-4 right-5 rounded-full border border-white/20 bg-black/65 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white backdrop-blur">Live application preview</p>
+              <p class="absolute bottom-4 right-5 rounded-full border border-white/20 bg-black/65 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white backdrop-blur">{projects[0].lifecycle === 'guide' ? 'Guide preview' : 'Live application preview'}</p>
             {:else if projects[0].visual === 'meshspace'}
               <div class="flex min-h-[210px] w-full flex-col items-center justify-center rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center shadow-xl sm:min-h-[280px]">
                 <svg viewBox="0 0 240 180" class="h-40 w-56 max-w-full text-[var(--accent)]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -346,7 +346,7 @@
                     {/if}
                   </div>
                 </div>
-                <p class="absolute bottom-4 right-5 rounded-full border border-white/20 bg-black/65 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white backdrop-blur">Live application preview</p>
+                <p class="absolute bottom-4 right-5 rounded-full border border-white/20 bg-black/65 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white backdrop-blur">{project.lifecycle === 'guide' ? 'Guide preview' : 'Live application preview'}</p>
               {/if}
             </div>
             <div class="min-w-0 p-5 sm:p-7 lg:p-8">
