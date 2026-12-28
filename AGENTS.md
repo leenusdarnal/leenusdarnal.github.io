@@ -30,6 +30,23 @@ These instructions apply only to `leenusdarnal/leenusdarnal.github.io`.
 - Restrict hover-only effects to fine pointers, provide usable touch behavior, and respect `prefers-reduced-motion`.
 - Do not add an icon, badge, label, button, animation, or section unless it improves recognition, comprehension, or navigation.
 
+## ForgeKit design-method adoption
+
+Use [the homepage's ForgeKit design adoption record](./docs/FORGEKIT-DESIGN-ADOPTION.md) for user-facing interface work. It adapts ForgeKit's methods to this product; it does not import ForgeKit's site styling or replace the homepage's approved design decisions.
+
+- Before changing a screen, state the visitor's task, the screen's dominant intent, the primary action and the information needed to complete it. Inspect the actual route, content, components, tokens, assets and tests first.
+- Reuse the existing homepage design system and approved direction in [the design brief](./docs/HOMEPAGE-DESIGN-BRIEF-AND-ROADMAP-2026-11-19.md) and [the Refactoring UI redesign record](./docs/REFRACTORING-UI-REDESIGN-2026-11-22.md). Do not infer new token values from screenshots or copy ForgeKit's own visual style.
+- Establish hierarchy by deciding what should be quieter before adding another accent, badge, card, border, shadow or action. Keep one clear primary path per surface unless the task genuinely has multiple equal outcomes.
+- Prefer progressive disclosure for secondary technical detail. Use tabs only for genuinely parallel views with clear labels and keyboard semantics; do not hide primary actions or essential project facts behind tabs, hover, or developer-only controls.
+- Use semantic color roles, a small set of typography roles and recurring spacing values already present in the code. Change shared tokens centrally only when the task justifies it; preserve the slate/emerald character and typography-led identity unless the owner approves a change.
+- Choose components from the behavior required. Define and verify relevant default, focus, expanded/collapsed, loading, empty, error and success states; prefer native semantic controls and avoid new dependencies for simple interactions.
+- Treat responsive behavior as a content and task decision, not a scaled desktop screenshot. Verify realistic content at affected narrow and wide widths, both themes, keyboard use, touch targets and reduced motion.
+- Keep motion brief and purposeful; preserve an immediate usable state when reduced motion is requested. Keep image crops, alternative text, fallbacks and provenance accurate.
+- Separate source inspection, automated browser results, visual critique, physical-device testing and manual assistive-technology review. Never claim one proves another.
+- For a small correction, apply these checks without creating more documentation. Update the design adoption record only when a durable project decision changes.
+
+ForgeKit references: [Agent Design Guide](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/AGENT-DESIGN-GUIDE.md), [Design Playbook](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/DESIGN-SYSTEM-GUIDE.md), [Interface Design and Data Visualization Guide](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/INTERFACE-DESIGN-AND-DATA-VISUALIZATION.md), and [Project Design Specification Standard](https://github.com/leenusdarnal/ForgeKit/blob/main/docs/DESIGN-SPECIFICATION-STANDARD.md).
+
 ## Implementation and validation
 
 Use the repository's existing SvelteKit, Svelte 5, Tailwind CSS, Fontsource, and Node test conventions. Avoid adding dependencies for styling or simple interactions.
