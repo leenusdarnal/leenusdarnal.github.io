@@ -50,6 +50,17 @@ test('narrow screens use an accessible disclosure menu without obscuring the the
   assert.ok(responsive.includes("await mobileNavigation.locator('summary').click()"));
 });
 
+test('mobile and desktop navigation disclosures identify their controlled panels', () => {
+  assert.match(homepage, /summary aria-controls="desktop-more-panel"/);
+  assert.match(homepage, /id="desktop-more-panel" class="desktop-more-panel"/);
+  assert.match(homepage, /summary class="mobile-navigation-trigger" aria-controls="mobile-navigation-panel"/);
+  assert.match(homepage, /id="mobile-navigation-panel" class="mobile-navigation-panel"/);
+  assert.ok(responsive.includes("desktopDisclosure.locator('summary')"));
+  assert.ok(responsive.includes("Escape should restore focus to More"));
+  assert.ok(responsive.includes("Escape should restore focus to the Menu trigger"));
+  assert.ok(responsive.includes("selecting a secondary destination should close More"));
+});
+
 test('homepage project cards use consistent featured and standard elevation treatments', () => {
   assert.ok(homepage.includes('home-project-card--featured'));
   assert.ok(homepage.includes('home-project-card--standard'));
