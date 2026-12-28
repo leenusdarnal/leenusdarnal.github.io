@@ -112,7 +112,7 @@ test('PDF Utils is listed as an early-access local PDF workspace with explicit l
   assert.match(projectsSource, /https:\/\/leenusdarnal\.github\.io\/pdf-utils\//);
   assert.match(projectsSource, /The live homepage explicitly labels Annotate as Planned/);
   assert.match(projectsSource, /Secure redaction is not implemented/);
-  assert.match(projectsSource, /Homepage runtime audit #51984816729 verified one synthetic one-page PDF text-extraction\\/TXT-download workflow/);
+  assert.ok(projectsSource.includes('Homepage runtime audit #51984816729 verified one synthetic one-page PDF text-extraction/TXT-download workflow'));
   assert.match(projectActions, /project\.slug === 'pdf-utils' \? 'Open Workspace/);
   assert.match(projectsSource, /visual: 'pdfutils'/);
   assert.match(projectDetailSource, /project\.slug === 'pdf-utils' \? 'Early-access workspace'/);
