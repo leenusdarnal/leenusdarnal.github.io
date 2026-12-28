@@ -133,8 +133,8 @@
           <a href={item.href} class="inline-flex min-h-11 items-center rounded-full px-2 transition-colors hover:text-[var(--ink)]">{item.label}</a>
         {/each}
         <details class="desktop-more-navigation">
-          <summary onkeydown={handleMobileNavigationKeydown}>More <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
-          <div class="desktop-more-panel">
+          <summary aria-controls="desktop-more-panel" onkeydown={handleMobileNavigationKeydown}>More <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+          <div id="desktop-more-panel" class="desktop-more-panel">
             <p class="mobile-navigation-label">Explore more</p>
             {#each navigation.filter((item) => !['Projects', 'About', 'Contact'].includes(item.label)) as item}
               <a href={item.href} onclick={closeMobileNavigation} onkeydown={handleMobileNavigationKeydown}>{item.label}<span aria-hidden="true">↘</span></a>
@@ -144,11 +144,11 @@
         </details>
       </div>
       <details class="mobile-navigation">
-        <summary class="mobile-navigation-trigger" onkeydown={handleMobileNavigationKeydown}>
+        <summary class="mobile-navigation-trigger" aria-controls="mobile-navigation-panel" onkeydown={handleMobileNavigationKeydown}>
           <span>Menu</span>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </summary>
-        <div class="mobile-navigation-panel">
+        <div id="mobile-navigation-panel" class="mobile-navigation-panel">
           <p class="mobile-navigation-label">Navigate</p>
           {#each navigation as item}
             <a href={item.href} onclick={closeMobileNavigation} onkeydown={handleMobileNavigationKeydown}>{item.label}<span aria-hidden="true">↘</span></a>
