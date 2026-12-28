@@ -23,6 +23,8 @@ A personal homepage and maker's notebook built with SvelteKit, Svelte 5 and Tail
 
 Repository-specific contribution and automation constraints are documented in [AGENTS.md](./AGENTS.md). These instructions apply only to this homepage repository; linked project repositories remain read-only.
 
+[ForgeKit design-method adoption](./docs/FORGEKIT-DESIGN-ADOPTION.md) explains which ForgeKit design practices are applied to this homepage and how they complement—not replace—the approved homepage design brief and existing visual system.
+
 ## Development
 
 ```sh
@@ -30,7 +32,7 @@ npm ci
 npm run dev
 ```
 
-Use npm ci for clean local installs and CI. Run npm install only when intentionally changing dependencies, then commit package.json and package-lock.json together.
+Use npm ci for clean installs and CI. Run npm install only when intentionally changing dependencies, then commit package.json and package-lock.json together.
 
 ## Production checks
 
