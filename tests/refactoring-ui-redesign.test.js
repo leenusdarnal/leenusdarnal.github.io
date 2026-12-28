@@ -61,6 +61,13 @@ test('mobile and desktop navigation disclosures identify their controlled panels
   assert.ok(responsive.includes("selecting a secondary destination should close More"));
 });
 
+test('mobile navigation and theme controls meet the 44px tap-target minimum', () => {
+  assert.ok(responsive.includes("assertMinimumTapTarget(menuTrigger, 'mobile Menu trigger')"));
+  assert.ok(responsive.includes("assertMinimumTapTarget(navigation.getByRole('button'"));
+  assert.ok(responsive.includes("mobile-navigation-panel a"));
+  assert.ok(responsive.includes("size.width >= 44 && size.height >= 44"));
+});
+
 test('homepage project cards use consistent featured and standard elevation treatments', () => {
   assert.ok(homepage.includes('home-project-card--featured'));
   assert.ok(homepage.includes('home-project-card--standard'));
