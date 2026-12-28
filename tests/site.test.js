@@ -568,6 +568,9 @@ test('accent foregrounds are explicitly applied to visible CTA text', async () =
 
 test('project catalogue is filter-free while developer tools remain optional', () => {
   assert.match(source, /<LabControls projects=/);
+  assert.match(source, /#each catalogueProjects as project/);
+  assert.doesNotMatch(source, /project-filter|projectFilter|projectFilters|visibleProjects|Filter projects/);
+  assert.doesNotMatch(css, /project-filter-(bar|controls|button|status)/);
   assert.doesNotMatch(labControls, /Filter projects|filter-pill|activeFilter|setFilter/);
   assert.match(labControls, /For developers: inspect this site/);
   assert.match(labControls, /DeveloperTools/);
