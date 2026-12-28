@@ -32,7 +32,7 @@ npm ci
 npm run dev
 ```
 
-Use npm ci for clean installs and CI. Run npm install only when intentionally changing dependencies, then commit package.json and package-lock.json together.
+Use npm ci for clean local installs and CI. Run npm install only when intentionally changing dependencies, then commit package.json and package-lock.json together.
 
 ## Production checks
 
