@@ -187,7 +187,7 @@ test('PixelCutout case study matches its current one-image product scope', () =>
   assert.match(projectsSource, /manual colour removal works without downloading the AI model/i);
   assert.doesNotMatch(projectsSource, /Batch processing for up to 20 images|ZIP export and local erase\/restore tools|batch processor handles up to 20 images|crop presets/i);
   assert.match(projectsSource, /category: 'Image tool · AI & manual modes'/);
-  assert.match(projectsSource, /Clean-profile runtime audit #51987272513 \\(26 Dec 2026\\).*synthetic 64×64 PNG manual colour removal and AI inference/);
+  assert.ok(projectsSource.includes('Clean-profile runtime audit #51987272513 (26 Dec 2026) re-passed synthetic 64×64 PNG manual colour removal and AI inference'));
   assert.doesNotMatch(projectsSource, /category: 'Image tool · Privacy-first'/);
   assert.match(projectActions, /\{#if project\.live\}/);
 });
