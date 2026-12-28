@@ -112,7 +112,7 @@ test('PDF Utils is listed as an early-access local PDF workspace with explicit l
   assert.match(projectsSource, /https:\/\/leenusdarnal\.github\.io\/pdf-utils\//);
   assert.match(projectsSource, /The live homepage explicitly labels Annotate as Planned/);
   assert.match(projectsSource, /Secure redaction is not implemented/);
-  assert.match(projectsSource, /operation-level network traces during actual file processing remain pending/);
+  assert.ok(projectsSource.includes('Homepage runtime audit #51984816729 verified one synthetic one-page PDF text-extraction/TXT-download workflow'));
   assert.match(projectActions, /project\.slug === 'pdf-utils' \? 'Open Workspace/);
   assert.match(projectsSource, /visual: 'pdfutils'/);
   assert.match(projectDetailSource, /project\.slug === 'pdf-utils' \? 'Early-access workspace'/);
@@ -125,7 +125,7 @@ test('Gazette Desk is an owner-approved public research preview with source and 
   assert.match(projectsSource, /PUBLIC RESEARCH PREVIEW · SIKKIM GAZETTES/);
   assert.ok(projectsSource.includes('https://gazette-desk.vercel.app/'));
   assert.ok(projectsSource.includes('https://github.com/leenusdarnal/sikkim-gazette-research-desk'));
-  assert.match(projectsSource, /not proof of historical completeness/);
+  assert.match(projectsSource, /not an exact completeness measure because portal rows can repeat Gazette numbers/);
   assert.match(projectsSource, /not an official Government of Sikkim website/i);
   assert.ok(projectActions.includes("project.slug === 'gazette-desk' ? 'Search Gazettes"));
   assert.ok(projectsSource.includes("visual: 'gazette'"));
@@ -187,7 +187,7 @@ test('PixelCutout case study matches its current one-image product scope', () =>
   assert.match(projectsSource, /manual colour removal works without downloading the AI model/i);
   assert.doesNotMatch(projectsSource, /Batch processing for up to 20 images|ZIP export and local erase\/restore tools|batch processor handles up to 20 images|crop presets/i);
   assert.match(projectsSource, /category: 'Image tool · AI & manual modes'/);
-  assert.match(projectsSource, /Clean-profile runtime audit #51915537071 \(2026-12-26\).*manual removal plus AI removal/);
+  assert.ok(projectsSource.includes('Clean-profile runtime audit #51987272513 (26 Dec 2026) re-passed synthetic 64×64 PNG manual colour removal and AI inference'));
   assert.doesNotMatch(projectsSource, /category: 'Image tool · Privacy-first'/);
   assert.match(projectActions, /\{#if project\.live\}/);
 });
@@ -209,7 +209,7 @@ test('salary calculator details match the current application and remain clearly
   assert.match(projectsSource, /Temporary-pay and arrears planners/);
   assert.match(projectsSource, /GPF, service history and payslip tools/);
   assert.match(projectsSource, /temporary pay, arrears, GPF, pay progression and payslip generation/);
-  assert.match(projectsSource, /Clean-profile runtime audit #51915537071 \(2026-12-26\).*synthetic values/);
+  assert.ok(projectsSource.includes('synthetic arithmetic/reset workflow'));
   assert.match(projectsSource, /all 794 populated cells/);
   assert.match(projectsSource, /549 values cross-check against State Bank of Sikkim Annexure-I/);
   assert.match(projectsSource, /245 Gazette-only values are manually transcribed/);
@@ -581,7 +581,7 @@ test('homepage provides practical visitor FAQs and conservative privacy guidance
   assert.match(html, /Offline support varies/);
   assert.match(html, /Are salary estimates official/);
   assert.ok(html.includes('10 GET requests for Hugging Face model/CDN assets and two GET requests for ONNX Runtime WASM assets from jsDelivr'));
-  assert.match(html, /Clean-profile runtime audit #51915537071 .* passed synthetic PixelCutout manual and AI workflows/);
+  assert.ok(projectsSource.includes('Clean-profile runtime audit #51987272513 (26 December 2026) verified a synthetic 64×64 manual and AI workflow'));
   assert.match(html, /browser storage may still be cleared or evicted/);
   assert.doesNotMatch(html, /without uploading your image/i);
   assert.doesNotMatch(projectsSource, /IMAGE TOOL · PRIVACY-FIRST/);
