@@ -166,12 +166,28 @@ async function checkViewport(browser, viewport) {
     const hasMobileDisclosure = await mobileNavigation.isVisible();
     if (hasMobileDisclosure) {
       const menuTrigger = mobileNavigation.locator('summary');
+      assert.equal(await menuTrigger.getAttribute('aria-controls'), 'mobile-navigation-panel', viewport.name + ': mobile Menu must identify its controlled panel');
+      assert.equal(await mobileNavigation.locator('#mobile-navigation-panel').count(), 1, viewport.name + ': mobile Menu panel id must resolve');
       await menuTrigger.click();
       const firstMobileLink = mobileNavigation.getByRole('link', { name: 'Projects', exact: true });
       await firstMobileLink.focus();
       await page.keyboard.press('Escape');
       assert.equal(await mobileNavigation.evaluate((menu) => menu.open), false, viewport.name + ': Escape should close the mobile navigation');
       assert.equal(await menuTrigger.evaluate((trigger) => trigger === document.activeElement), true, viewport.name + ': Escape should restore focus to the Menu trigger');
+    } else {
+      const desktopDisclosure = navigation.locator('details.desktop-more-navigation');
+      const desktopTrigger = desktopDisclosure.locator('summary');
+      assert.equal(await desktopTrigger.getAttribute('aria-controls'), 'desktop-more-panel', viewport.name + ': More must identify its controlled panel');
+      assert.equal(await desktopDisclosure.locator('#desktop-more-panel').count(), 1, viewport.name + ': More panel id must resolve');
+      await desktopTrigger.click();
+      await desktopDisclosure.getByRole('link', { name: 'Updates', exact: true }).focus();
+      await page.keyboard.press('Escape');
+      assert.equal(await desktopDisclosure.evaluate((menu) => menu.open), false, viewport.name + ': Escape should close the desktop More menu');
+      assert.equal(await desktopTrigger.evaluate((trigger) => trigger === document.activeElement), true, viewport.name + ': Escape should restore focus to More');
+      await desktopTrigger.click();
+      await desktopDisclosure.getByRole('link', { name: 'Updates', exact: true }).click();
+      await page.waitForFunction(() => window.location.hash === '#updates');
+      assert.equal(await desktopDisclosure.evaluate((menu) => menu.open), false, viewport.name + ': selecting a secondary destination should close More');
     }
     for (const [label, hash] of [['Projects', '#work'], ['About', '#about'], ['Contact', '#contact']]) {
       if (hasMobileDisclosure && !(await mobileNavigation.evaluate((menu) => menu.open))) {
