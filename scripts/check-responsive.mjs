@@ -168,7 +168,24 @@ async function checkViewport(browser, viewport) {
       const menuTrigger = mobileNavigation.locator('summary');
       assert.equal(await menuTrigger.getAttribute('aria-controls'), 'mobile-navigation-panel', viewport.name + ': mobile Menu must identify its controlled panel');
       assert.equal(await mobileNavigation.locator('#mobile-navigation-panel').count(), 1, viewport.name + ': mobile Menu panel id must resolve');
+
+      const assertMinimumTapTarget = async (locator, label) => {
+        const size = await locator.evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          return { width: rect.width, height: rect.height };
+        });
+        assert.ok(
+          size.width >= 44 && size.height >= 44,
+          viewport.name + ': ' + label + ' must provide a 44px minimum tap target; got ' + JSON.stringify(size)
+        );
+      };
+      await assertMinimumTapTarget(menuTrigger, 'mobile Menu trigger');
+      await assertMinimumTapTarget(navigation.getByRole('button', { name: /^Switch to (light|dark) theme$/ }), 'theme toggle');
+
       await menuTrigger.click();
+      for (const link of await mobileNavigation.locator('#mobile-navigation-panel a').all()) {
+        await assertMinimumTapTarget(link, 'mobile navigation link');
+      }
       const firstMobileLink = mobileNavigation.getByRole('link', { name: 'Projects', exact: true });
       await firstMobileLink.focus();
       await page.keyboard.press('Escape');
