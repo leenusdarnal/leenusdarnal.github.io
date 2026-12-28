@@ -125,7 +125,7 @@ test('Gazette Desk is an owner-approved public research preview with source and 
   assert.match(projectsSource, /PUBLIC RESEARCH PREVIEW · SIKKIM GAZETTES/);
   assert.ok(projectsSource.includes('https://gazette-desk.vercel.app/'));
   assert.ok(projectsSource.includes('https://github.com/leenusdarnal/sikkim-gazette-research-desk'));
-  assert.match(projectsSource, /not proof of historical completeness/);
+  assert.match(projectsSource, /not an exact completeness measure because portal rows can repeat Gazette numbers/);
   assert.match(projectsSource, /not an official Government of Sikkim website/i);
   assert.ok(projectActions.includes("project.slug === 'gazette-desk' ? 'Search Gazettes"));
   assert.ok(projectsSource.includes("visual: 'gazette'"));
