@@ -259,6 +259,7 @@ test('responsive browser QA covers both themes at every viewport', async () => {
   assert.match(script, /const themes = \['dark', 'light'\]/);
   assert.match(script, /for \(const theme of themes\)/);
   assert.match(script, /homepage-.*viewport\.name.*theme/);
+  assert.match(script, /if \(!localStorage\.getItem\('site-theme'\)\)/, 'Theme setup must not overwrite the saved preference on reload');
 });
 
 test('accessibility QA runs even when responsive viewport checks fail', async () => {
