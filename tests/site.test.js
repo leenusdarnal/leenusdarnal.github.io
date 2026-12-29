@@ -62,6 +62,19 @@ test('mobile technical previews enforce a readable minimum font size', async () 
   assert.match(responsive, /technicalTextFontSize\s*>=\s*12/);
 });
 
+test('About copy stays concise and readable for first-time visitors', () => {
+  const configStart = personalSpaceConfigSource.indexOf('export const personalSpaceConfig = {');
+  const aboutStart = personalSpaceConfigSource.indexOf('    about: {', configStart);
+  const contactStart = personalSpaceConfigSource.indexOf('    contact: {', aboutStart);
+  const aboutSource = personalSpaceConfigSource.slice(aboutStart, contactStart);
+  const paragraphs = aboutSource.split(String.fromCharCode(10))
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith("'") || line.startsWith('"'))
+    .map((line) => line.slice(1, line.lastIndexOf(line[0])));
+  assert.ok(paragraphs.length > 0, 'About section should retain its supporting copy');
+  assert.ok(paragraphs.every((paragraph) => paragraph.trim().split(' ').filter(Boolean).length <= 20), 'Each About sentence should stay within 20 words');
+  assert.ok(paragraphs.join(' ').trim().split(' ').filter(Boolean).length <= 45, 'About copy should remain concise enough to scan quickly');
+});
 test('homepage includes a meaningful page title and description', () => {
   assert.match(html, /<title>Leenus Darnal — I build useful things<\/title>/);
   assert.match(html, /<meta name="description" content="A personal space for useful web tools/);
