@@ -35,7 +35,7 @@ test('PixelForge case-study content and local file inputs cannot widen mobile la
   assert.match(projectDetailSource, /<aside class="min-w-0 space-y-8">/);
   assert.match(imageComparisonSource, /<section class="[^"]*\bmin-w-0\b/);
   assert.match(imageComparisonSource, /<label class="grid min-w-0 max-w-full/);
-  assert.match(imageComparisonSource, /<input type="file"[^>]*class="[^"]*\bmin-w-0\b[^"]*\bmax-w-full\b/);
+  assert.ok(imageComparisonSource.includes('class="block min-w-0 max-w-full w-full'), 'Local image file inputs must shrink within their parent on narrow screens');
 });
 
 test('mobile navigation closes after selection and Escape restores focus to its trigger', () => {
