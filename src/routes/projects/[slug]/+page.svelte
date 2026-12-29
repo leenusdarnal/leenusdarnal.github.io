@@ -74,7 +74,7 @@
           <p class="mt-1"><time datetime={project.lastCommitAt}>{project.lastCommitAt.slice(0, 10)}</time> <span class="text-[var(--muted)]">(snapshot checked {project.lastCommitCheckedAt})</span></p>
         </div>
         <div>
-          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">Last homepage verification</p>
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">Last destination check</p>
           <p class="mt-1">{project.lastVerifiedAt ?? 'Not yet verified'}</p>
         </div>
         <p class="text-[var(--muted)] sm:col-span-2">{project.verificationNote}</p>
