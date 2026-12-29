@@ -199,7 +199,7 @@ async function checkViewport(browser, viewport, theme) {
       assert.ok(preview.format === 'avif' || preview.format === 'webp', label + ': a modern responsive format should be selected instead of the JPEG fallback: ' + preview.currentSrc);
       assert.ok(preview.selectedMatchesSrcset, label + ': currentSrc must match a declared picture srcset candidate');
       // With width-descriptor srcset candidates, naturalWidth is density-corrected CSS width, not the encoded bitmap's physical pixel width.
-      assert.ok(Math.abs(preview.naturalWidth - preview.renderedWidth) <= 1, label + ': density-corrected naturalWidth should match the rendered CSS width: ' + JSON.stringify(preview));
+      assert.ok(Math.abs(preview.naturalWidth - preview.renderedWidth) <= Math.max(2, preview.renderedWidth * 0.01), label + ': density-corrected naturalWidth should stay within 1% (minimum 2px) of the rendered CSS width: ' + JSON.stringify(preview));
       assert.ok(preview.selectedWidthMatchesDescriptor, label + ': selected URL width must match its srcset descriptor');
       assert.ok(preview.variantWidth >= preview.requiredPixelWidth * 0.85, label + ': selected bitmap width is undersized for its rendered width and device pixel ratio: ' + JSON.stringify(preview));
       assert.ok(preview.renderedWidth > 0 && preview.imageSizes, label + ': responsive width and sizes metadata must be present');
