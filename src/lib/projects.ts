@@ -370,7 +370,7 @@ const projectRecords: readonly ProjectRecord[] = [
         'The README and source-level audit describe core document workflows as browser-local. The homepage audit verified one generated-PDF text extraction and TXT download with 9 same-origin requests, no third-party requests and no request bodies. Other operations and real-file fidelity remain unverified.'
       ],
       constraints: [
-        'The live homepage explicitly labels Annotate as Planned. Annotation is therefore not advertised here as an available user workflow, even though the repository feature documentation describes annotation implementation.',
+        'The deployed PDF Utils workspace still labels Annotate as Planned. The repository README and feature documentation describe annotation implementation, but the live interface does not currently offer it as an available workflow. This case study therefore does not list annotation as an available user feature.',
         'The release checklist still says NOT READY FOR FINAL SIGN-OFF. Real-world fixture coverage, independent-reader fidelity checks and manual platform verification remain open.',
         'Searchable OCR is English-only; handwriting, low-resolution scans and non-English content may be inaccurate or unsupported.',
         'Compression is intentionally lossy. Cropping changes the visible CropBox and does not erase hidden content.',
