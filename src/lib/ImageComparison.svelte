@@ -122,7 +122,7 @@
   });
 </script>
 
-<section class="mt-12 rounded-3xl border border-[var(--line)] bg-[var(--panel)] p-4 sm:p-6" aria-labelledby="comparison-heading">
+<section class="mt-12 min-w-0 rounded-3xl border border-[var(--line)] bg-[var(--panel)] p-4 sm:p-6" aria-labelledby="comparison-heading">
   <div class="flex flex-wrap items-start justify-between gap-3">
     <div>
       <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">LOCAL IMAGE TOOL</p>
@@ -137,14 +137,14 @@
   </div>
 
   <div class="mt-5 grid gap-3 sm:grid-cols-2">
-    <label class="grid gap-2 rounded-xl border border-[var(--line)] p-3 text-xs text-[var(--muted)]">
+    <label class="grid min-w-0 max-w-full gap-2 rounded-xl border border-[var(--line)] p-3 text-xs text-[var(--muted)]">
       <span class="font-mono uppercase tracking-[0.12em]">Original image</span>
-      <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" onchange={(event) => loadImage(event, 'before')} class="block w-full text-xs file:mr-3 file:rounded-full file:border-0 file:bg-[var(--accent)] file:px-3 file:py-2 file:font-semibold file:text-[var(--accent-contrast)]" />
+      <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" onchange={(event) => loadImage(event, 'before')} class="block min-w-0 max-w-full w-full text-xs file:mr-3 file:rounded-full file:border-0 file:bg-[var(--accent)] file:px-3 file:py-2 file:font-semibold file:text-[var(--accent-contrast)]" />
       <span class="truncate" title={beforeName}>{beforeName || 'Choose a file · max 20 MB'}</span>
     </label>
-    <label class="grid gap-2 rounded-xl border border-[var(--line)] p-3 text-xs text-[var(--muted)]">
+    <label class="grid min-w-0 max-w-full gap-2 rounded-xl border border-[var(--line)] p-3 text-xs text-[var(--muted)]">
       <span class="font-mono uppercase tracking-[0.12em]">Edited export</span>
-      <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" onchange={(event) => loadImage(event, 'after')} class="block w-full text-xs file:mr-3 file:rounded-full file:border-0 file:bg-[var(--accent)] file:px-3 file:py-2 file:font-semibold file:text-[var(--accent-contrast)]" />
+      <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" onchange={(event) => loadImage(event, 'after')} class="block min-w-0 max-w-full w-full text-xs file:mr-3 file:rounded-full file:border-0 file:bg-[var(--accent)] file:px-3 file:py-2 file:font-semibold file:text-[var(--accent-contrast)]" />
       <span class="truncate" title={afterName}>{afterName || 'Choose a file · max 20 MB'}</span>
     </label>
   </div>

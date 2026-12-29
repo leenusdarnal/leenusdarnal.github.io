@@ -16,6 +16,7 @@ const personalSpaceConfigSource = await readFile(new URL('../src/lib/personal-sp
 const projectsSource = await readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8');
 const projectRouteSource = await readFile(new URL('../src/routes/projects/[slug]/+page.js', import.meta.url), 'utf8');
 const projectDetailSource = await readFile(new URL('../src/routes/projects/[slug]/+page.svelte', import.meta.url), 'utf8');
+const imageComparisonSource = await readFile(new URL('../src/lib/ImageComparison.svelte', import.meta.url), 'utf8');
 const appHtmlSource = await readFile(new URL('../src/app.html', import.meta.url), 'utf8');
 const css = await readFile(new URL('../src/app.css', import.meta.url), 'utf8');
 const labControls = await readFile(new URL('../src/lib/LabControls.svelte', import.meta.url), 'utf8');
@@ -26,6 +27,16 @@ const previewOptimizer = await readFile(new URL('../scripts/optimize-project-pre
 const captureScript = await readFile(new URL('../scripts/capture-project-previews.mjs', import.meta.url), 'utf8');
 const monitorWorkflow = await readFile(new URL('../.github/workflows/monitor-sites.yml', import.meta.url), 'utf8');
 
+
+test('PixelForge case-study content and local file inputs cannot widen mobile layout tracks', () => {
+  assert.match(projectDetailSource, /<main id="project-main" class="[^"]*\bmin-w-0\b/);
+  assert.match(projectDetailSource, /class="mt-16 grid min-w-0 grid-cols-\[minmax\(0,1fr\)\][^"]*"/);
+  assert.match(projectDetailSource, /<section class="min-w-0" aria-labelledby="overview-heading">/);
+  assert.match(projectDetailSource, /<aside class="min-w-0 space-y-8">/);
+  assert.match(imageComparisonSource, /<section class="[^"]*\bmin-w-0\b/);
+  assert.match(imageComparisonSource, /<label class="grid min-w-0 max-w-full/);
+  assert.ok(imageComparisonSource.includes('class="block min-w-0 max-w-full w-full'), 'Local image file inputs must shrink within their parent on narrow screens');
+});
 
 test('mobile navigation closes after selection and Escape restores focus to its trigger', () => {
   assert.match(source, /<details class="mobile-navigation">[\s\S]*?<summary class="mobile-navigation-trigger" aria-controls="mobile-navigation-panel" onkeydown=\{handleMobileNavigationKeydown\}>/);
