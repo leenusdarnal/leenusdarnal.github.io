@@ -1372,6 +1372,9 @@ test('project catalogue records lifecycle, dated verification and latest source 
   assert.match(projectsSource, /lastCommitAt: '2026-12-28T05:05:53Z'[\\s\\S]*?slug: 'pdf-utils'/);
   assert.ok(projectsSource.includes('https://github.com/leenusdarnal/ForgeKit/commit/d78dae20069803a6bd464e275615660a071d2d2664838dab08f340d2915f4b73'), 'ForgeKit latest default-branch commit must be linked');
   assert.ok(projectsSource.includes('https://github.com/leenusdarnal/pdf-utils/commit/dcf06b1462c5ac2aeab6338b2eb6916fc0ccf03c'), 'PDF Utils latest default-branch commit must be linked');
+  assert.match(projectsSource, /updates: \[\{ date: '2026-12-28', summary: 'docs: finalize ForgeKit baseline and maintenance handover'/);
+  assert.match(projectsSource, /updates: \[\{ date: '2026-12-28', summary: 'docs: sync Repair roadmap with latest mainline verification \(#294\)'/);
+  assert.match(projectDetailSource, /Last destination check/);
   assert.match(projectsSource, /export const projects:[\s\S]*?sort\(/);
 });
 
