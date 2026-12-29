@@ -240,6 +240,35 @@ test('robots and sitemap are included in the static output', () => {
   assert.match(sitemap, /<loc>https:\/\/leenusdarnal\.github\.io\/<\/loc>/);
 });
 
+test('theme toggle responsive size classes never shrink below a 44px target', () => {
+  const themeToggle = source.match(/<button\b(?=[^>]*class="[^"]*\btheme-toggle\b)[^>]*>/);
+  assert.ok(themeToggle, 'Homepage theme toggle button must exist');
+  const classAttribute = themeToggle[0].match(/class="([^"]+)"/)?.[1] ?? '';
+  const sizeClasses = classAttribute.split(/\s+/).filter((name) => /(?:^|:)size-\d/.test(name));
+
+  assert.ok(sizeClasses.includes('size-11'), 'Theme toggle must retain its 44px base target');
+  for (const sizeClass of sizeClasses) {
+    const match = sizeClass.match(/(?:^|:)size-(\d+(?:\.\d+)?)/);
+    assert.ok(match, 'Unexpected non-numeric theme toggle size class: ' + sizeClass);
+    assert.ok(Number(match[1]) >= 11, 'Responsive theme toggle target must remain at least 44px: ' + sizeClass);
+  }
+});
+
+test('responsive browser QA covers both themes at every viewport', async () => {
+  const script = await readFile(new URL('../scripts/check-responsive.mjs', import.meta.url), 'utf8');
+  assert.match(script, /const themes = \['dark', 'light'\]/);
+  assert.match(script, /for \(const theme of themes\)/);
+  assert.match(script, /homepage-.*viewport\.name.*theme/);
+  assert.match(script, /if \(!localStorage\.getItem\('site-theme'\)\)/, 'Theme setup must not overwrite the saved preference on reload');
+});
+
+test('accessibility QA runs even when responsive viewport checks fail', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/responsive-browser-qa.yml', import.meta.url), 'utf8');
+  const step = workflow.match(/- name: Run WCAG 2\.2 A\/AA and keyboard accessibility checks[\s\S]*?run: node scripts\/check-accessibility\.mjs/);
+  assert.ok(step, 'Accessibility QA step must remain present');
+  assert.match(step[0], /if: always\(\)/, 'Accessibility QA must run after a responsive test failure');
+});
+
 function relativeLuminance(hex) {
   const channels = [1, 3, 5].map((start) => {
     const channel = Number.parseInt(hex.slice(start, start + 2), 16) / 255;

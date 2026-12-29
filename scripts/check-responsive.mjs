@@ -7,6 +7,7 @@ const outputDir = 'artifacts/responsive';
 const projectCatalogueSource = await readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8');
 const projectSlugs = [...projectCatalogueSource.matchAll(/^\s+slug: '([^']+)'/gm)].map(([, slug]) => slug);
 assert.ok(projectSlugs.length > 0, 'Project catalogue must contain at least one project slug');
+const themes = ['dark', 'light'];
 const viewports = [
   { name: 'phone-320', width: 320, height: 800, mobile: true },
   { name: 'phone-360', width: 360, height: 800, mobile: true },
@@ -63,7 +64,7 @@ async function inspectOverflow(page) {
   });
 }
 
-async function checkViewport(browser, viewport) {
+async function checkViewport(browser, viewport, theme) {
   const context = await browser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
     isMobile: viewport.mobile,
@@ -71,6 +72,11 @@ async function checkViewport(browser, viewport) {
     deviceScaleFactor: viewport.mobile ? 2 : 1,
     serviceWorkers: 'allow'
   });
+  await context.addInitScript((value) => {
+    try {
+      if (!localStorage.getItem('site-theme')) localStorage.setItem('site-theme', value);
+    } catch {}
+  }, theme);
   const page = await context.newPage();
   // Apply the profile at page level as well as context level. This keeps the
   // intended CSS viewport explicit across Chromium mobile-emulation changes.
@@ -235,6 +241,12 @@ async function checkViewport(browser, viewport) {
     const themeButton = page.getByRole('button', { name: /^Switch to (light|dark) theme$/ });
     assert.equal(await themeButton.count(), 1, viewport.name + ': theme button is missing or unnamed');
     const themeBefore = await page.locator('html').getAttribute('data-theme');
+    assert.equal(themeBefore, theme, viewport.name + ': expected initial ' + theme + ' theme');
+    await page.screenshot({
+      path: outputDir + '/homepage-' + viewport.name + '-' + theme + '.png',
+      fullPage: true,
+      animations: 'disabled'
+    });
     await themeButton.click();
     const themeAfter = await page.locator('html').getAttribute('data-theme');
     assert.notEqual(themeAfter, themeBefore, viewport.name + ': theme button did not change the theme');
@@ -252,7 +264,7 @@ async function checkViewport(browser, viewport) {
     );
 
     await page.screenshot({
-      path: outputDir + '/homepage-' + viewport.name + '.png',
+      path: outputDir + '/homepage-' + viewport.name + '-' + themeAfter + '.png',
       fullPage: true,
       animations: 'disabled'
     });
@@ -268,6 +280,7 @@ async function checkViewport(browser, viewport) {
 
     report.viewports.push({
       ...viewport,
+      theme,
       configuredPageViewport: page.viewportSize(),
       httpStatus: response.status(),
       initialLayout,
@@ -282,10 +295,10 @@ async function checkViewport(browser, viewport) {
       navigation: 'passed',
       browserErrors: pageErrors
     });
-    console.log('PASS ' + viewport.name + ' (' + viewport.width + '×' + viewport.height + ')');
+    console.log('PASS ' + viewport.name + ' (' + viewport.width + '×' + viewport.height + ') ' + theme + ' → ' + themeAfter);
   } catch (error) {
     await page.screenshot({
-      path: outputDir + '/failure-' + viewport.name + '.png',
+      path: outputDir + '/failure-' + viewport.name + '-' + theme + '.png',
       fullPage: true,
       animations: 'disabled'
     }).catch(() => {});
@@ -300,7 +313,9 @@ try {
   browser = await chromium.launch({ headless: true });
 
   for (const viewport of viewports) {
-    await checkViewport(browser, viewport);
+    for (const theme of themes) {
+      await checkViewport(browser, viewport, theme);
+    }
   }
 
   const detailContext = await browser.newContext({
@@ -348,7 +363,7 @@ try {
 
   assert.deepEqual(browserErrors, [], 'Uncaught browser errors were recorded');
   await writeFile(outputDir + '/report.json', JSON.stringify(report, null, 2) + '\n');
-  console.log('Responsive browser QA passed for all ' + viewports.length + ' viewport profiles and PixelForge case study.');
+  console.log('Responsive browser QA passed for all ' + viewports.length + ' viewport profiles in both themes and the PixelForge case study.');
 } catch (error) {
   await writeFile(outputDir + '/report.json', JSON.stringify({ ...report, failure: error.message }, null, 2) + '\n');
   console.error(error);

@@ -156,7 +156,7 @@
           <a href={personalSpaceConfig.site.githubUrl} target="_blank" rel="noopener noreferrer" onclick={closeMobileNavigation} onkeydown={handleMobileNavigationKeydown}>GitHub<span aria-hidden="true">↗</span></a>
         </div>
       </details>
-      <button type="button" aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={theme === 'light'} onclick={toggleTheme} class="theme-toggle grid size-11 shrink-0 place-items-center rounded-full border border-[var(--line)] text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:size-10">
+      <button type="button" aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={theme === 'light'} onclick={toggleTheme} class="theme-toggle grid size-11 shrink-0 place-items-center rounded-full border border-[var(--line)] text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]">
         {#if theme === 'dark'}
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="size-[18px]" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
