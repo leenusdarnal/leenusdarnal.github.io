@@ -267,6 +267,22 @@ test('theme toggle responsive size classes never shrink below a 44px target', ()
   }
 });
 
+test('responsive browser QA records decoded project preview selections at every viewport', async () => {
+  const script = await readFile(new URL('../scripts/check-responsive.mjs', import.meta.url), 'utf8');
+  assert.match(script, /\[data-project-card\] picture > img/);
+  assert.match(script, /image\.decode\(\)/);
+  assert.match(script, /image\.currentSrc/);
+  assert.match(script, /image\.naturalWidth/);
+  assert.match(script, /image\.naturalHeight/);
+  assert.match(script, /source\.srcset/);
+  assert.match(script, /source\.sizes/);
+  assert.match(script, /selectedMatchesSrcset/);
+  assert.match(script, /projectPreviews/);
+  assert.match(script, /transferSize/);
+  assert.match(script, /encodedBodySize/);
+  assert.match(script, /variantWidth <= 768/);
+});
+
 test('responsive browser QA covers both themes at every viewport', async () => {
   const script = await readFile(new URL('../scripts/check-responsive.mjs', import.meta.url), 'utf8');
   assert.match(script, /const themes = \['dark', 'light'\]/);
