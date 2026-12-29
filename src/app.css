@@ -2434,6 +2434,12 @@ body {
 .terminal-body { padding: clamp(1rem, 3vw, 1.8rem); }
 .terminal-aside { padding: clamp(1.2rem, 3vw, 2rem); background: color-mix(in srgb, var(--accent) 3%, var(--panel)); }
 
+/* Keep the personal-space code preview stacked on true phone-width viewports.
+   This override follows the desktop base rule so the mobile breakpoint wins the cascade. */
+@media (max-width: 720px) {
+  .terminal-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
 #faq .faq-item > summary { min-height: 4rem; font-size: 1rem; }
 #about > div { align-items: start; }
 #contact {
