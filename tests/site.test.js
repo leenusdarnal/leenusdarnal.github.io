@@ -253,6 +253,19 @@ test('robots and sitemap are included in the static output', () => {
   assert.match(sitemap, /<loc>https:\/\/leenusdarnal\.github\.io\/<\/loc>/);
 });
 
+test('generated sitemap exactly matches the current homepage project catalogue', () => {
+  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(([, location]) => location);
+  const projectSlugs = [...projectsSource.matchAll(/slug: '([^']+)'/g)].map(([, slug]) => slug);
+  const expectedLocations = [
+    'https://leenusdarnal.github.io/',
+    ...projectSlugs.map((slug) => 'https://leenusdarnal.github.io/projects/' + encodeURIComponent(slug) + '/')
+  ];
+
+  assert.equal(new Set(locations).size, locations.length, 'Sitemap locations must be unique');
+  assert.deepEqual(locations, expectedLocations, 'Sitemap must contain the homepage and every current project route, in catalogue order');
+  assert.ok(!locations.some((location) => /metronome/i.test(location)), 'Removed Metronome routes must not return to the sitemap');
+});
+
 test('theme toggle responsive size classes never shrink below a 44px target', () => {
   const themeToggle = source.match(/<button\b(?=[^>]*class="[^"]*\btheme-toggle\b)[^>]*>/);
   assert.ok(themeToggle, 'Homepage theme toggle button must exist');
