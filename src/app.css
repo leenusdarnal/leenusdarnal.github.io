@@ -1149,8 +1149,7 @@ samp {
   padding-bottom: clamp(3.5rem, 6vw, 5.25rem);
 }
 #about {
-  padding-top: clamp(3.5rem, 6vw, 5.25rem);
-  padding-bottom: clamp(3.5rem, 6vw, 5.25rem);
+  padding-block: clamp(1.75rem, 4vw, 3rem);
 }
 #contact {
   border-radius: 1.4rem;
@@ -1590,12 +1589,10 @@ body {
 }
 .project-secondary-actions[open] > summary span { transform: rotate(45deg); }
 .project-secondary-panel {
-  position: absolute;
-  top: calc(100% + .5rem);
-  left: 0;
-  z-index: 30;
+  position: static;
   display: grid;
-  width: min(15rem, calc(100vw - 3rem));
+  width: min(15rem, 100%);
+  margin-top: .5rem;
   gap: .15rem;
   padding: .55rem;
   border: 1px solid var(--line);
@@ -1642,7 +1639,7 @@ body {
 }
 
 #updates {
-  padding-block: clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(1.75rem, 4vw, 3rem);
 }
 
 #updates .updates-list {
@@ -1805,7 +1802,7 @@ body {
 }
 
 #faq {
-  padding-block: clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(1.75rem, 4vw, 3rem);
 }
 
 .faq-list {
@@ -2725,9 +2722,9 @@ main > :is(#work, #updates, #experiments, #space, #faq, #about, #contact) {
 
 /* Progressive disclosure keeps the first screen focused while retaining every secondary section. */
 .quiet-disclosure-section {
-  margin-block: 1.25rem;
+  margin-block: .65rem;
   border-top: 1px solid var(--line);
-  padding-top: 1rem;
+  padding-top: .65rem;
 }
 .quiet-disclosure {
   border: 1px solid var(--line);
