@@ -98,13 +98,90 @@ async function checkViewport(browser, viewport, theme) {
     const faqDisclosure = page.locator('#faq details.quiet-disclosure > summary');
     const updatesDisclosure = page.locator('#updates details.quiet-disclosure > summary');
     const spaceDisclosure = page.locator('#space details.quiet-disclosure > summary');
+    const aboutDisclosure = page.locator('#about details.quiet-disclosure > summary');
     await faqDisclosure.click();
     await page.getByRole('heading', { name: 'Before you get started.' }).waitFor({ state: 'visible' });
     await updatesDisclosure.click();
     await page.getByRole('heading', { name: 'Recent improvements.' }).waitFor({ state: 'visible' });
     await spaceDisclosure.click();
     await page.locator('.terminal-body pre code').waitFor({ state: 'visible' });
+    await aboutDisclosure.click();
+    await page.getByRole('heading', { name: /Curious by nature/ }).waitFor({ state: 'visible' });
     await page.evaluate(() => document.fonts?.ready);
+
+    // Screenshots can come from a phone browser with "Desktop site" enabled.
+    // Assert the layout against the actual CSS viewport, not the device frame.
+    const layoutTracks = await page.evaluate(() => {
+      const columns = (selector) => {
+        const element = document.querySelector(selector);
+        if (!element) return null;
+        return getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length;
+      };
+      return {
+        cssViewportWidth: window.innerWidth,
+        visualViewportWidth: window.visualViewport?.width ?? null,
+        projectColumns: columns('#work .project-list'),
+        changelogColumns: columns('#updates .updates-list > .update-row'),
+        personalSpaceColumns: columns('#space .terminal-layout'),
+        aboutColumns: columns('#about .quiet-disclosure-content > .grid')
+      };
+    });
+    assert.equal(layoutTracks.cssViewportWidth, viewport.width, viewport.name + ': browser CSS viewport must match the configured profile');
+    if (viewport.width <= 720) {
+      assert.equal(layoutTracks.projectColumns, 1, viewport.name + ': project gallery must use one column in a true phone-width CSS viewport');
+      assert.equal(layoutTracks.changelogColumns, 1, viewport.name + ': changelog entries must stack in a true phone-width CSS viewport');
+      assert.equal(layoutTracks.personalSpaceColumns, 1, viewport.name + ': personal-space preview must stack in a true phone-width CSS viewport');
+    }
+    if (viewport.width < 768) {
+      assert.equal(layoutTracks.aboutColumns, 1, viewport.name + ': About content must stack below the medium breakpoint');
+    }
+    report.viewports.push({ ...viewport, responsiveLayoutTracks: layoutTracks });
+
+    // The playground editor and preview intentionally split only at Tailwind's
+    // large-screen breakpoint. Verify the CSS result instead of judging a
+    // physical-phone screenshot that may have Desktop site mode enabled.
+    const configuratorToggle = page.locator('#space button[aria-controls="personal-space-configurator"]');
+    await configuratorToggle.click();
+    const configuratorSummary = page.locator('#personal-space-configurator .configurator > details > summary');
+    await configuratorSummary.waitFor({ state: 'visible' });
+    await configuratorSummary.click();
+    const configuratorGrid = page.locator('#personal-space-configurator .configurator > details > div.grid');
+    const configuratorColumns = await configuratorGrid.evaluate((element) =>
+      getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length
+    );
+    assert.equal(
+      configuratorColumns,
+      viewport.width >= 1024 ? 2 : 1,
+      viewport.name + ': configuration editor and preview should only split at the large-screen breakpoint'
+    );
+    await configuratorSummary.click();
+    await configuratorToggle.click();
+
+    // Developer tools remain opt-in. When opened, diagnostics switch to one
+    // column at narrow CSS widths and retain two columns only on wider layouts.
+    const developerToolsToggle = page.locator('.lab-controls button[aria-controls="developer-tools-panel"]');
+    assert.equal(await developerToolsToggle.getAttribute('aria-expanded'), 'false', viewport.name + ': developer tools must start collapsed');
+    assert.equal(await page.locator('#developer-tools-panel .diagnostic-grid').count(), 0, viewport.name + ': diagnostics must not mount before the visitor opens developer tools');
+    await developerToolsToggle.click();
+    const diagnosticGrid = page.locator('#developer-tools-panel .diagnostic-grid').first();
+    await diagnosticGrid.waitFor({ state: 'visible' });
+    const diagnosticColumns = await diagnosticGrid.evaluate((element) =>
+      getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length
+    );
+    assert.equal(
+      diagnosticColumns,
+      viewport.width <= 560 ? 1 : 2,
+      viewport.name + ': developer diagnostics columns must follow the actual CSS viewport'
+    );
+    await developerToolsToggle.click();
+    assert.equal(await developerToolsToggle.getAttribute('aria-expanded'), 'false', viewport.name + ': developer tools should close after inspection');
+
+    const layoutAfterOptionalTools = await inspectOverflow(page);
+    assert.equal(
+      layoutAfterOptionalTools.hasHorizontalOverflow,
+      false,
+      viewport.name + ': optional workspace or developer tools introduced horizontal overflow: ' + JSON.stringify(layoutAfterOptionalTools)
+    );
 
     const imageAudit = await page.evaluate(async () => {
       const externalImages = [...document.images]
