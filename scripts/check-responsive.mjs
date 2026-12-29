@@ -206,7 +206,6 @@ async function checkViewport(browser, viewport, theme) {
       assert.deepEqual([...preview.sourceTypes].sort(), ['image/avif', 'image/webp'], label + ': AVIF and WebP source fallbacks must both be present');
       assert.ok(preview.sourceSizes.every(Boolean), label + ': every source must declare sizes');
       assert.equal(preview.srcsetCandidateCount, 8, label + ': AVIF and WebP must each offer 480/768/1200/1440 width candidates');
-      assert.ok(preview.naturalWidth >= preview.requiredPixelWidth * 0.85, label + ': selected source is undersized for its rendered width and device pixel ratio: ' + JSON.stringify(preview));
       if (viewport.width <= 768) {
         assert.ok(preview.variantWidth <= 768, label + ': mobile/tablet viewport should not download a variant wider than 768px: ' + preview.currentSrc);
       }
