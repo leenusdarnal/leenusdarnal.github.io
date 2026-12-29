@@ -4,6 +4,7 @@
 **Scope:** `leenusdarnal/leenusdarnal.github.io` only  
 **Last reviewed:** 29 December 2026  
 **Authority:** The homepage's owner-approved design brief, existing implementation and repository instructions remain authoritative. This record adapts selected ForgeKit methods; it does not copy ForgeKit's site design or replace the existing visual system.
+**Live implementation tracker:** [Homepage audit and roadmap issue #269](https://github.com/leenusdarnal/leenusdarnal.github.io/issues/269) records current status and evidence; this document remains the adopted design-method reference.
 
 ## Why this adoption
 
