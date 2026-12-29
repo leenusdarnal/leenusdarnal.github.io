@@ -377,7 +377,7 @@ test('each selected project has a prerendered case study page', async () => {
     assert.ok(page.includes('href="/#work"') || page.includes('href="/"'), 'Missing return navigation: ' + name);
     assert.ok(page.includes('Project lifecycle and verification'), 'Missing lifecycle metadata: ' + name);
     assert.ok(page.includes('Latest source update'), 'Missing source activity record: ' + name);
-    assert.ok(page.includes('snapshot checked 2026-12-26'), 'Missing commit snapshot date: ' + name);
+    assert.ok(page.includes('snapshot checked 2026-12-29'), 'Missing current commit snapshot date: ' + name);
   }
 });
 
@@ -1366,7 +1366,12 @@ test('project catalogue records lifecycle, dated verification and latest source 
   assert.ok(records.some(([, lifecycle]) => lifecycle === 'early-access'));
   assert.ok(records.some(([, lifecycle]) => lifecycle === 'research-preview'));
   assert.ok(records.some(([, lifecycle]) => lifecycle === 'guide'));
-  assert.match(projectsSource, /lastCommitCheckedAt: '2026-12-26'/);
+  assert.equal((projectsSource.match(/lastCommitCheckedAt: '2026-12-29'/g) ?? []).length, 8, 'Every source repository timestamp must be checked on the current audit date');
+  assert.equal((projectsSource.match(/lastVerifiedAt: '2026-12-29'/g) ?? []).length, 8, 'Every live destination must have a current availability check date');
+  assert.match(projectsSource, /lastCommitAt: '2026-12-28T19:44:34Z'[\\s\\S]*?slug: 'forgekit'/);
+  assert.match(projectsSource, /lastCommitAt: '2026-12-28T05:05:53Z'[\\s\\S]*?slug: 'pdf-utils'/);
+  assert.ok(projectsSource.includes('https://github.com/leenusdarnal/ForgeKit/commit/d78dae20069803a6bd464e275615660a071d2d2664838dab08f340d2915f4b73'), 'ForgeKit latest default-branch commit must be linked');
+  assert.ok(projectsSource.includes('https://github.com/leenusdarnal/pdf-utils/commit/dcf06b1462c5ac2aeab6338b2eb6916fc0ccf03c'), 'PDF Utils latest default-branch commit must be linked');
   assert.match(projectsSource, /export const projects:[\s\S]*?sort\(/);
 });
 
