@@ -142,6 +142,7 @@ async function checkViewport(browser, viewport, theme) {
         const sourceCandidates = sources.flatMap((source) => source.candidates);
         const selectedUrl = new URL(currentSrc, location.href);
         const selectedVariant = selectedUrl.pathname.match(/-(480|768|1200|1440)\.(avif|webp)$/i);
+        const selectedCandidate = sourceCandidates.find((candidate) => candidate.url === selectedUrl.href);
         const selectedResource = performance.getEntriesByName(currentSrc).at(-1);
         const bounds = image.getBoundingClientRect();
 
@@ -163,7 +164,8 @@ async function checkViewport(browser, viewport, theme) {
           sourceTypes: sources.map((source) => source.type),
           sourceSizes: sources.map((source) => source.sizes),
           srcsetCandidateCount: sourceCandidates.length,
-          selectedMatchesSrcset: sourceCandidates.some((candidate) => candidate.url === selectedUrl.href),
+          selectedMatchesSrcset: Boolean(selectedCandidate),
+          selectedWidthMatchesDescriptor: selectedCandidate?.width === Number(selectedVariant?.[1] ?? 0),
           transferSize: selectedResource?.transferSize ?? null,
           encodedBodySize: selectedResource?.encodedBodySize ?? null
         };
@@ -196,7 +198,10 @@ async function checkViewport(browser, viewport, theme) {
       assert.ok(preview.complete && preview.naturalWidth > 0 && preview.naturalHeight > 0 && !preview.decodeError, label + ': preview must decode successfully: ' + JSON.stringify(preview));
       assert.ok(preview.format === 'avif' || preview.format === 'webp', label + ': a modern responsive format should be selected instead of the JPEG fallback: ' + preview.currentSrc);
       assert.ok(preview.selectedMatchesSrcset, label + ': currentSrc must match a declared picture srcset candidate');
-      assert.equal(preview.naturalWidth, preview.variantWidth, label + ': decoded width must match the selected variant descriptor');
+      // With width-descriptor srcset candidates, naturalWidth is density-corrected CSS width, not the encoded bitmap's physical pixel width.
+      assert.ok(Math.abs(preview.naturalWidth - preview.renderedWidth) <= 1, label + ': density-corrected naturalWidth should match the rendered CSS width: ' + JSON.stringify(preview));
+      assert.ok(preview.selectedWidthMatchesDescriptor, label + ': selected URL width must match its srcset descriptor');
+      assert.ok(preview.variantWidth >= preview.requiredPixelWidth * 0.85, label + ': selected bitmap width is undersized for its rendered width and device pixel ratio: ' + JSON.stringify(preview));
       assert.ok(preview.renderedWidth > 0 && preview.imageSizes, label + ': responsive width and sizes metadata must be present');
       assert.deepEqual([...preview.sourceTypes].sort(), ['image/avif', 'image/webp'], label + ': AVIF and WebP source fallbacks must both be present');
       assert.ok(preview.sourceSizes.every(Boolean), label + ': every source must declare sizes');
