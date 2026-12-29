@@ -63,9 +63,12 @@ test('mobile technical previews enforce a readable minimum font size', async () 
 });
 
 test('About copy stays concise and readable for first-time visitors', () => {
-  const about = personalSpaceConfigSource.match(/about:\\s*\\{[\\s\\S]*?paragraphs:\\s*\\[([\\s\\S]*?)\\]\\s*\\}/);
-  assert.ok(about, 'About copy should remain in the shared personal-space configuration');
-  const paragraphs = [...about[1].matchAll(/'([^']*)'|"([^"]*)"/g)].map(([, single, double]) => single ?? double);
+  const aboutStart = personalSpaceConfigSource.indexOf('    about: {');
+  const contactStart = personalSpaceConfigSource.indexOf('    contact: {', aboutStart);
+  const aboutSource = personalSpaceConfigSource.slice(aboutStart, contactStart);
+  const paragraphBlock = aboutSource.match(/paragraphs: \\[([\\s\\S]*?)\\]/);
+  assert.ok(paragraphBlock, 'About copy should remain in the shared personal-space configuration');
+  const paragraphs = [...paragraphBlock[1].matchAll(/'([^']*)'|"([^"]*)"/g)].map(([, single, double]) => single ?? double);
   assert.ok(paragraphs.length > 0, 'About section should retain its supporting copy');
   assert.ok(paragraphs.every((paragraph) => paragraph.trim().split(/\\s+/).length <= 20), 'Each About sentence should stay within 20 words');
   assert.ok(paragraphs.join(' ').trim().split(/\\s+/).length <= 45, 'About copy should remain concise enough to scan quickly');
