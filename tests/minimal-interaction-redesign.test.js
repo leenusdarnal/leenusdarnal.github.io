@@ -138,7 +138,7 @@ test('personal space, about, contact, configurator, navigation and SEO entry poi
   assert.match(config, /Privacy-first apps/);
   assert.match(config, /Creative coding/);
   assert.match(config, /Learning by building/);
-  assert.match(config, /I enjoy turning everyday problems/);
+  assert.match(config, /I turn everyday problems and ideas into useful digital tools/);
   assert.match(config, /I like making things that feel simple to use/);
   assert.match(config, /contactEmail:/);
   assert.match(homepage, /application\/ld\+json/);
