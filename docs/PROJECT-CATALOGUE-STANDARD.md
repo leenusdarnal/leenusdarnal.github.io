@@ -62,4 +62,4 @@ Lifecycle is a catalogue classification, not a real-time availability signal. Av
 
 ## Current catalogue snapshot
 
-All nine records have a lifecycle classification, source-activity snapshot, verification scope and latest commit event. All eight live destinations returned HTTP 200 in the 29 Dec 2026 availability check. This does not certify their workflows, privacy, security, accessibility or feature completeness. This snapshot does not certify linked applications' runtime privacy, accessibility, legal correctness or operational readiness.
+All eight project records have a lifecycle classification, source-activity snapshot, verification scope and latest commit event. All eight live destinations returned HTTP 200 in the 29 Dec 2026 availability check. This does not certify their workflows, privacy, security, accessibility or feature completeness. This snapshot does not certify linked applications' runtime privacy, accessibility, legal correctness or operational readiness.
