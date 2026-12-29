@@ -278,9 +278,9 @@ test('responsive browser QA records decoded project preview selections at every 
   assert.match(script, /source\.sizes/);
   assert.match(script, /selectedMatchesSrcset/);
   assert.match(script, /selectedWidthMatchesDescriptor/);
-  assert.match(script, /Math\.abs\(preview\.naturalWidth - preview\.renderedWidth\) <= Math\.max\(2, preview\.renderedWidth \* 0\.01\)/);
+  assert.match(script, /naturalWidth is density-corrected using the selected srcset candidate and sizes slot/);
   assert.match(script, /preview\.variantWidth >= preview\.requiredPixelWidth \* 0\.85/);
-  assert.doesNotMatch(script, /preview\.naturalWidth >= preview\.requiredPixelWidth/, 'Density-corrected naturalWidth must not be used as a physical source-pixel width');
+  assert.doesNotMatch(script, /preview\.naturalWidth\s*(?:>=|===|>)\s*preview\.(?:requiredPixelWidth|variantWidth|renderedWidth)/, 'Density-corrected naturalWidth must not be treated as a physical source width or rendered box equality');
   assert.match(script, /density-corrected/);
   assert.match(script, /projectPreviews/);
   assert.match(script, /transferSize/);
