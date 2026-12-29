@@ -1,8 +1,9 @@
-import { personalSpaceConfig } from '$lib/personal-space.config';
-import { projects } from '$lib/projects';
+import { personalSpaceConfig } from '../../lib/personal-space.config';
+import { projects } from '../../lib/projects';
 
 export const prerender = true;
 
+/** @param {string} value */
 function escapeXml(value) {
   return value
     .replaceAll('&', '&amp;')
