@@ -3,6 +3,8 @@
 **Baseline date:** 11 November 2026  
 **Coordination repository:** https://github.com/leenusdarnal/leenusdarnal.github.io
 
+> **Historical planning snapshot (11 November 2026).** This document preserves the original cross-project planning record; it is not the live homepage task tracker. Current homepage implementation status and evidence are maintained in [Issue #269](https://github.com/leenusdarnal/leenusdarnal.github.io/issues/269). For this homepage project, linked application repositories are read-only: this document does not authorize changes to those repositories or changes to their hosting.
+
 This is the master implementation register for the personal website and connected applications. It consolidates the homepage roadmap with cross-project work on security, privacy, data safety, accessibility, compatibility, reliability, testing, performance, documentation and maintenance.
 
 ## Principles
