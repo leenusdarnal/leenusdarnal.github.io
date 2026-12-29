@@ -1591,7 +1591,7 @@ body {
 .project-secondary-panel {
   position: static;
   display: grid;
-  width: min(15rem, 100%);
+  width: min(15rem, calc(100vw - 3rem));
   margin-top: .5rem;
   gap: .15rem;
   padding: .55rem;
