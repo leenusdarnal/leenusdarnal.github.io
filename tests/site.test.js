@@ -26,6 +26,7 @@ const previewImageComponent = await readFile(new URL('../src/lib/ProjectPreviewI
 const previewOptimizer = await readFile(new URL('../scripts/optimize-project-previews.mjs', import.meta.url), 'utf8');
 const captureScript = await readFile(new URL('../scripts/capture-project-previews.mjs', import.meta.url), 'utf8');
 const monitorWorkflow = await readFile(new URL('../.github/workflows/monitor-sites.yml', import.meta.url), 'utf8');
+const responsiveBrowserScript = await readFile(new URL('../scripts/check-responsive.mjs', import.meta.url), 'utf8');
 
 
 test('PixelForge case-study content and local file inputs cannot widen mobile layout tracks', () => {
@@ -36,6 +37,21 @@ test('PixelForge case-study content and local file inputs cannot widen mobile la
   assert.match(imageComparisonSource, /<section class="[^"]*\bmin-w-0\b/);
   assert.match(imageComparisonSource, /<label class="grid min-w-0 max-w-full/);
   assert.ok(imageComparisonSource.includes('class="block min-w-0 max-w-full w-full'), 'Local image file inputs must shrink within their parent on narrow screens');
+});
+
+test('responsive browser QA distinguishes handset screenshots from the actual CSS viewport', () => {
+  assert.match(responsiveBrowserScript, /isMobile: viewport\.mobile/);
+  assert.match(responsiveBrowserScript, /hasTouch: viewport\.mobile/);
+  assert.match(responsiveBrowserScript, /deviceScaleFactor: viewport\.mobile \? 2 : 1/);
+  assert.match(responsiveBrowserScript, /await page\.setViewportSize\(\{ width: viewport\.width, height: viewport\.height \}\)/);
+  assert.match(responsiveBrowserScript, /cssViewportWidth: window\.innerWidth/);
+  assert.match(responsiveBrowserScript, /if \(viewport\.width <= 720\)[\s\S]*?projectColumns[\s\S]*?changelogColumns[\s\S]*?personalSpaceColumns/);
+  assert.match(responsiveBrowserScript, /configuratorColumns,[\s\S]*?viewport\.width >= 1024 \? 2 : 1/);
+  assert.match(responsiveBrowserScript, /diagnosticColumns,[\s\S]*?viewport\.width <= 560 \? 1 : 2/);
+  assert.match(css, /@media \(max-width: 720px\)[\s\S]*?\.project-list \{ grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(css, /@media \(max-width: 720px\)[\s\S]*?#updates \.updates-list > \.update-row \{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(css, /@media \(max-width: 720px\)[\s\S]*?\.terminal-layout \{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(css, /@media \(max-width: 560px\) \{ \.diagnostic-grid \{ grid-template-columns: 1fr; \} \}/);
 });
 
 test('mobile navigation closes after selection and Escape restores focus to its trigger', () => {
