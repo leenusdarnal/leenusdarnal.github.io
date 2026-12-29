@@ -2,14 +2,15 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-const [monitor, captureWorkflow, captureScript, homepage, config, experiments, projects] = await Promise.all([
+const [monitor, captureWorkflow, captureScript, homepage, config, experiments, projects, responsive] = await Promise.all([
   readFile(new URL('../.github/workflows/monitor-sites.yml', import.meta.url), 'utf8'),
   readFile(new URL('../.github/workflows/capture-project-previews.yml', import.meta.url), 'utf8'),
   readFile(new URL('../scripts/capture-project-previews.mjs', import.meta.url), 'utf8'),
   readFile(new URL('../src/routes/+page.svelte', import.meta.url), 'utf8'),
   readFile(new URL('../src/lib/personal-space.config.ts', import.meta.url), 'utf8'),
   readFile(new URL('../src/lib/ArchitectureExperiments.svelte', import.meta.url), 'utf8'),
-  readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8')
+  readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8'),
+  readFile(new URL('../scripts/check-responsive.mjs', import.meta.url), 'utf8')
 ]);
 
 test('homepage and linked-project uptime checks run as separate jobs', () => {
@@ -86,4 +87,11 @@ test('project repository activity snapshots are dated and checked against their 
     assert.ok(item.checkedAt >= item.commitAt.slice(0, 10), item.slug + ' snapshot date is not earlier than the latest commit');
   }
   assert.match(projects, /\.sort\(\(a, b\) => Number\(b\.slug === 'forgekit'\) - Number\(a\.slug === 'forgekit'\) \|\| Date\.parse\(b\.lastCommitAt\) - Date\.parse\(a\.lastCommitAt\)\)/);
+});
+
+
+test('responsive image source cap accounts for rendered width and device-pixel ratio', () => {
+  assert.match(responsive, /const maxEfficientVariantWidth = Math\.max\(768, Math\.ceil\(preview\.requiredPixelWidth \/ 0\.85\)\)/);
+  assert.match(responsive, /preview\.variantWidth <= maxEfficientVariantWidth/);
+  assert.doesNotMatch(responsive, /preview\.variantWidth <= 768/);
 });

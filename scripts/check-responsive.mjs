@@ -206,7 +206,11 @@ async function checkViewport(browser, viewport, theme) {
       assert.ok(preview.sourceSizes.every(Boolean), label + ': every source must declare sizes');
       assert.equal(preview.srcsetCandidateCount, 8, label + ': AVIF and WebP must each offer 480/768/1200/1440 width candidates');
       if (viewport.width <= 768) {
-        assert.ok(preview.variantWidth <= 768, label + ': mobile/tablet viewport should not download a variant wider than 768px: ' + preview.currentSrc);
+        // Keep a 768px floor for compact cards, but allow enough physical pixels for the rendered
+        // card width at the emulated DPR. A 768 CSS-pixel tablet at DPR 2 can legitimately need
+        // a 1440px candidate; an unconditional 768px source cap under-serves that viewport.
+        const maxEfficientVariantWidth = Math.max(768, Math.ceil(preview.requiredPixelWidth / 0.85));
+        assert.ok(preview.variantWidth <= maxEfficientVariantWidth, label + ': mobile/tablet viewport selected an unnecessarily large variant for its rendered width and DPR: ' + JSON.stringify({ ...preview, maxEfficientVariantWidth }));
       }
     }
     await page.getByRole('heading', { name: 'Recent improvements.' }).waitFor({ state: 'visible' });
