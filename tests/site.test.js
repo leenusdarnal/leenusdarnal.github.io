@@ -29,13 +29,13 @@ const monitorWorkflow = await readFile(new URL('../.github/workflows/monitor-sit
 
 
 test('PixelForge case-study content and local file inputs cannot widen mobile layout tracks', () => {
-  assert.match(projectDetailSource, /<main id="project-main" class="[^"]*\\bmin-w-0\\b/);
-  assert.match(projectDetailSource, /class="mt-16 grid min-w-0 grid-cols-\\[minmax\\(0,1fr\\)\\][^"]*"/);
+  assert.match(projectDetailSource, /<main id="project-main" class="[^"]*\bmin-w-0\b/);
+  assert.match(projectDetailSource, /class="mt-16 grid min-w-0 grid-cols-\[minmax\(0,1fr\)\][^"]*"/);
   assert.match(projectDetailSource, /<section class="min-w-0" aria-labelledby="overview-heading">/);
   assert.match(projectDetailSource, /<aside class="min-w-0 space-y-8">/);
-  assert.match(imageComparisonSource, /<section class="[^"]*\\bmin-w-0\\b/);
+  assert.match(imageComparisonSource, /<section class="[^"]*\bmin-w-0\b/);
   assert.match(imageComparisonSource, /<label class="grid min-w-0 max-w-full/);
-  assert.match(imageComparisonSource, /<input type="file"[^>]*class="[^"]*\\bmin-w-0\\b[^"]*\\bmax-w-full\\b/);
+  assert.match(imageComparisonSource, /<input type="file"[^>]*class="[^"]*\bmin-w-0\b[^"]*\bmax-w-full\b/);
 });
 
 test('mobile navigation closes after selection and Escape restores focus to its trigger', () => {
