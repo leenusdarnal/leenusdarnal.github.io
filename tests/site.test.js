@@ -341,19 +341,24 @@ test('each selected project has a prerendered case study page', async () => {
   }
 });
 
-test('sitemap includes every prerendered project case study', () => {
-  for (const slug of [
-    'pixelforge-studio',
-    'meshspace',
-    'sikkim-government-salary-calculator',
-    'pixelcutout',
-    'guitarlab',
-    'forgekit',
-    'pdf-utils',
-    'gazette-desk'
-  ]) {
-    assert.ok(sitemap.includes(`https://leenusdarnal.github.io/projects/${slug}/`), 'Missing sitemap URL: ' + slug);
-  }
+test('sitemap contains exactly the homepage and current catalogue routes', () => {
+  const origin = 'https://leenusdarnal.github.io';
+  const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(([, url]) => url.trim());
+  const projectSlugs = [...projectsSource.matchAll(/^\\s+slug: '([^']+)'/gm)].map(([, slug]) => slug);
+  const expectedUrls = [origin + '/', ...projectSlugs.map((slug) => origin + '/projects/' + slug + '/')];
+
+  assert.ok(sitemapUrls.length > 0, 'Generated sitemap must contain URLs');
+  assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'Sitemap URLs must not be duplicated');
+  assert.ok(sitemapUrls.every((url) => {
+    try {
+      const parsed = new URL(url);
+      return parsed.origin === origin && parsed.pathname.endsWith('/');
+    } catch {
+      return false;
+    }
+  }), 'Sitemap URLs must be same-origin canonical trailing-slash URLs');
+  assert.deepEqual([...sitemapUrls].sort(), [...expectedUrls].sort(), 'Sitemap must match the homepage and shared project catalogue exactly');
+  assert.doesNotMatch(sitemap, /metronome/i, 'Removed projects must not remain in the sitemap');
 });
  
 test('homepage links each project to its case study', () => {
