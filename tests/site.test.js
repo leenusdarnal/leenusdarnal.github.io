@@ -343,8 +343,8 @@ test('each selected project has a prerendered case study page', async () => {
 
 test('sitemap contains exactly the homepage and current catalogue routes', () => {
   const origin = 'https://leenusdarnal.github.io';
-  const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(([, url]) => url.trim());
-  const projectSlugs = [...projectsSource.matchAll(/^\\s+slug: '([^']+)'/gm)].map(([, slug]) => slug);
+  const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url.trim());
+  const projectSlugs = [...projectsSource.matchAll(/^\s+slug: '([^']+)'/gm)].map(([, slug]) => slug);
   const expectedUrls = [origin + '/', ...projectSlugs.map((slug) => origin + '/projects/' + slug + '/')];
 
   assert.ok(sitemapUrls.length > 0, 'Generated sitemap must contain URLs');
