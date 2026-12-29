@@ -1,5 +1,7 @@
 # Agent instructions for the homepage repository
 
+**Live homepage audit and implementation tracker:** [Issue #269](https://github.com/leenusdarnal/leenusdarnal.github.io/issues/269). Use that issue for current task status, sequencing and evidence. This file remains the authoritative repository-scope and implementation-guardrail document; do not maintain a competing roadmap here.
+
 These instructions apply only to `leenusdarnal/leenusdarnal.github.io`.
 
 ## Repository boundary — mandatory

@@ -3,7 +3,9 @@
 **Site:** https://leenusdarnal.github.io/  
 **Repository:** https://github.com/leenusdarnal/leenusdarnal.github.io  
 **Scope:** Live homepage, desktop/mobile presentation, primary navigation and project-discovery journeys, project detail routes, PixelForge comparison initial state, accessibility and performance evidence.  
-**Status:** Audit recorded for reference. No implementation changes were made as part of this audit.
+**Status:** Historical audit recorded for reference. No implementation changes were made as part of this audit.
+
+> **Historical audit — 19 November 2026.** Its observations and recommendations are date-bound and do not describe the current implementation. Use [Issue #269](https://github.com/leenusdarnal/leenusdarnal.github.io/issues/269) for live status, current evidence and remaining work. The approved design brief remains authoritative for design decisions.
 
 ## Executive summary
 
