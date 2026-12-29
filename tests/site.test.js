@@ -517,6 +517,7 @@ test('all project preview images use responsive AVIF/WebP with authentic origina
   }
   assert.match(previewOptimizer, /originalsPreserved: true/);
   assert.match(source, /<ProjectPreviewImage slug=\{projects\[0\]\.slug\}/);
+  assert.ok(source.includes('sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1023px) calc(100vw - 4rem), 48vw"'), 'Featured preview sizes must reflect the full-width tablet layout and split desktop layout');
   assert.match(source, /<ProjectPreviewImage slug=\{project\.slug\}/);
   assert.match(projectDetailSource, /<ProjectPreviewImage slug=\{project\.slug\}/);
 
