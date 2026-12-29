@@ -55,6 +55,7 @@ jobs:
         run: node scripts/check-responsive.mjs
 
       - name: Run WCAG 2.2 A/AA and keyboard accessibility checks
+        if: always()
         env:
           SITE_URL: https://leenusdarnal.github.io/
         run: node scripts/check-accessibility.mjs
