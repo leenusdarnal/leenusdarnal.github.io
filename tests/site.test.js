@@ -53,6 +53,7 @@ test('homepage includes a dated updates section with verified release links', ()
   assert.match(html, /Salary Calculator destination corrected/);
   assert.match(html, /Preview captures fail independently/);
   assert.match(html, /Homepage health is reported separately/);
+  assert.match(html, /Coordinated Universal Time \(UTC\) timestamp/);
   assert.match(html, /Full change history/);
 });
 
