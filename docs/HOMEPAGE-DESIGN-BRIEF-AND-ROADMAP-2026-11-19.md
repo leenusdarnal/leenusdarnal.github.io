@@ -4,6 +4,8 @@
 **Repository:** `leenusdarnal/leenusdarnal.github.io`  
 **Production site:** https://leenusdarnal.github.io/
 
+> **Historical implementation snapshot (19 November 2026).** The owner-approved design decisions below remain the design baseline; the dated task checkboxes are historical and do not represent current completion status. Use [Issue #269](https://github.com/leenusdarnal/leenusdarnal.github.io/issues/269) for the live implementation roadmap and verification evidence. Preserve the decisions recorded here unless the owner explicitly changes them.
+
 ## Approved design brief
 
 The homepage should be a balanced hybrid portfolio and practical-tool hub. It should communicate identity, useful applications and engineering credibility in the opening experience without turning into a long personal biography or a dense project catalogue.
