@@ -285,7 +285,9 @@ test('responsive browser QA records decoded project preview selections at every 
   assert.match(script, /projectPreviews/);
   assert.match(script, /transferSize/);
   assert.match(script, /encodedBodySize/);
-  assert.match(script, /variantWidth <= 768/);
+  assert.match(script, /preview\.variantWidth <= maxEfficientVariantWidth/);
+  assert.match(script, /Math\.max\(768, Math\.ceil\(preview\.requiredPixelWidth \/ 0\.85\)\)/);
+  assert.doesNotMatch(script, /preview\.variantWidth <= 768/, 'Tablet source selection must account for rendered width and device-pixel ratio');
 });
 
 test('responsive browser QA covers both themes at every viewport', async () => {
