@@ -73,7 +73,9 @@ async function checkViewport(browser, viewport, theme) {
     serviceWorkers: 'allow'
   });
   await context.addInitScript((value) => {
-    try { localStorage.setItem('site-theme', value); } catch {}
+    try {
+      if (!localStorage.getItem('site-theme')) localStorage.setItem('site-theme', value);
+    } catch {}
   }, theme);
   const page = await context.newPage();
   // Apply the profile at page level as well as context level. This keeps the
