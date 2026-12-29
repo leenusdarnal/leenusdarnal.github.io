@@ -277,6 +277,10 @@ test('responsive browser QA records decoded project preview selections at every 
   assert.match(script, /source\.srcset/);
   assert.match(script, /source\.sizes/);
   assert.match(script, /selectedMatchesSrcset/);
+  assert.match(script, /selectedWidthMatchesDescriptor/);
+  assert.match(script, /Math\.abs\(preview\.naturalWidth - preview\.renderedWidth\) <= 1/);
+  assert.match(script, /preview\.variantWidth >= preview\.requiredPixelWidth \* 0\.85/);
+  assert.match(script, /density-corrected/);
   assert.match(script, /projectPreviews/);
   assert.match(script, /transferSize/);
   assert.match(script, /encodedBodySize/);
