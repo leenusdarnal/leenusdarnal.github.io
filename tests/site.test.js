@@ -240,6 +240,20 @@ test('robots and sitemap are included in the static output', () => {
   assert.match(sitemap, /<loc>https:\/\/leenusdarnal\.github\.io\/<\/loc>/);
 });
 
+test('theme toggle responsive size classes never shrink below a 44px target', () => {
+  const themeToggle = source.match(/<button\\b(?=[^>]*class="[^"]*\\btheme-toggle\\b)[^>]*>/);
+  assert.ok(themeToggle, 'Homepage theme toggle button must exist');
+  const classAttribute = themeToggle[0].match(/class="([^"]+)"/)?.[1] ?? '';
+  const sizeClasses = classAttribute.split(/\\s+/).filter((name) => /(?:^|:)size-\\d/.test(name));
+
+  assert.ok(sizeClasses.includes('size-11'), 'Theme toggle must retain its 44px base target');
+  for (const sizeClass of sizeClasses) {
+    const match = sizeClass.match(/(?:^|:)size-(\\d+(?:\\.\\d+)?)/);
+    assert.ok(match, 'Unexpected non-numeric theme toggle size class: ' + sizeClass);
+    assert.ok(Number(match[1]) >= 11, 'Responsive theme toggle target must remain at least 44px: ' + sizeClass);
+  }
+});
+
 function relativeLuminance(hex) {
   const channels = [1, 3, 5].map((start) => {
     const channel = Number.parseInt(hex.slice(start, start + 2), 16) / 255;
