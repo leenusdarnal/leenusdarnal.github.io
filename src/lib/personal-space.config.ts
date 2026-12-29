@@ -168,8 +168,9 @@ export const personalSpaceConfig = {
       title: 'Curious by nature.',
       subtitle: 'Practical by design.',
       paragraphs: [
-        'I enjoy turning everyday problems and passing ideas into useful digital tools. The things I make tend to sit somewhere between clean interfaces, browser capabilities and practical problem-solving.',
-        "I like making things that feel simple to use, respect people's privacy and work well across devices. This site is where I keep a record of those experiments, share the projects that grow from them and collect what I learn along the way."
+        'I turn everyday problems and ideas into useful digital tools.',
+        'I care about clear interfaces, privacy and practical problem-solving.',
+        'This site shares the projects I build and what I learn along the way.'
       ]
     },
     contact: {
