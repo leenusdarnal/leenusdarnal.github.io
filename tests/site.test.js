@@ -63,7 +63,8 @@ test('mobile technical previews enforce a readable minimum font size', async () 
 });
 
 test('About copy stays concise and readable for first-time visitors', () => {
-  const aboutStart = personalSpaceConfigSource.indexOf('    about: {');
+  const configStart = personalSpaceConfigSource.indexOf('export const personalSpaceConfig = {');
+  const aboutStart = personalSpaceConfigSource.indexOf('    about: {', configStart);
   const contactStart = personalSpaceConfigSource.indexOf('    contact: {', aboutStart);
   const aboutSource = personalSpaceConfigSource.slice(aboutStart, contactStart);
   const paragraphs = aboutSource.split(String.fromCharCode(10))
