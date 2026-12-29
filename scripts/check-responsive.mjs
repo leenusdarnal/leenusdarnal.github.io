@@ -325,6 +325,62 @@ async function checkViewport(browser, viewport, theme) {
       );
     }
 
+    // The More options panel used to be absolutely positioned and clipped by
+    // the project cards. Exercise featured and standard cards at each viewport.
+    const actionCardIndexes = [...new Set([0, Math.floor(projectCardCount / 2), projectCardCount - 1])];
+    for (const index of actionCardIndexes) {
+      const card = page.locator('article[data-project-card]').nth(index);
+      const menu = card.locator('details.project-secondary-actions').first();
+      assert.equal(await menu.count(), 1, viewport.name + ': project card ' + index + ' must expose More options');
+      const trigger = menu.locator(':scope > summary');
+      await menu.scrollIntoViewIfNeeded();
+      await trigger.click();
+      const panel = menu.locator(':scope > .project-secondary-panel');
+      await panel.waitFor({ state: 'visible' });
+      await panel.scrollIntoViewIfNeeded();
+      const geometry = await panel.evaluate((element) => {
+        const panelRect = element.getBoundingClientRect();
+        const cardRect = element.closest('[data-project-card]').getBoundingClientRect();
+        const triggerRect = element.parentElement.querySelector(':scope > summary').getBoundingClientRect();
+        return {
+          position: getComputedStyle(element).position,
+          top: panelRect.top,
+          bottom: panelRect.bottom,
+          height: panelRect.height,
+          triggerBottom: triggerRect.bottom,
+          cardBottom: cardRect.bottom,
+          viewportHeight: window.innerHeight
+        };
+      });
+      assert.equal(geometry.position, 'static', viewport.name + ': More options must remain in normal card flow');
+      assert.ok(geometry.height > 0, viewport.name + ': More options panel must have visible content');
+      assert.ok(geometry.top >= geometry.triggerBottom - 1, viewport.name + ': More options panel must appear below its trigger');
+      assert.ok(geometry.bottom <= geometry.cardBottom + 1, viewport.name + ': More options panel must expand the card instead of being clipped');
+      assert.ok(geometry.top >= -1 && geometry.bottom <= geometry.viewportHeight + 1, viewport.name + ': More options panel must be scrollable into the visible viewport');
+      await trigger.click();
+    }
+
+    const disclosureSpacing = await page.evaluate(() => {
+      const sections = ['updates', 'faq', 'about'].map((id) => {
+        const style = getComputedStyle(document.getElementById(id));
+        return {
+          id,
+          paddingTop: Number.parseFloat(style.paddingTop),
+          paddingBottom: Number.parseFloat(style.paddingBottom)
+        };
+      });
+      const experiments = getComputedStyle(document.querySelector('#experiments'));
+      return {
+        sections,
+        experimentMargin: Number.parseFloat(experiments.marginBlockStart),
+        experimentPadding: Number.parseFloat(experiments.paddingTop)
+      };
+    });
+    for (const section of disclosureSpacing.sections) {
+      assert.ok(section.paddingTop <= 52 && section.paddingBottom <= 52, viewport.name + ': ' + section.id + ' has excessive collapsed-section spacing: ' + JSON.stringify(section));
+    }
+    assert.ok(disclosureSpacing.experimentMargin <= 12 && disclosureSpacing.experimentPadding <= 12, viewport.name + ': architecture disclosure spacing is excessive: ' + JSON.stringify(disclosureSpacing));
+
     const themeButton = page.getByRole('button', { name: /^Switch to (light|dark) theme$/ });
     assert.equal(await themeButton.count(), 1, viewport.name + ': theme button is missing or unnamed');
     const themeBefore = await page.locator('html').getAttribute('data-theme');
