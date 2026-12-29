@@ -1122,11 +1122,11 @@ test('preview refresh dispatches a Pages deployment when captured images change'
 });
 
 test('project action panels expand within cards and secondary sections use compact spacing', () => {
-  const panelRule = css.match(/\\.project-secondary-panel\\s*\\{([^}]*)\\}/)?.[1];
+  const panelRule = css.match(/\.project-secondary-panel\s*\{([^}]*)\}/)?.[1];
   assert.ok(panelRule, 'Project More options panel styles must exist');
-  assert.match(panelRule, /position:\\s*static/, 'The More options panel must participate in card layout instead of escaping and being clipped');
-  assert.match(panelRule, /margin-top:\\s*\\.5rem/, 'The panel must retain a small gap below its trigger');
-  assert.doesNotMatch(panelRule, /position:\\s*absolute/, 'The More options panel must not be positioned outside card flow');
+  assert.match(panelRule, /position:\s*static/, 'The More options panel must participate in card layout instead of escaping and being clipped');
+  assert.match(panelRule, /margin-top:\s*\.5rem/, 'The panel must retain a small gap below its trigger');
+  assert.doesNotMatch(panelRule, /position:\s*absolute/, 'The More options panel must not be positioned outside card flow');
 
   const lastRule = (selector) => {
     const start = css.lastIndexOf(selector + ' {');
@@ -1135,13 +1135,13 @@ test('project action panels expand within cards and secondary sections use compa
     return start < 0 || open < 0 || close < 0 ? '' : css.slice(open + 1, close);
   };
   for (const selector of ['#updates', '#faq', '#about']) {
-    assert.match(lastRule(selector), /padding-block:\\s*clamp\\(1\\.75rem, 4vw, 3rem\\)/, selector + ' should use compact, responsive vertical padding');
+    assert.match(lastRule(selector), /padding-block:\s*clamp\(1\.75rem, 4vw, 3rem\)/, selector + ' should use compact, responsive vertical padding');
   }
 
-  const experimentSection = css.match(/\\.quiet-disclosure-section\\s*\\{([^}]*)\\}/)?.[1];
+  const experimentSection = css.match(/\.quiet-disclosure-section\s*\{([^}]*)\}/)?.[1];
   assert.ok(experimentSection, 'The architecture disclosure section must retain its divider');
-  assert.match(experimentSection, /margin-block:\\s*\\.65rem/);
-  assert.match(experimentSection, /padding-top:\\s*\\.65rem/);
+  assert.match(experimentSection, /margin-block:\s*\.65rem/);
+  assert.match(experimentSection, /padding-top:\s*\.65rem/);
 });
 
 
