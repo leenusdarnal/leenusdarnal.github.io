@@ -254,6 +254,20 @@ test('theme toggle responsive size classes never shrink below a 44px target', ()
   }
 });
 
+test('responsive browser QA covers both themes at every viewport', async () => {
+  const script = await readFile(new URL('../scripts/check-responsive.mjs', import.meta.url), 'utf8');
+  assert.match(script, /const themes = \['dark', 'light'\]/);
+  assert.match(script, /for \(const theme of themes\)/);
+  assert.match(script, /homepage-.*viewport\.name.*theme/);
+});
+
+test('accessibility QA runs even when responsive viewport checks fail', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/responsive-browser-qa.yml', import.meta.url), 'utf8');
+  const step = workflow.match(/- name: Run WCAG 2\.2 A\/AA and keyboard accessibility checks[\s\S]*?run: node scripts\/check-accessibility\.mjs/);
+  assert.ok(step, 'Accessibility QA step must remain present');
+  assert.match(step[0], /if: always\(\)/, 'Accessibility QA must run after a responsive test failure');
+});
+
 function relativeLuminance(hex) {
   const channels = [1, 3, 5].map((start) => {
     const channel = Number.parseInt(hex.slice(start, start + 2), 16) / 255;
