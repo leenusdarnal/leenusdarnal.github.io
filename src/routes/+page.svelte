@@ -197,7 +197,7 @@
       <article data-project-card data-category={projects[0].categories.join(' ')} aria-labelledby="project-featured-title" aria-describedby="project-featured-description" class="home-project-card home-project-card--featured project-card group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--panel)] transition duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--accent)_55%,var(--line))]">
         <div class="grid lg:grid-cols-[1.12fr_0.88fr]">
           <div aria-hidden="true" class="relative flex min-h-[220px] items-center justify-center overflow-hidden bg-[var(--panel-soft)] sm:min-h-[300px] lg:min-h-[370px]">
-            <ProjectPreviewImage slug={projects[0].slug} src={projects[0].caseStudy.previewImage} alt="" width={projects[0].caseStudy.previewWidth ?? 1440} height={projects[0].caseStudy.previewHeight ?? 900} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 48vw, 640px" className="absolute inset-0 size-full object-cover object-top" />
+            <ProjectPreviewImage slug={projects[0].slug} src={projects[0].caseStudy.previewImage} alt="" width={projects[0].caseStudy.previewWidth ?? 1440} height={projects[0].caseStudy.previewHeight ?? 900} sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1023px) calc(100vw - 4rem), 48vw" className="absolute inset-0 size-full object-cover object-top" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/15"></div>
             <div class="project-preview-meta">
               <span class="project-preview-name">{projects[0].name}</span>
