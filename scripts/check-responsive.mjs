@@ -135,8 +135,6 @@ async function checkViewport(browser, viewport, theme) {
     if (viewport.width < 768) {
       assert.equal(layoutTracks.aboutColumns, 1, viewport.name + ': About content must stack below the medium breakpoint');
     }
-    report.viewports.push({ ...viewport, responsiveLayoutTracks: layoutTracks });
-
     // The playground editor and preview intentionally split only at Tailwind's
     // large-screen breakpoint. Verify the CSS result instead of judging a
     // physical-phone screenshot that may have Desktop site mode enabled.
@@ -502,6 +500,7 @@ async function checkViewport(browser, viewport, theme) {
       ...viewport,
       theme,
       configuredPageViewport: page.viewportSize(),
+      responsiveLayoutTracks: layoutTracks,
       httpStatus: response.status(),
       initialLayout,
       finalLayout,
