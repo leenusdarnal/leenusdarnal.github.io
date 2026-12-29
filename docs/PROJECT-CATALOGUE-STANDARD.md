@@ -2,7 +2,7 @@
 
 **Owner:** Homepage repository  
 **Catalogue source:** `src/lib/projects.ts`  
-**Snapshot date:** 15 December 2026
+**Snapshot date:** 29 December 2026
 
 This document defines how the homepage records project identity, lifecycle, repository activity, destination verification and project-specific follow-up. The catalogue is curated; it is not a mirror of every repository owned by the maintainer.
 
@@ -35,11 +35,11 @@ Lifecycle is a catalogue classification, not a real-time availability signal. Av
 ## Verification rules
 
 1. Check the exact `live` destination and `source` repository; do not derive URLs.
-2. Record `lastVerifiedAt` only after the homepage destination has been checked. A browser interaction check should be described specifically in `verificationNote`.
+2. Record `lastVerifiedAt` only after the exact homepage destination has been checked; a fresh HTTP response is an availability observation, not proof of an interactive workflow. Describe any browser interaction check specifically in `verificationNote`.
 3. A monitoring HTTP response is an availability observation, not an interaction, privacy or security audit.
 4. Use `null` for an unknown verification date. Never backdate or infer a check.
 5. Keep known privacy, fidelity, archive-completeness and domain-specific correctness gaps in the case study and verification note.
-6. The current commit timestamps are a snapshot queried on 15 December 2026. Refresh them during each catalogue review; they are not fetched dynamically for site visitors.
+6. The current commit timestamps are a snapshot queried on 29 December 2026 from each linked repository's default branch. Refresh them during each catalogue review; they are not fetched dynamically for site visitors.
 
 ## Update history and project roadmaps
 
@@ -62,4 +62,4 @@ Lifecycle is a catalogue classification, not a real-time availability signal. Av
 
 ## Current catalogue snapshot
 
-All nine records have a lifecycle classification, source-activity snapshot, verification scope and latest commit event. The homepage records a verification date only for destinations that were actually inspected; the remaining entries are explicitly marked “Not yet verified”. This snapshot does not certify linked applications' runtime privacy, accessibility, legal correctness or operational readiness.
+All nine records have a lifecycle classification, source-activity snapshot, verification scope and latest commit event. All eight live destinations returned HTTP 200 in the 29 Dec 2026 availability check. This does not certify their workflows, privacy, security, accessibility or feature completeness. This snapshot does not certify linked applications' runtime privacy, accessibility, legal correctness or operational readiness.
