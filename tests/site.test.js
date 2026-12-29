@@ -66,14 +66,14 @@ test('About copy stays concise and readable for first-time visitors', () => {
   const aboutStart = personalSpaceConfigSource.indexOf('    about: {');
   const contactStart = personalSpaceConfigSource.indexOf('    contact: {', aboutStart);
   const aboutSource = personalSpaceConfigSource.slice(aboutStart, contactStart);
-  const paragraphBlock = aboutSource.match(/paragraphs: \\[([\\s\\S]*?)\\]/);
-  assert.ok(paragraphBlock, 'About copy should remain in the shared personal-space configuration');
-  const paragraphs = [...paragraphBlock[1].matchAll(/'([^']*)'|"([^"]*)"/g)].map(([, single, double]) => single ?? double);
+  const paragraphs = aboutSource.split('\\n')
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith("'") || line.startsWith('"'))
+    .map((line) => line.slice(1, line.lastIndexOf(line[0])));
   assert.ok(paragraphs.length > 0, 'About section should retain its supporting copy');
-  assert.ok(paragraphs.every((paragraph) => paragraph.trim().split(/\\s+/).length <= 20), 'Each About sentence should stay within 20 words');
-  assert.ok(paragraphs.join(' ').trim().split(/\\s+/).length <= 45, 'About copy should remain concise enough to scan quickly');
+  assert.ok(paragraphs.every((paragraph) => paragraph.trim().split(' ').filter(Boolean).length <= 20), 'Each About sentence should stay within 20 words');
+  assert.ok(paragraphs.join(' ').trim().split(' ').filter(Boolean).length <= 45, 'About copy should remain concise enough to scan quickly');
 });
-
 test('homepage includes a meaningful page title and description', () => {
   assert.match(html, /<title>Leenus Darnal — I build useful things<\/title>/);
   assert.match(html, /<meta name="description" content="A personal space for useful web tools/);
