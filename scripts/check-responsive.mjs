@@ -6,7 +6,9 @@ const baseUrl = (process.env.SITE_URL || 'https://leenusdarnal.github.io/').repl
 const outputDir = 'artifacts/responsive';
 const projectCatalogueSource = await readFile(new URL('../src/lib/projects.ts', import.meta.url), 'utf8');
 const projectSlugs = [...projectCatalogueSource.matchAll(/^\s+slug: '([^']+)'/gm)].map(([, slug]) => slug);
+const projectPreviewAssets = [...projectCatalogueSource.matchAll(/previewImage: '\/images\/project-previews\/([^']+\.jpg)'/gm)].map(([, filename]) => filename);
 assert.ok(projectSlugs.length > 0, 'Project catalogue must contain at least one project slug');
+assert.equal(projectPreviewAssets.length, projectSlugs.length, 'Every project must have one original preview fallback asset');
 const themes = ['dark', 'light'];
 const viewports = [
   { name: 'phone-320', width: 320, height: 800, mobile: true },
@@ -104,7 +106,7 @@ async function checkViewport(browser, viewport, theme) {
     await page.locator('.terminal-body pre code').waitFor({ state: 'visible' });
     await page.evaluate(() => document.fonts?.ready);
 
-    const imageAudit = await page.evaluate(() => {
+    const imageAudit = await page.evaluate(async () => {
       const externalImages = [...document.images]
         .map((image) => image.currentSrc || image.src)
         .filter((src) => src && new URL(src, location.href).origin !== location.origin);
@@ -114,7 +116,59 @@ async function checkViewport(browser, viewport, theme) {
           try { return new URL(url, location.href).origin !== location.origin; }
           catch { return false; }
         });
-      return { externalImages, externalResources };
+      const previewElements = [...document.querySelectorAll('[data-project-card] picture > img')];
+      const projectPreviews = await Promise.all(previewElements.map(async (image) => {
+        image.loading = 'eager';
+        let decodeError = null;
+        try {
+          await image.decode();
+        } catch (error) {
+          decodeError = error instanceof Error ? error.message : String(error);
+        }
+
+        const currentSrc = image.currentSrc || image.src;
+        const picture = image.closest('picture');
+        const sources = [...(picture?.querySelectorAll('source') ?? [])].map((source) => ({
+          type: source.type,
+          sizes: source.sizes,
+          candidates: source.srcset.split(',').map((candidate) => {
+            const [url, descriptor] = candidate.trim().split(/\s+/);
+            return {
+              url: new URL(url, location.href).href,
+              width: Number((descriptor ?? '').replace(/w$/, ''))
+            };
+          })
+        }));
+        const sourceCandidates = sources.flatMap((source) => source.candidates);
+        const selectedUrl = new URL(currentSrc, location.href);
+        const selectedVariant = selectedUrl.pathname.match(/-(480|768|1200|1440)\.(avif|webp)$/i);
+        const selectedResource = performance.getEntriesByName(currentSrc).at(-1);
+        const bounds = image.getBoundingClientRect();
+
+        return {
+          fallbackAsset: new URL(image.src, location.href).pathname.split('/').pop(),
+          alt: image.alt,
+          currentSrc,
+          format: selectedVariant?.[2]?.toLowerCase() ?? null,
+          variantWidth: Number(selectedVariant?.[1] ?? 0),
+          naturalWidth: image.naturalWidth,
+          naturalHeight: image.naturalHeight,
+          complete: image.complete,
+          decodeError,
+          renderedWidth: bounds.width,
+          renderedHeight: bounds.height,
+          devicePixelRatio: window.devicePixelRatio,
+          requiredPixelWidth: Math.ceil(bounds.width * window.devicePixelRatio),
+          imageSizes: image.sizes,
+          sourceTypes: sources.map((source) => source.type),
+          sourceSizes: sources.map((source) => source.sizes),
+          srcsetCandidateCount: sourceCandidates.length,
+          selectedMatchesSrcset: sourceCandidates.some((candidate) => candidate.url === selectedUrl.href),
+          transferSize: selectedResource?.transferSize ?? null,
+          encodedBodySize: selectedResource?.encodedBodySize ?? null
+        };
+      }));
+      return { externalImages, externalResources, projectPreviews };
     });
     assert.deepEqual(
       imageAudit.externalImages,
@@ -126,6 +180,32 @@ async function checkViewport(browser, viewport, theme) {
       [],
       viewport.name + ': homepage loaded cross-origin resources: ' + JSON.stringify(imageAudit.externalResources)
     );
+
+    assert.equal(
+      imageAudit.projectPreviews.length,
+      projectPreviewAssets.length,
+      viewport.name + ': every catalogue project should have one responsive card preview'
+    );
+    assert.deepEqual(
+      imageAudit.projectPreviews.map((preview) => preview.fallbackAsset).sort(),
+      [...projectPreviewAssets].sort(),
+      viewport.name + ': project preview fallbacks must match the shared catalogue'
+    );
+    for (const preview of imageAudit.projectPreviews) {
+      const label = viewport.name + ' ' + preview.fallbackAsset;
+      assert.ok(preview.complete && preview.naturalWidth > 0 && preview.naturalHeight > 0 && !preview.decodeError, label + ': preview must decode successfully: ' + JSON.stringify(preview));
+      assert.ok(preview.format === 'avif' || preview.format === 'webp', label + ': a modern responsive format should be selected instead of the JPEG fallback: ' + preview.currentSrc);
+      assert.ok(preview.selectedMatchesSrcset, label + ': currentSrc must match a declared picture srcset candidate');
+      assert.equal(preview.naturalWidth, preview.variantWidth, label + ': decoded width must match the selected variant descriptor');
+      assert.ok(preview.renderedWidth > 0 && preview.imageSizes, label + ': responsive width and sizes metadata must be present');
+      assert.deepEqual([...preview.sourceTypes].sort(), ['image/avif', 'image/webp'], label + ': AVIF and WebP source fallbacks must both be present');
+      assert.ok(preview.sourceSizes.every(Boolean), label + ': every source must declare sizes');
+      assert.equal(preview.srcsetCandidateCount, 8, label + ': AVIF and WebP must each offer 480/768/1200/1440 width candidates');
+      assert.ok(preview.naturalWidth >= preview.requiredPixelWidth * 0.85, label + ': selected source is undersized for its rendered width and device pixel ratio: ' + JSON.stringify(preview));
+      if (viewport.width <= 768) {
+        assert.ok(preview.variantWidth <= 768, label + ': mobile/tablet viewport should not download a variant wider than 768px: ' + preview.currentSrc);
+      }
+    }
     await page.getByRole('heading', { name: 'Recent improvements.' }).waitFor({ state: 'visible' });
 
     const technicalTextFontSize = await page.locator('.terminal-body pre code').evaluate((element) =>
@@ -291,6 +371,7 @@ async function checkViewport(browser, viewport, theme) {
       smallReadableText,
       sameOriginImageAssets: imageAudit.externalImages.length === 0,
       sameOriginInitialResources: imageAudit.externalResources.length === 0,
+      projectPreviews: imageAudit.projectPreviews,
       recentUpdatesVisible: true,
       navigation: 'passed',
       browserErrors: pageErrors
