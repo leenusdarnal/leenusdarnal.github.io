@@ -51,6 +51,13 @@ test('responsive browser QA distinguishes handset screenshots from the actual CS
   assert.match(css, /@media \(max-width: 720px\)[\s\S]*?\.project-list \{ grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(css, /@media \(max-width: 720px\)[\s\S]*?#updates \.updates-list > \.update-row \{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(css, /@media \(max-width: 720px\)[\s\S]*?\.terminal-layout \{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
+  const desktopTerminalLayout = css.indexOf('.terminal-layout { grid-template-columns: minmax(0, 1.1fr) minmax(15rem, .9fr); }');
+  const mobileTerminalLayout = css.lastIndexOf('.terminal-layout {');
+  const mobileTerminalMedia = css.lastIndexOf('@media (max-width: 720px)', mobileTerminalLayout);
+  assert.ok(mobileTerminalLayout > desktopTerminalLayout, 'Mobile terminal layout override must follow the desktop base rule in the cascade');
+  assert.ok(mobileTerminalMedia > desktopTerminalLayout, 'Mobile terminal layout must be scoped to the narrow viewport breakpoint');
+  const mobileTerminalRule = css.slice(mobileTerminalMedia, mobileTerminalLayout + 140).match(/\\.terminal-layout\\s*\\{([^}]*)\\}/)?.[1] ?? '';
+  assert.match(mobileTerminalRule, /grid-template-columns:\\s*minmax\\(0, 1fr\\)/);
   assert.match(css, /@media \(max-width: 560px\) \{ \.diagnostic-grid \{ grid-template-columns: 1fr; \} \}/);
 });
 
