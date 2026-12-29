@@ -341,7 +341,7 @@
         <article class="update-row">
           <time datetime="2026-12-15" class="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">15 Dec 2026 · Site monitoring</time>
           <h3 class="mt-3 text-lg font-semibold tracking-tight">Homepage health is reported separately</h3>
-          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">The monitor now distinguishes a homepage outage from an unavailable linked app and records per-site results with a UTC timestamp in the workflow summary.</p>
+          <p class="mt-2 text-sm leading-7 text-[var(--muted)]">The monitor now distinguishes a homepage outage from an unavailable linked app and records per-site results with a Coordinated Universal Time (UTC) timestamp in the workflow summary.</p>
           <a href="https://github.com/leenusdarnal/leenusdarnal.github.io/pull/108" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">Monitoring changes ↗</a>
         </article>
       </div>
