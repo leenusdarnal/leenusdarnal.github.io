@@ -4,6 +4,8 @@ Repository: `leenusdarnal/leenusdarnal.github.io`
 Live site: https://leenusdarnal.github.io/  
 Audit scope: live homepage, four published project case studies, source configuration and Svelte page, existing Lighthouse/responsive/accessibility evidence, privacy disclosures, metadata and deployment monitoring.
 
+> **Historical audit — 19 November 2026.** Findings and measurements describe the site as it existed on that date and must not be treated as current status. The live homepage audit and implementation tracker is [Issue #269](https://github.com/leenusdarnal/leenusdarnal.github.io/issues/269); consult it before acting on any historical recommendation. This record is preserved for provenance.
+
 ## Executive summary
 
 The site is a strong hybrid portfolio and practical-tools directory. It communicates the distinction between live apps and source-only experiments, has useful project quick-start guidance, avoids misleading privacy promises, and has recent automated quality evidence. The four case-study routes and homepage were fetched successfully (HTTP 200) during this audit.
